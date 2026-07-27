@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/* ==========================
+   Global Styles
+========================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+  color: #0f172a;
+  background: #f8fbff;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ==========================
+   Animated Aurora
+========================== */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+
+  background:
+    radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.18), transparent 30%),
+    radial-gradient(circle at 85% 15%, rgba(99, 102, 241, 0.16), transparent 30%),
+    radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.18), transparent 35%),
+    radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.15), transparent 35%);
+
+  filter: blur(50px);
+
+  animation: auroraMove 18s ease-in-out infinite alternate;
+}
+
+/* ==========================
+   Dot Grid Texture
+========================== */
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+
+  background-image:
+    radial-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px);
+
+  background-size: 28px 28px;
+
+  opacity: .45;
+
+  pointer-events: none;
+}
+
+/* ==========================
+   Aurora Animation
+========================== */
+
+@keyframes auroraMove {
+
+  0% {
+    transform: translate(0px,0px) scale(1);
+  }
+
+  25% {
+    transform: translate(-60px,30px) scale(1.08);
+  }
+
+  50% {
+    transform: translate(50px,-40px) scale(1.12);
+  }
+
+  75% {
+    transform: translate(-30px,60px) scale(1.05);
+  }
+
+  100% {
+    transform: translate(40px,-20px) scale(1.15);
+  }
+
+}
+
+/* ==========================
+   Glass Cards
+========================== */
+
+.glass {
+  background: rgba(255,255,255,.72);
+
+  backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255,255,255,.5);
+
+  box-shadow:
+      0 10px 35px rgba(37,99,235,.08);
+}
+
+/* ==========================
+   Selection
+========================== */
+
+::selection{
+  background:#2563eb;
+  color:white;
+}
+
+/* ==========================
+   Scrollbar
+========================== */
+
+::-webkit-scrollbar{
+  width:10px;
+}
+
+::-webkit-scrollbar-track{
+  background:#eef4ff;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#3b82f6;
+  border-radius:10px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+  background:#2563eb;
+}
+
+/* ==========================
+   Hexagon
+========================== */
+
+.clip-hexagon {
+  clip-path: polygon(
+    25% 6.7%,
+    75% 6.7%,
+    100% 50%,
+    75% 93.3%,
+    25% 93.3%,
+    0% 50%
+  );
+}
