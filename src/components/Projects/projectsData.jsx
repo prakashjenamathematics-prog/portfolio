@@ -3,164 +3,125 @@ const projects = [
     id: 1,
     title: "VisionOS-AI",
     status: "Ongoing",
-    image: "/projects/visionos.png",
     description:
-      "An AI-powered intelligent platform featuring a modern React frontend, Flask backend, and AI integration for smart vision-based applications.",
-
+      "An AI-powered intelligent platform built using React, Flask, Python, and Machine Learning to deliver modern vision-based applications with a clean, responsive, and scalable architecture.",
     technologies: [
       "React",
       "Vite",
-      "Tailwind",
+      "Tailwind CSS",
       "Flask",
       "Python",
+      "Machine Learning",
       "AI",
     ],
-
-    github: "#",
-    demo: "#",
+   
   },
 
   {
     id: 2,
-    title: "Project Hemavati",
+    title: "Cigarette Violation Detection in Restricted Areas",
     status: "Completed",
-    image: "/projects/hemavati.png",
     description:
-      "Enterprise software solution with authentication, dashboards, database integration, and secure management features.",
-
+      "An AI-powered surveillance system that detects cigarette smoking in restricted areas using YOLOv11 and OpenCV. The application analyzes CCTV footage in real time, identifies smoking violations, and helps organizations enforce no-smoking policies.",
     technologies: [
-      "Java",
-      "Spring Boot",
-      "MySQL",
-      "Bootstrap",
+      "Python",
+      "YOLOv11",
+      "OpenCV",
+      "Flask",
+      "Computer Vision",
+      "Deep Learning",
     ],
-
-    github: "#",
-    demo: "#",
+    
   },
 
   {
     id: 3,
     title: "AI Leaf Disease Prediction",
     status: "Completed",
-    image: "/projects/leaf.png",
-
     description:
-      "Deep learning-based system that detects plant leaf diseases using CNN and image processing techniques.",
-
+      "A deep learning application that detects plant leaf diseases using CNN models and image processing techniques, helping farmers identify diseases at an early stage.",
     technologies: [
       "Python",
       "TensorFlow",
       "Flask",
       "OpenCV",
+      "CNN",
     ],
-
-    github: "#",
-    demo: "#",
+    
   },
 
   {
     id: 4,
-    title: "Smart Hostel System",
+    title: "Blood Bank Management System",
     status: "Completed",
-
-    image: "/projects/hostel.png",
-
     description:
-      "Complete hostel management platform for student registration, room allocation, fee management and administration.",
+      "A web-based blood bank management platform for managing donors, blood inventory, emergency requests, hospital records, and blood availability efficiently.",
+    technologies: [
+      "Flask",
+      "Python",
+      "MySQL",
+      "Bootstrap",
+    ],
+   
+  },
 
+  {
+    id: 5,
+    title: "Smart Hostel Management System",
+    status: "Completed",
+    description:
+      "A complete hostel management solution for student registration, room allocation, attendance tracking, fee management, complaints, and administrative operations.",
     technologies: [
       "Java",
       "MySQL",
       "HTML",
       "CSS",
     ],
-
-    github: "#",
-    demo: "#",
-  },
-
-  {
-    id: 5,
-    title: "Blood Bank Management",
-
-    status: "Completed",
-
-    image: "/projects/bloodbank.png",
-
-    description:
-      "Web application for managing blood donors, inventory, requests, and emergency blood availability.",
-
-    technologies: [
-      "Flask",
-      "Python",
-      "MySQL",
-    ],
-
-    github: "#",
-    demo: "#",
+   
   },
 
   {
     id: 6,
-    title: "Pathfinder",
-
+    title: "Weather Web Application",
     status: "Completed",
-
-    image: "/projects/pathfinder.png",
-
     description:
-      "Interactive visualization of graph algorithms including Dijkstra, BFS, DFS and A* Search.",
-
+      "A responsive weather forecasting application that displays real-time weather information using REST APIs with a modern and user-friendly interface.",
     technologies: [
+      "React",
+      "REST API",
       "JavaScript",
-      "HTML",
       "CSS",
     ],
-
-    github: "#",
-    demo: "#",
+   
   },
 
   {
     id: 7,
-    title: "Weather Web App",
-
+    title: "Pathfinder Visualizer",
     status: "Completed",
-
-    image: "/projects/weather.png",
-
     description:
-      "Responsive weather application displaying real-time weather using REST APIs.",
-
+      "An interactive visualization tool that demonstrates graph algorithms including Dijkstra, Breadth-First Search (BFS), Depth-First Search (DFS), and A* Search.",
     technologies: [
-      "React",
-      "API",
+      "JavaScript",
+      "HTML",
       "CSS",
+      "Algorithms",
     ],
-
-    github: "#",
-    demo: "#",
+    
   },
 
   {
     id: 8,
     title: "MoneyMap",
-
     status: "Completed",
-
-    image: "/projects/moneymap.png",
-
     description:
-      "Personal expense tracker helping users manage income, expenses and financial reports.",
-
+      "A personal finance management application that enables users to track income, expenses, savings, budgeting, and financial reports through an intuitive dashboard.",
     technologies: [
       "React",
       "JavaScript",
+      "Chart.js",
     ],
-
-    github: "#",
-    demo: "#",
+   
   },
 ];
 

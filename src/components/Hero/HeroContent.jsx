@@ -13,9 +13,7 @@ export default function HeroContent() {
         <span className="text-blue-600"> Jena</span>
       </h1>
 
-      <h2 className="mt-6 text-3xl font-bold text-slate-700">
-        Software Engineer
-      </h2>
+     
 
       <p className="text-xl mt-2 text-blue-600 font-semibold">
         Java Developer | AI & Machine Learning Enthusiast
@@ -31,10 +29,13 @@ export default function HeroContent() {
 
       <div className="mt-10 flex flex-wrap gap-5">
 
-        <button className="flex items-center gap-2 rounded-xl bg-blue-600 px-7 py-4 text-white font-semibold shadow-lg transition hover:bg-blue-700">
-          <FaDownload />
-          Download Resume
-        </button>
+       <button
+  onClick={() => window.open("/resume.pdf", "_blank")}
+  className="flex items-center gap-2 rounded-xl bg-blue-600 px-7 py-4 text-white font-semibold shadow-lg transition hover:bg-blue-700"
+>
+  <FaDownload />
+  Download Resume
+</button>
 
         <button
   onClick={() =>

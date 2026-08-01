@@ -1,4 +1,4 @@
-import profile from "../../assets/images/prakash.jpg";
+import profile from "../../assets/images/prakash.png";
 
 export default function HeroImage() {
   return (

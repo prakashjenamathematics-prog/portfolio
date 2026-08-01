@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
+import profile from "../../assets/images/prakash.png";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -38,9 +39,13 @@ export default function Navbar() {
         <div className="flex h-20 items-center justify-between">
           {/* Logo */}
           <a href="#home" className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white font-bold text-xl shadow-lg">
-              PJ
-            </div>
+            <div className="h-11 w-11 overflow-hidden rounded-full shadow-lg">
+  <img
+    src={profile}
+    alt="Prakash"
+    className="h-full w-full object-contain bg-white"
+  />
+</div>
 
             <div>
               <h1 className="text-xl font-bold text-slate-900">
@@ -66,11 +71,13 @@ export default function Navbar() {
             ))}
 
             <a
-              href="/resume.pdf"
-              className="rounded-full bg-blue-600 px-6 py-3 font-medium text-white shadow-lg transition hover:bg-blue-700"
-            >
-              Resume
-            </a>
+  href="/resume.pdf"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="rounded-full bg-blue-600 px-6 py-3 font-medium text-white shadow-lg transition hover:bg-blue-700"
+>
+  Resume
+</a>
           </nav>
 
           {/* Mobile Menu Button */}

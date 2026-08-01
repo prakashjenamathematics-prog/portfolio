@@ -132,7 +132,7 @@ export default function Contact() {
               </a>
 
               <a
-                href="https://linkedin.com/in/yourusername"
+                href="https://linkedin.com/in/prakash-jena-678819319"
                 target="_blank"
                 rel="noreferrer"
                 className="w-14 h-14 rounded-full bg-blue-600 text-white flex items-center justify-center hover:scale-110 transition"
