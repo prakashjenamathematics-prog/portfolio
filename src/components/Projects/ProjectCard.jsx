@@ -9,17 +9,8 @@ import {
 import ArchitectureDiagram from "./ArchitectureDiagram";
 import { SambalpuriCardTrim } from "../Sambalpuri/SambalpuriMotifs";
 
-const diagramSupported = new Set([
-  "cloudops",
-  "krushi",
-  "thermalx",
-  "presilink",
-  "indicrag",
-]);
-
 export default function ProjectCard({ project, featured = false }) {
   const [showArch, setShowArch] = useState(false);
-  const hasDiagram = diagramSupported.has(project.diagramType);
 
   return (
     <article className="loom-card h-full flex flex-col overflow-hidden">
@@ -79,11 +70,12 @@ export default function ProjectCard({ project, featured = false }) {
           ))}
         </div>
 
-        {/* Inline Expandable Architecture Diagram */}
-        {hasDiagram && showArch && (
-          <div className="mt-2">
-            <ArchitectureDiagram type={project.diagramType} />
-          </div>
+        {/* Inline Expandable Full System Architecture Blueprint */}
+        {showArch && (
+          <ArchitectureDiagram
+            type={project.diagramType}
+            title={project.title}
+          />
         )}
       </div>
 
@@ -122,21 +114,19 @@ export default function ProjectCard({ project, featured = false }) {
           )}
         </div>
 
-        {hasDiagram && (
-          <button
-            type="button"
-            onClick={() => setShowArch((prev) => !prev)}
-            aria-expanded={showArch}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-[#d4cab7] bg-white px-3 py-1.5 text-xs font-semibold text-[#1a1614] transition-colors hover:border-[#8c1d18] hover:text-[#8c1d18]"
-          >
-            {showArch ? "Hide Diagram" : "Architecture"}
-            {showArch ? (
-              <FaChevronUp className="text-[9px]" />
-            ) : (
-              <FaChevronDown className="text-[9px]" />
-            )}
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={() => setShowArch((prev) => !prev)}
+          aria-expanded={showArch}
+          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-[#d4cab7] bg-white px-3 py-1.5 text-xs font-semibold text-[#1a1614] transition-colors hover:border-[#8c1d18] hover:text-[#8c1d18]"
+        >
+          {showArch ? "Hide Architecture" : "View Architecture"}
+          {showArch ? (
+            <FaChevronUp className="text-[9px]" />
+          ) : (
+            <FaChevronDown className="text-[9px]" />
+          )}
+        </button>
       </div>
     </article>
   );

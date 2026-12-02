@@ -1,350 +1,184 @@
-function DiagramBox({ x, y, w, h, title, sub, dark = false, crimson = false }) {
-  const fill = dark ? "#1A1614" : crimson ? "#8C1D18" : "#FFFFFF";
-  const stroke = dark ? "#1A1614" : crimson ? "#8C1D18" : "#C7BBA6";
-  const titleColor = dark || crimson ? "#FBF8F1" : "#1A1614";
-  const subColor = dark ? "#DFD6C5" : crimson ? "#F5DFC6" : "#6E6359";
+import { useEffect, useState } from "react";
+import { FaExpandAlt } from "react-icons/fa";
+import { HiX } from "react-icons/hi";
+import {
+  CloudOpsDiagram,
+  ThermalXDiagram,
+  PresiLinkDiagram,
+  BloodBankDiagram,
+} from "./diagrams/CloudAndWebDiagrams";
+import {
+  KrushiDiagram,
+  IndicRagDiagram,
+  CigaretteDiagram,
+  LeafDiseaseDiagram,
+  SmartHostelDiagram,
+} from "./diagrams/AiAndVisionDiagrams";
+
+const diagramRegistry = {
+  cloudops: {
+    Component: CloudOpsDiagram,
+    caption:
+      "Multi-AZ AWS VPC (10.0.0.0/16) with ALB, Auto Scaling Ubuntu/Nginx/Flask tier, isolated RDS MySQL 8.0, NAT Gateway, S3 artifacts, and keyless SSM.",
+  },
+  thermalx: {
+    Component: ThermalXDiagram,
+    caption:
+      "NASA FIRMS / Satellite / OSM ingestion → Python coordinate & schema preprocessing → persistent anomaly detection & priority → MongoDB/MySQL REST API → React Leaflet GIS.",
+  },
+  presilink: {
+    Component: PresiLinkDiagram,
+    caption:
+      "React 18 Web SPA + dual Flutter Android apps → Vercel proxy rewrites → Main Express API (:5000) & Standalone Admin API (:5500) → MongoDB Atlas (13 collections, 7-day TTL).",
+  },
+  krushi: {
+    Component: KrushiDiagram,
+    caption:
+      "React 19 Odia/English UI + SATHI drawer → Flask 3.1 API (JWT/RBAC, O(1) LGD GIS, Open-Meteo/NASA POWER, XGBoost yield, SB3 RL, Dual-CNN + Grad-CAM) → MySQL 8.0 & Survey of India GIS.",
+  },
+  indicrag: {
+    Component: IndicRagDiagram,
+    caption:
+      "Dual-pipeline multilingual RAG (EN/OR/HI/KN): offline 500-token chunking & E5-base indexing + online FAISS + BM25 RRF fusion, BGE Reranker v2 M3, 4-bit Qwen2.5-3B, and citation validator.",
+  },
+  cigarette: {
+    Component: CigaretteDiagram,
+    caption:
+      "Dual-model YOLOv11s surveillance pipeline combining COCO person detection + ByteTrack IDs with custom cigarette detection (best.pt) and >=0.30 spatial containment association.",
+  },
+  leaf: {
+    Component: LeafDiseaseDiagram,
+    caption:
+      "Offline PlantVillage CNN training (train_model.py → leaf_disease_model.h5) paired with Flask web serving (app.py, predict_model.py, disease_info.py) for real-time leaf diagnosis.",
+  },
+  hostel: {
+    Component: SmartHostelDiagram,
+    caption:
+      "Gate camera (camera.py) → Haar Cascade face detection & 128-D face recognition → automatic IN/OUT toggle (MySQL hostel.sql + CSV) or unknown alert, managed via Streamlit warden portal.",
+  },
+  bloodbank: {
+    Component: BloodBankDiagram,
+    caption:
+      "3-tier Java EE MVC web architecture running on Apache Tomcat: Bootstrap UI → JSP/JSTL views & Java Servlets (Auth, Donor CRUD, Stock, Requests) → JDBC → MySQL.",
+  },
+};
+
+export default function ArchitectureDiagram({ type, title }) {
+  const [expanded, setExpanded] = useState(false);
+  const entry = diagramRegistry[type];
+
+  useEffect(() => {
+    if (!expanded) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setExpanded(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [expanded]);
+
+  if (!entry) return null;
+  const { Component, caption } = entry;
 
   return (
-    <g>
-      <rect
-        x={x}
-        y={y}
-        width={w}
-        height={h}
-        rx="4"
-        fill={fill}
-        stroke={stroke}
-        strokeWidth="1.2"
-      />
-      <text
-        x={x + w / 2}
-        y={y + (sub ? h / 2 - 4 : h / 2 + 4)}
-        textAnchor="middle"
-        fill={titleColor}
-        fontSize="11"
-        fontWeight="700"
-        fontFamily="Manrope, Inter, sans-serif"
-      >
-        {title}
-      </text>
-      {sub && (
-        <text
-          x={x + w / 2}
-          y={y + h / 2 + 11}
-          textAnchor="middle"
-          fill={subColor}
-          fontSize="9"
-          fontFamily="ui-monospace, SFMono-Regular, monospace"
-        >
-          {sub}
-        </text>
-      )}
-    </g>
-  );
-}
-
-function Arrow({ x1, y1, x2, y2 }) {
-  return (
-    <line
-      x1={x1}
-      y1={y1}
-      x2={x2}
-      y2={y2}
-      stroke="#6E6359"
-      strokeWidth="1.35"
-      markerEnd="url(#loom-arrow)"
-    />
-  );
-}
-
-export default function ArchitectureDiagram({ type }) {
-  return (
-    <div className="mt-4 rounded-sm border border-[#dfd6c5] bg-[#f4efe3] p-4 overflow-x-auto">
-      <svg
-        viewBox="0 0 560 184"
-        className="w-full min-w-[460px] h-auto"
-        role="img"
-        aria-label="System Architecture Diagram"
-      >
-        <defs>
-          <marker
-            id="loom-arrow"
-            markerWidth="8"
-            markerHeight="8"
-            refX="6"
-            refY="3.5"
-            orient="auto"
+    <>
+      <div className="mt-4 rounded-md border border-[#d4cab7] bg-[#f3ede0] overflow-hidden">
+        {/* Blueprint Toolbar */}
+        <div className="flex items-center justify-between gap-2 border-b border-[#dfd6c5] bg-[#1a1614] px-3.5 py-2 text-[#fbf8f1]">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#d49b42]">
+            System Architecture Blueprint
+          </span>
+          <button
+            type="button"
+            onClick={() => setExpanded(true)}
+            className="inline-flex items-center gap-1.5 rounded-sm border border-[#3d3530] bg-[#2a2420] px-2.5 py-1 text-[11px] font-semibold text-[#fbf8f1] transition-colors hover:border-[#d49b42] hover:text-[#d49b42]"
           >
-            <polygon points="0 0, 7 3.5, 0 7" fill="#6E6359" />
-          </marker>
-        </defs>
+            <FaExpandAlt className="text-[9px]" />
+            Fullscreen
+          </button>
+        </div>
 
-        {type === "cloudops" && (
-          <>
-            <rect
-              x="128"
-              y="8"
-              width="422"
-              height="168"
-              rx="4"
-              fill="none"
-              stroke="#B4691E"
-              strokeDasharray="4 4"
-            />
-            <text
-              x="140"
-              y="24"
-              fill="#6E6359"
-              fontSize="9"
-              fontFamily="ui-monospace, monospace"
-            >
-              AWS VPC 10.0.0.0/16 · Multi-AZ (ap-south-1)
-            </text>
-            <DiagramBox x="10" y="66" w="96" h="52" title="Operators" sub="HTTP :80" />
-            <Arrow x1="106" y1="92" x2="140" y2="92" />
-            <DiagramBox
-              x="142"
-              y="66"
-              w="100"
-              h="52"
-              title="Public ALB"
-              sub="alb-sg · IGW"
-              dark
-            />
-            <Arrow x1="242" y1="82" x2="274" y2="64" />
-            <Arrow x1="242" y1="102" x2="274" y2="120" />
-            <DiagramBox
-              x="276"
-              y="38"
-              w="126"
-              h="46"
-              title="EC2 AZ-a (Private)"
-              sub="Nginx → Flask"
-              crimson
-            />
-            <DiagramBox
-              x="276"
-              y="102"
-              w="126"
-              h="46"
-              title="EC2 AZ-b (Private)"
-              sub="Nginx → Flask"
-              crimson
-            />
-            <Arrow x1="402" y1="61" x2="432" y2="83" />
-            <Arrow x1="402" y1="125" x2="432" y2="103" />
-            <DiagramBox
-              x="434"
-              y="61"
-              w="104"
-              h="62"
-              title="RDS MySQL 8.0"
-              sub="db-sg :3306"
-              dark
-            />
-          </>
-        )}
+        {/* Scrollable Inline Blueprint Preview */}
+        <div
+          onClick={() => setExpanded(true)}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setExpanded(true);
+            }
+          }}
+          aria-label={`Inspect ${title} architecture fullscreen`}
+          className="cursor-zoom-in overflow-x-auto p-2.5 bg-[#fbf8f1]"
+        >
+          <div className="min-w-[620px]">
+            <Component />
+          </div>
+        </div>
 
-        {type === "krushi" && (
-          <>
-            <DiagramBox
-              x="14"
-              y="66"
-              w="114"
-              h="54"
-              title="React + Odia UI"
-              sub="49,413 Villages"
-              dark
-            />
-            <Arrow x1="128" y1="93" x2="162" y2="93" />
-            <DiagramBox
-              x="164"
-              y="66"
-              w="112"
-              h="54"
-              title="Flask API Core"
-              sub="LGD + Weather"
-              crimson
-            />
-            <Arrow x1="276" y1="80" x2="314" y2="38" />
-            <Arrow x1="276" y1="93" x2="314" y2="93" />
-            <Arrow x1="276" y1="106" x2="314" y2="148" />
-            <DiagramBox
-              x="316"
-              y="14"
-              w="112"
-              h="44"
-              title="XGBoost Yield"
-              sub="R² = 0.9438"
-            />
-            <DiagramBox
-              x="316"
-              y="71"
-              w="112"
-              h="44"
-              title="Gymnasium RL"
-              sub="DQN Policy"
-            />
-            <DiagramBox
-              x="316"
-              y="128"
-              w="112"
-              h="44"
-              title="Dual-CNN"
-              sub="Grad-CAM · 50 cls"
-            />
-            <Arrow x1="428" y1="36" x2="454" y2="79" />
-            <Arrow x1="428" y1="93" x2="454" y2="93" />
-            <Arrow x1="428" y1="150" x2="454" y2="107" />
-            <DiagramBox
-              x="456"
-              y="61"
-              w="92"
-              h="62"
-              title="GIS + MySQL"
-              sub="EPSG:4326"
-              dark
-            />
-          </>
-        )}
+        {/* Caption */}
+        <p className="border-t border-[#dfd6c5] bg-[#f3ede0] px-3.5 py-2 prose-justify text-[11.5px] leading-5 text-[#4a423b]">
+          {caption}
+        </p>
+      </div>
 
-        {type === "thermalx" && (
-          <>
-            <DiagramBox
-              x="12"
-              y="66"
-              w="112"
-              h="52"
-              title="Thermal Data"
-              sub="Coords + Time"
-            />
-            <Arrow x1="124" y1="92" x2="152" y2="92" />
-            <DiagramBox
-              x="154"
-              y="66"
-              w="118"
-              h="52"
-              title="Python Cleaning"
-              sub="Schema + Risk"
-              crimson
-            />
-            <Arrow x1="272" y1="92" x2="300" y2="92" />
-            <DiagramBox
-              x="302"
-              y="66"
-              w="112"
-              h="52"
-              title="REST API"
-              sub="MySQL & MongoDB"
-              dark
-            />
-            <Arrow x1="414" y1="92" x2="440" y2="92" />
-            <DiagramBox
-              x="442"
-              y="66"
-              w="106"
-              h="52"
-              title="Leaflet GIS"
-              sub="GeoJSON Map"
-            />
-          </>
-        )}
+      {/* Fullscreen Lightbox Modal */}
+      {expanded && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1a1614]/80 backdrop-blur-[2px] p-3 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${title} — Fullscreen Architecture Diagram`}
+          onClick={() => setExpanded(false)}
+        >
+          <div
+            className="relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg border-2 border-[#d49b42] bg-[#fbf8f1] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-4 border-b border-[#2e2723] bg-[#1a1614] px-5 py-3.5 text-[#fbf8f1]">
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#d49b42]">
+                  System Architecture Blueprint
+                </p>
+                <h4 className="truncate text-sm sm:text-base font-bold text-[#fbf8f1]">
+                  {title}
+                </h4>
+              </div>
+              <button
+                type="button"
+                aria-label="Close architecture view"
+                onClick={() => setExpanded(false)}
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#3d3530] bg-[#2a2420] text-xl text-[#fbf8f1] hover:border-[#d49b42] hover:text-[#d49b42]"
+              >
+                <HiX />
+              </button>
+            </div>
 
-        {type === "presilink" && (
-          <>
-            <DiagramBox
-              x="14"
-              y="30"
-              w="122"
-              h="48"
-              title="React Web SPA"
-              sub="Student / CR / CC"
-            />
-            <DiagramBox
-              x="14"
-              y="104"
-              w="122"
-              h="48"
-              title="Flutter Android"
-              sub="2 Standalone Apps"
-            />
-            <Arrow x1="136" y1="54" x2="188" y2="82" />
-            <Arrow x1="136" y1="128" x2="188" y2="104" />
-            <DiagramBox
-              x="190"
-              y="63"
-              w="156"
-              h="58"
-              title="Express API + Admin"
-              sub="JWT · RBAC · PDF Check"
-              crimson
-            />
-            <Arrow x1="346" y1="92" x2="394" y2="92" />
-            <DiagramBox
-              x="396"
-              y="63"
-              w="148"
-              h="58"
-              title="MongoDB Atlas"
-              sub="13 Collections · 7d TTL"
-              dark
-            />
-          </>
-        )}
+            <div className="flex-1 overflow-auto p-4 sm:p-6 bg-[#fbf8f1]">
+              <div className="min-w-[740px] mx-auto">
+                <Component />
+              </div>
+            </div>
 
-        {type === "indicrag" && (
-          <>
-            <DiagramBox
-              x="12"
-              y="66"
-              w="108"
-              h="52"
-              title="Docs & Query"
-              sub="EN·OR·HI·KN"
-            />
-            <Arrow x1="120" y1="92" x2="148" y2="60" />
-            <Arrow x1="120" y1="92" x2="148" y2="124" />
-            <DiagramBox
-              x="150"
-              y="34"
-              w="114"
-              h="46"
-              title="E5-base + FAISS"
-              sub="Dense Top-20"
-              crimson
-            />
-            <DiagramBox
-              x="150"
-              y="102"
-              w="114"
-              h="46"
-              title="BM25 Lexical"
-              sub="Sparse Top-20"
-            />
-            <Arrow x1="264" y1="57" x2="296" y2="83" />
-            <Arrow x1="264" y1="125" x2="296" y2="101" />
-            <DiagramBox
-              x="298"
-              y="66"
-              w="110"
-              h="52"
-              title="RRF + BGE v2"
-              sub="Top-5 Rerank"
-              dark
-            />
-            <Arrow x1="408" y1="92" x2="434" y2="92" />
-            <DiagramBox
-              x="436"
-              y="66"
-              w="112"
-              h="52"
-              title="Qwen2.5-3B"
-              sub="Cited Answer"
-              crimson
-            />
-          </>
-        )}
-      </svg>
-    </div>
+            <div className="border-t border-[#dfd6c5] bg-[#f3ede0] px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p className="prose-justify text-xs leading-5 text-[#4a423b]">
+                {caption}
+              </p>
+              <button
+                type="button"
+                onClick={() => setExpanded(false)}
+                className="self-end sm:self-auto shrink-0 rounded-md bg-[#8c1d18] px-4 py-1.5 text-xs font-semibold text-[#fbf8f1] hover:bg-[#701612]"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
