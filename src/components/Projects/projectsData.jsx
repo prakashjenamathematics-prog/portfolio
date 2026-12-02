@@ -1,136 +1,256 @@
-export const featuredProject = {
-  id: "krushi-samruddhi",
-  title: "Krushi Samruddhi Odisha AI",
-  subtitle: "MCA Major Project · Village-Level Agricultural GIS & AI Platform",
-  category: "AI & ML",
-  description:
-    "Bilingual (Odia & English) agricultural decision-support platform covering all 30 districts, 318 blocks, 7,283 Gram Panchayats, and 49,413 villages of Odisha. Combines Survey of India WGS84 GeoJSON village boundaries, live Open-Meteo & NASA POWER weather risk rules, XGBoost crop-yield forecasting (R² = 0.9438), Gymnasium DQN reinforcement learning resource policies, dual-CNN leaf disease detection (EfficientNet-B0 & MobileNetV3-Large + Grad-CAM), and the SATHI Odia AI assistant.",
-  technologies: [
-    "Python",
-    "Flask",
-    "React",
-    "MySQL",
-    "XGBoost",
-    "PyTorch",
-    "Gymnasium RL",
-    "GeoJSON / GIS",
-  ],
-  github: "https://github.com/prakashjenamathematics-prog/krushi-samruddhi-odisha-ai",
-};
-
-const projects = [
+export const allProjects = [
   {
-    id: 1,
-    title: "CloudOps Incident & SLA Platform",
-    category: "Cloud & GIS",
-    subtitle: "HA 2-Tier AWS IaaS · Terraform",
-    description:
-      "Production-grade 2-tier enterprise incident platform on AWS with Multi-AZ VPC, ALB, Auto Scaling Ubuntu 24.04 EC2 instances (Nginx + Gunicorn/Flask), private RDS MySQL 8.0, keyless SSM operations, RBAC, P1–P4 SLA timers, mandatory RCA gates, and live MTTA/MTTR KPI reports.",
+    id: "cloudops-iaas",
+    number: "01",
+    featured: true,
+    title: "CloudOps — 2-Tier Cloud IaaS Architecture",
+    category: "Cloud & Linux",
+    subtitle: "AWS VPC · Terraform · Linux · Nginx · RDS MySQL",
+    summary:
+      "Production-grade 2-tier highly available web architecture provisioned on AWS with Terraform, custom public/private subnets, least-privilege IAM, ALB, and a Linux web tier serving an incident & SLA platform backed by private RDS MySQL.",
+    highlights: [
+      "Provisioned a custom VPC (10.0.0.0/16) split across Multi-AZ public and private subnets with an Internet Gateway, NAT Gateway, and least-privilege IAM roles to isolate backend resources.",
+      "Configured an Application Load Balancer, chained Security Groups (alb-sg → web-sg → db-sg), and an Ubuntu 24.04 Linux tier running Nginx + Gunicorn/Flask under systemd.",
+      "Verified service health, process status, and port reachability across tiers using ss, curl, systemctl, and system logs alongside /health and /ready probes.",
+      "Implemented enterprise P1–P4 SLA timers, RBAC, mandatory Root Cause Analysis (RCA) gates, immutable audit trails, and MTTA/MTTR KPI reports.",
+    ],
+    metrics: [
+      { label: "Availability", value: "Multi-AZ ASG" },
+      { label: "Access Control", value: "Keyless SSM" },
+      { label: "Schema", value: "7-Table 3NF" },
+    ],
     technologies: [
       "AWS IaaS",
       "Terraform",
-      "Python Flask",
+      "VPC & Subnets",
+      "Linux / systemd",
       "Nginx",
-      "RDS MySQL",
+      "Python Flask",
+      "RDS MySQL 8.0",
       "Docker",
     ],
+    diagramType: "cloudops",
     github: "https://github.com/prakashjenamathematics-prog/ha-2tier-cloud-iaas",
   },
   {
-    id: 2,
-    title: "PresiLink — University Platform",
-    category: "Full-Stack",
-    subtitle: "Web Portal & Flutter Android Apps",
-    description:
-      "Full-stack academic collaboration platform for Presidency University MCA cohorts (MCA01–MCA06) supporting Students, Class Representatives, Course Coordinators, and Admins with verified PDF notes, assignments, all-section group chat, announcements, and standalone Flutter mobile apps.",
+    id: "krushi-samruddhi",
+    number: "02",
+    featured: true,
+    title: "Krushi Samruddhi Odisha AI",
+    category: "AI & Vision",
+    subtitle: "MCA Major Project · GIS, ML, RL & Deep Learning",
+    summary:
+      "Bilingual (Odia & English) village-level agricultural decision-support platform covering 30 districts and 49,413 villages of Odisha with WGS84 GeoJSON mapping, XGBoost yield forecasting, RL resource policies, and dual-CNN leaf diagnosis.",
+    highlights: [
+      "Integrated 4-tier Odisha administrative intelligence (30 districts, 318 blocks, 7,283 Gram Panchayats, 49,413 villages) with Survey of India EPSG:4326 GeoJSON polygons.",
+      "Trained an XGBoost crop-yield estimator on 13,517 audited Odisha DES APY + NASA POWER records achieving Test R² = 0.9438 and calibrated P10–P90 intervals.",
+      "Benchmarked PPO, DQN, and A2C agents in a FAO-56 inspired Gymnasium MDP to optimize irrigation and fertilizer schedules while reducing nitrate leaching.",
+      "Deployed side-by-side EfficientNet-B0 and MobileNetV3-Large CNN models across 50 Crop | Disease classes with Grad-CAM overlays and the SATHI Odia AI assistant.",
+    ],
+    metrics: [
+      { label: "Coverage", value: "49,413 Villages" },
+      { label: "Yield Model", value: "R² = 0.9438" },
+      { label: "Disease Classes", value: "50 Classes" },
+    ],
+    technologies: [
+      "Python",
+      "Flask",
+      "React",
+      "MySQL",
+      "XGBoost",
+      "PyTorch",
+      "Gymnasium RL",
+      "GeoJSON / GIS",
+    ],
+    diagramType: "krushi",
+    github:
+      "https://github.com/prakashjenamathematics-prog/krushi-samruddhi-odisha-ai",
+  },
+  {
+    id: "thermalx",
+    number: "03",
+    featured: false,
+    title: "ThermalX — Geospatial Event Intelligence",
+    category: "Full-Stack & GIS",
+    subtitle: "Data Pipelines · REST APIs · Leaflet GIS",
+    summary:
+      "Collaborative geospatial thermal event detection and prioritization platform. Led data collection, coordinate validation, timestamp standardization, backend REST API / MySQL integration, and interactive map rendering.",
+    highlights: [
+      "Led data collection, cleaning, and preprocessing workflows—validating geospatial coordinates, standardizing timestamps, and structuring a MongoDB-ready event schema.",
+      "Contributed backend REST API development and MySQL database integration powering collaborative geospatial visualization and event analysis.",
+      "Built interactive Leaflet and GeoJSON map layers displaying thermal-event markers, confidence scores, persistence metrics, and risk priority.",
+    ],
+    metrics: [
+      { label: "Deployment", value: "Live on Vercel" },
+      { label: "Pipeline", value: "GeoJSON + API" },
+      { label: "Data Layer", value: "MySQL & MongoDB" },
+    ],
+    technologies: [
+      "Python",
+      "Flask",
+      "REST APIs",
+      "React",
+      "Leaflet & GeoJSON",
+      "MySQL",
+      "MongoDB",
+    ],
+    diagramType: "thermalx",
+    github: "https://github.com/PiushCodeCraft/ThermalX",
+    demo: "https://thermal-x-seven.vercel.app/",
+  },
+  {
+    id: "presilink",
+    number: "04",
+    featured: false,
+    title: "PresiLink — University Collaboration Platform",
+    category: "Full-Stack & GIS",
+    subtitle: "React · Node.js/Express · MongoDB · Flutter",
+    summary:
+      "Modular client-server web and Android platform built for Presidency University MCA cohorts (MCA01–MCA06) supporting verified academic notes, assignments, all-section group chat, and 4-role administration.",
+    highlights: [
+      "Architected a modular client-server platform with clean separation across the main API, standalone Admin service, React web SPA, and dual Flutter Android apps.",
+      "Enforced strict role-based and section-isolated permissions across Students, Class Representatives (CRs), Course Coordinators (CCs), and Administrators.",
+      "Implemented JWT access/refresh cookie rotation, %PDF magic-byte upload verification, automated contribution points, and 7-day MongoDB TTL group chat.",
+    ],
+    metrics: [
+      { label: "Clients", value: "Web + 2 Android" },
+      { label: "Collections", value: "13 MongoDB" },
+      { label: "Roles", value: "4 RBAC Tiers" },
+    ],
     technologies: [
       "React 18",
       "Node.js",
       "Express",
       "MongoDB",
       "Flutter",
+      "JWT Auth",
       "Tailwind CSS",
     ],
+    diagramType: "presilink",
     accessNote: "Campus Deployment · Private Repo",
   },
   {
-    id: 3,
-    title: "ThermalX — Geospatial Event Analysis",
-    category: "Cloud & GIS",
-    subtitle: "Hackathon · GIS & Frontend Integration",
-    description:
-      "Collaborative thermal anomaly detection and prioritization dashboard built for geospatial event monitoring. Led interactive Leaflet and GeoJSON map layers, thermal-event markers, and frontend-to-REST API integration.",
-    technologies: [
-      "React",
-      "TypeScript",
-      "Leaflet",
-      "GeoJSON",
-      "Node.js",
-      "MongoDB Atlas",
-    ],
-    github: "https://github.com/PiushCodeCraft/ThermalX",
-    demo: "https://thermal-x-seven.vercel.app/",
-  },
-  {
-    id: 4,
+    id: "indicrag",
+    number: "05",
+    featured: false,
     title: "IndicRAG — Multilingual Indian-Language RAG",
-    category: "AI & ML",
-    subtitle: "MCA Research Framework",
-    description:
-      "Document question-answering architecture for English, Odia, Hindi, and Kannada integrating Multilingual E5-base embeddings, FAISS dense search, BM25 lexical retrieval, Reciprocal Rank Fusion, BGE Reranker v2 M3, and 4-bit Qwen2.5-3B-Instruct with verifiable citations.",
+    category: "AI & Vision",
+    subtitle: "MCA Research · Hybrid Dense + Lexical QA",
+    summary:
+      "Multilingual document question-answering framework for English, Odia, Hindi, and Kannada combining Multilingual E5-base + FAISS, BM25, Reciprocal Rank Fusion, BGE Reranker v2 M3, and 4-bit Qwen2.5-3B-Instruct.",
+    highlights: [
+      "Designed a 5-layer architecture ingesting PDF, DOCX, and TXT documents into 500-token overlapping chunks with UTF-8 (utf8mb4) MySQL metadata tracking.",
+      "Combined 768-D Multilingual E5-base FAISS dense search with BM25 lexical scoring via Reciprocal Rank Fusion (k = 60) and cross-encoder reranking.",
+      "Enforced backend citation validation verifying document, chunk, and page references before returning grounded answers.",
+    ],
+    metrics: [
+      { label: "Languages", value: "EN · OR · HI · KN" },
+      { label: "Retrieval", value: "FAISS + BM25 + RRF" },
+      { label: "LLM", value: "Qwen2.5-3B 4-bit" },
+    ],
     technologies: [
       "FastAPI",
       "React",
-      "FAISS",
-      "BM25 + RRF",
       "PyTorch",
+      "FAISS",
+      "BM25",
       "MySQL 8.0",
     ],
-    accessNote: "Research Architecture",
+    diagramType: "indicrag",
+    accessNote: "MCA Research Architecture",
   },
   {
-    id: 5,
+    id: "cigarette-detection",
+    number: "06",
+    featured: false,
     title: "Cigarette Violation Detection",
-    category: "AI & ML",
-    subtitle: "Computer Vision Surveillance",
-    description:
-      "Automated surveillance pipeline that detects persons and cigarettes in video streams, tracks individuals using ByteTrack, associates detections to identify restricted-area smoking violations, and logs violation events.",
+    category: "AI & Vision",
+    subtitle: "YOLOv11 · ByteTrack · Computer Vision",
+    summary:
+      "Real-time surveillance pipeline detecting persons and cigarettes in CCTV footage, associating detections across frames with ByteTrack tracking to flag restricted-area smoking violations.",
+    highlights: [
+      "Built a dual-object detection workflow identifying persons and cigarette instances in real-time video streams using YOLOv11 and OpenCV.",
+      "Integrated ByteTrack multi-object tracking to maintain subject identity across frames and minimize false-positive violation alerts.",
+    ],
+    metrics: [
+      { label: "Detector", value: "YOLOv11" },
+      { label: "Tracker", value: "ByteTrack" },
+      { label: "Interface", value: "Flask Web" },
+    ],
     technologies: ["Python", "YOLOv11", "ByteTrack", "OpenCV", "Flask"],
+    diagramType: "generic",
     github:
       "https://github.com/prakashjenamathematics-prog/cigarette-violation-detection",
   },
   {
-    id: 6,
+    id: "leaf-disease",
+    number: "07",
+    featured: false,
     title: "AI Leaf Disease Prediction System",
-    category: "AI & ML",
-    subtitle: "CNN Plant Health Classifier",
-    description:
-      "Deep learning web application for diagnosing plant leaf diseases from uploaded images using convolutional neural networks, preprocessing pipelines, and disease guidance served via Flask.",
+    category: "AI & Vision",
+    subtitle: "TensorFlow · Keras CNN · Flask",
+    summary:
+      "Deep learning web application for rapid plant leaf disease diagnosis from uploaded images using convolutional neural networks, image preprocessing, and disease remediation guidance.",
+    highlights: [
+      "Trained and served a CNN image classification model using TensorFlow/Keras with preprocessing and augmentation pipelines.",
+      "Wrapped model inference in a clean Flask interface returning predicted disease classes and actionable plant care details.",
+    ],
+    metrics: [
+      { label: "Model", value: "CNN Classifier" },
+      { label: "Framework", value: "TensorFlow/Keras" },
+      { label: "Serving", value: "Flask API" },
+    ],
     technologies: ["Python", "TensorFlow", "Keras", "OpenCV", "Flask"],
+    diagramType: "generic",
     github:
       "https://github.com/prakashjenamathematics-prog/ai-leaf-disease-prediction",
   },
   {
-    id: 7,
+    id: "smart-hostel",
+    number: "08",
+    featured: false,
     title: "Smart Hostel Entry & Exit System",
-    category: "AI & ML",
-    subtitle: "Face Recognition Gate Monitoring",
-    description:
-      "Automated hostel attendance and security system replacing manual registers with real-time facial recognition, automatic IN/OUT logging, unknown-person alerts, and a warden dashboard.",
+    category: "AI & Vision",
+    subtitle: "Face Recognition · OpenCV · MySQL",
+    summary:
+      "Automated hostel gate monitoring and attendance system replacing manual registers with real-time facial recognition, automatic IN/OUT timestamp logging, and unknown-person alerts.",
+    highlights: [
+      "Automated student identification at hostel gates using OpenCV and face_recognition with direct IN/OUT logging into MySQL.",
+      "Built a warden dashboard for student enrollment, live attendance logs, unknown-visitor alerts, and reporting.",
+    ],
+    metrics: [
+      { label: "Recognition", value: "Real-Time Gate" },
+      { label: "Storage", value: "MySQL Logs" },
+      { label: "Security", value: "Admin Portal" },
+    ],
     technologies: ["Python", "OpenCV", "Face Recognition", "Flask", "MySQL"],
+    diagramType: "generic",
     github: "https://github.com/prakashjenamathematics-prog/smart-hostel-system",
   },
   {
-    id: 8,
+    id: "blood-bank",
+    number: "09",
+    featured: false,
     title: "Blood Bank Management System",
-    category: "Full-Stack",
-    subtitle: "Java/JSP Web Application",
-    description:
-      "Server-side web application for organizing blood donors, patient records, blood-group inventory, and hospital blood requests with structured relational storage.",
+    category: "Full-Stack & GIS",
+    subtitle: "Java · JSP · MySQL Relational Web App",
+    summary:
+      "Server-side web application managing blood donors, blood group stock levels, patient requests, and administrative inventory workflows on MySQL.",
+    highlights: [
+      "Implemented server-side Java/JSP controllers and MySQL relational schemas for structured donor, inventory, and request management.",
+      "Delivered clean administrative forms for stock updates, donor registration, and emergency request fulfillment.",
+    ],
+    metrics: [
+      { label: "Backend", value: "Java & JSP" },
+      { label: "Database", value: "MySQL" },
+      { label: "Domain", value: "Healthcare Ops" },
+    ],
     technologies: ["Java", "JSP", "MySQL", "HTML5", "CSS3"],
+    diagramType: "generic",
     github:
       "https://github.com/prakashjenamathematics-prog/blood-bank-management-system",
   },
 ];
 
-export default projects;
+export const flagshipProjects = allProjects.filter((p) => p.featured);
+export const secondaryProjects = allProjects.filter((p) => !p.featured);

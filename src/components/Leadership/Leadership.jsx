@@ -1,37 +1,29 @@
-import { FaTrophy, FaAward, FaUsers, FaCertificate } from "react-icons/fa";
+import { FaTrophy, FaAward, FaCertificate } from "react-icons/fa";
 
-const recognitions = [
+const honors = [
   {
     icon: <FaTrophy />,
     year: "2024 – 2025",
     title: "State Rajiv Gandhi Prativa Puraskar",
-    subtitle: "Government of Odisha State Honor",
+    issuer: "State-Level Recognition · Odisha",
     description:
-      "Awarded at the state level for academic excellence, community contribution, and youth leadership.",
+      "Honored at the state level for academic distinction, community leadership, and youth excellence.",
   },
   {
     icon: <FaAward />,
     year: "2023 – 2024",
-    title: "State NSS Best Volunteer Award",
-    subtitle: "National Service Scheme, Odisha",
+    title: "State NSS Award",
+    issuer: "National Service Scheme · Odisha",
     description:
-      "Recognized for sustained community outreach, district-level coordination, and civic service initiatives.",
-  },
-  {
-    icon: <FaUsers />,
-    year: "2025 – Present",
-    title: "GenAI Club — Coordinator & Marketing Head",
-    subtitle: "Presidency University, Bengaluru",
-    description:
-      "Planning and promoting Generative AI workshops, technical hackathons, and student collaboration events.",
+      "Recognized for sustained community service, district-level volunteer coordination, and civic impact.",
   },
   {
     icon: <FaCertificate />,
-    year: "Hackathons & Events",
-    title: "Certifications & Competitions",
-    subtitle: "AI RUSH HOUR · RRC 24-Hour · ThermalX",
+    year: "Hackathons & Campus",
+    title: "Technical Events & Competitions",
+    issuer: "ThermalX · AI RUSH HOUR · 24-Hr RRC",
     description:
-      "Earned Certificate of Appreciation at AI RUSH HOUR, completed the 24-Hour RRC Hackathon, and built GIS layers for ThermalX.",
+      "Built geospatial pipelines for ThermalX, earned Certificate of Appreciation at AI RUSH HOUR, and completed the 24-Hour RRC Hackathon.",
   },
 ];
 
@@ -39,44 +31,41 @@ export default function Leadership() {
   return (
     <section
       id="leadership"
-      className="py-20 bg-slate-50 border-b border-slate-200"
+      className="py-20 bg-[#f6f5f0] border-b border-[#e2dfd6]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold text-blue-700">
-            Awards &amp; Leadership
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#14532d]">
+            06 / Achievements
           </p>
           <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-slate-900">
-            Recognition &amp; Campus Impact
+            Honors &amp; Recognition
           </h2>
-          <p className="mt-3 text-base text-slate-600">
-            State-level honors, university club leadership, and technical
-            hackathon participation.
+          <p className="mt-2.5 text-base text-slate-600">
+            State-level awards in Odisha alongside competitive engineering
+            hackathons.
           </p>
         </div>
 
-        <div className="mt-10 grid sm:grid-cols-2 gap-5">
-          {recognitions.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-lg text-blue-700">
+        <div className="mt-10 grid md:grid-cols-3 gap-5">
+          {honors.map((item) => (
+            <div key={item.title} className="editorial-card p-6 flex flex-col">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f0fdf4] text-[#14532d]">
                   {item.icon}
                 </div>
-                <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
+                <span className="font-mono text-[11px] font-semibold text-slate-500">
                   {item.year}
                 </span>
               </div>
 
-              <h3 className="mt-4 text-lg font-bold text-slate-900">
+              <h3 className="mt-4 text-lg font-bold text-slate-900 leading-snug">
                 {item.title}
               </h3>
-              <p className="mt-0.5 text-xs font-medium text-blue-700">
-                {item.subtitle}
+              <p className="mt-1 font-mono text-xs text-[#14532d]">
+                {item.issuer}
               </p>
-              <p className="mt-3 text-sm leading-6 text-slate-600">
+              <p className="mt-3 text-sm text-slate-600 leading-6">
                 {item.description}
               </p>
             </div>

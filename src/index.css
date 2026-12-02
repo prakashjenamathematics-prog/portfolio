@@ -1,9 +1,15 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: "Outfit", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
   }
 
   * {
@@ -13,9 +19,9 @@
   body {
     margin: 0;
     padding: 0;
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
     color: #0f172a;
-    background-color: #f8fafc;
+    background-color: #f6f5f0;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
@@ -24,13 +30,24 @@
   h2,
   h3,
   h4 {
-    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
   }
 }
 
+.editorial-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e2da;
+  border-radius: 1rem;
+}
+
+.editorial-surface {
+  background-color: #efece5;
+  border: 1px solid #e2dfd6;
+}
+
 ::selection {
-  background-color: #1d4ed8;
+  background-color: #14532d;
   color: #ffffff;
 }
 
@@ -39,14 +56,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #efece5;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #c5c0b5;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #9c9689;
 }

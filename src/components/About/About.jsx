@@ -1,69 +1,71 @@
 import {
-  FaLaptopCode,
-  FaBrain,
   FaCloud,
+  FaTerminal,
+  FaServer,
   FaChalkboardTeacher,
 } from "react-icons/fa";
 
-const focusAreas = [
-  {
-    icon: <FaLaptopCode />,
-    title: "Full-Stack Systems",
-    caption: "React, Node.js, Flask, FastAPI, Flutter, and REST APIs.",
-  },
-  {
-    icon: <FaBrain />,
-    title: "Applied AI & Vision",
-    caption: "Deep learning, RAG pipelines, YOLOv11, and XGBoost models.",
-  },
+const pillars = [
   {
     icon: <FaCloud />,
-    title: "Cloud & Geospatial",
-    caption: "AWS IaaS, Terraform, Docker, Nginx, and GIS mapping.",
+    title: "Cloud Infrastructure",
+    caption: "Multi-AZ AWS VPCs, subnets, IAM, ALB, Auto Scaling & Terraform.",
+  },
+  {
+    icon: <FaTerminal />,
+    title: "Linux & Diagnostics",
+    caption: "Ubuntu, systemd, Nginx, Bash, ss, curl, and Windows Server basics.",
+  },
+  {
+    icon: <FaServer />,
+    title: "Backend & Databases",
+    caption: "Python, Java, Flask, REST APIs, MySQL, MongoDB, and React.",
   },
   {
     icon: <FaChalkboardTeacher />,
-    title: "Math & Teaching",
-    caption: "M.Sc. Mathematics and B.Tech. Probability & Stochastic Processes.",
+    title: "Mathematics & Clarity",
+    caption: "M.Sc. Mathematics & B.Tech. instruction at KGITIM, Odisha.",
   },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="py-20 bg-white border-b border-slate-200">
+    <section id="about" className="py-20 bg-white border-b border-[#e2dfd6]">
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-12 items-start">
-          {/* Narrative */}
+          {/* Editorial Bio */}
           <div className="lg:col-span-6">
-            <p className="text-sm font-semibold text-blue-700">About</p>
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#14532d]">
+              01 / Profile
+            </p>
             <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-slate-900">
-              Mathematics Meets Software Engineering
+              Engineering Systems With Mathematical Rigor
             </h2>
 
             <p className="mt-5 text-base text-slate-600 leading-7">
-              I am an MCA student at Presidency University, Bengaluru, with a
-              postgraduate degree in Mathematics and experience teaching B.Tech.
-              students as an Assistant Professor. My mathematical training gives
-              me a rigorous foundation for algorithms, statistical modeling, and
-              system architecture.
+              I am an MCA candidate at Presidency University, Bengaluru, with a
+              strong foundation in Cloud Infrastructure fundamentals, Operating
+              Systems, Computer Networks, Python, and Java. I design backend
+              REST APIs, model relational databases, and deploy production
+              services in Linux environments.
             </p>
 
             <p className="mt-4 text-base text-slate-600 leading-7">
-              Across my projects and research, I build end-to-end software—from
-              multi-role campus platforms and village-level GIS agricultural AI
-              to multilingual Retrieval-Augmented Generation and Terraform-managed
-              AWS infrastructure.
+              Combining an M.Sc. in Mathematics with university teaching
+              experience as an Assistant Professor at KGITIM, Odisha, I focus on
+              analyzing system performance, documenting architecture cleanly,
+              and shipping dependable software with cross-functional teams.
             </p>
           </div>
 
-          {/* Core Pillars */}
+          {/* Four Structured Pillars */}
           <div className="lg:col-span-6 grid sm:grid-cols-2 gap-4">
-            {focusAreas.map((item) => (
+            {pillars.map((item) => (
               <div
                 key={item.title}
-                className="rounded-xl border border-slate-200 bg-slate-50 p-5 transition-colors hover:border-blue-300 hover:bg-white"
+                className="rounded-2xl border border-[#e5e2da] bg-[#f6f5f0] p-5 transition-colors hover:border-[#14532d]/40 hover:bg-white"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-lg text-blue-700">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white border border-[#e5e2da] text-[#14532d]">
                   {item.icon}
                 </div>
                 <h3 className="mt-4 text-base font-bold text-slate-900">

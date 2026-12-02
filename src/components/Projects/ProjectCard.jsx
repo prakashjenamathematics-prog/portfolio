@@ -1,117 +1,97 @@
-import { FaGithub, FaExternalLinkAlt, FaLock } from "react-icons/fa";
 import {
-  MdCloudDone,
-  MdSchool,
-  MdMap,
-  MdAutoStories,
-  MdOutlineSmokeFree,
-  MdOutlineEnergySavingsLeaf,
-  MdHomeWork,
-  MdBloodtype,
-  MdOutlineSmartToy,
-} from "react-icons/md";
+  FaGithub,
+  FaExternalLinkAlt,
+  FaArrowRight,
+  FaLock,
+} from "react-icons/fa";
 
-const iconMap = {
-  "CloudOps Incident & SLA Platform": (
-    <MdCloudDone className="text-2xl text-blue-700" />
-  ),
-  "PresiLink — University Platform": (
-    <MdSchool className="text-2xl text-blue-700" />
-  ),
-  "ThermalX — Geospatial Event Analysis": (
-    <MdMap className="text-2xl text-sky-700" />
-  ),
-  "IndicRAG — Multilingual Indian-Language RAG": (
-    <MdAutoStories className="text-2xl text-indigo-700" />
-  ),
-  "Cigarette Violation Detection": (
-    <MdOutlineSmokeFree className="text-2xl text-slate-700" />
-  ),
-  "AI Leaf Disease Prediction System": (
-    <MdOutlineEnergySavingsLeaf className="text-2xl text-emerald-700" />
-  ),
-  "Smart Hostel Entry & Exit System": (
-    <MdHomeWork className="text-2xl text-blue-700" />
-  ),
-  "Blood Bank Management System": (
-    <MdBloodtype className="text-2xl text-rose-700" />
-  ),
-};
-
-export default function ProjectCard({ project }) {
-  const icon = iconMap[project.title] || (
-    <MdOutlineSmartToy className="text-2xl text-blue-700" />
-  );
-
+export default function ProjectCard({ project, onSelect }) {
   return (
-    <article className="h-full flex flex-col rounded-xl border border-slate-200 bg-white p-6 shadow-xs transition-all duration-200 hover:border-blue-300 hover:shadow-md">
-      {/* Top Row */}
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-slate-100">
-          {icon}
-        </div>
-        <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
+    <article className="editorial-card group h-full flex flex-col p-6 transition-all duration-200 hover:border-[#14532d]/50 hover:shadow-md">
+      {/* Meta Row */}
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-xs font-semibold text-slate-400">
+          {project.number}
+        </span>
+        <span className="rounded-md bg-[#f6f5f0] border border-[#e5e2da] px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700">
           {project.category}
         </span>
       </div>
 
-      {/* Title & Subtitle */}
-      <h3 className="mt-4 text-lg font-bold text-slate-900 leading-snug">
-        {project.title}
-      </h3>
-      <p className="mt-1 text-xs font-medium text-blue-700">
-        {project.subtitle}
-      </p>
+      {/* Title */}
+      <button
+        type="button"
+        onClick={() => onSelect(project)}
+        className="mt-4 text-left focus:outline-none"
+      >
+        <h3 className="text-xl font-bold text-slate-900 group-hover:text-[#14532d] transition-colors leading-snug">
+          {project.title}
+        </h3>
+        <p className="mt-1 font-mono text-xs text-[#14532d]">
+          {project.subtitle}
+        </p>
+      </button>
 
-      {/* Description */}
+      {/* Summary */}
       <p className="mt-3 flex-grow text-sm leading-6 text-slate-600">
-        {project.description}
+        {project.summary}
       </p>
 
-      {/* Tech Stack */}
+      {/* Stack */}
       <div className="mt-4 flex flex-wrap gap-1.5">
-        {project.technologies.map((tech) => (
+        {project.technologies.slice(0, 5).map((tech) => (
           <span
             key={tech}
-            className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700"
+            className="rounded-md border border-[#e5e2da] bg-[#f6f5f0] px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700"
           >
             {tech}
           </span>
         ))}
       </div>
 
-      {/* Actions */}
-      <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
-        {project.github && (
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[36px] items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:border-slate-900 hover:text-slate-900"
-          >
-            <FaGithub className="text-sm" />
-            GitHub
-          </a>
-        )}
+      {/* Footer Actions */}
+      <div className="mt-5 pt-4 border-t border-[#efece5] flex flex-wrap items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => onSelect(project)}
+          className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold text-[#14532d] hover:underline"
+        >
+          Architecture
+          <FaArrowRight className="text-[10px]" />
+        </button>
 
-        {project.demo && (
-          <a
-            href={project.demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[36px] items-center gap-2 rounded-lg bg-blue-700 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-800"
-          >
-            <FaExternalLinkAlt className="text-[11px]" />
-            Live Demo
-          </a>
-        )}
+        <div className="flex items-center gap-2">
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#d6d3c9] bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:border-slate-900 hover:text-slate-900"
+            >
+              <FaGithub />
+              GitHub
+            </a>
+          )}
 
-        {!project.github && !project.demo && project.accessNote && (
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
-            <FaLock className="text-[11px]" />
-            {project.accessNote}
-          </span>
-        )}
+          {project.demo && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg bg-[#14532d] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#166534]"
+            >
+              <FaExternalLinkAlt className="text-[10px]" />
+              Live
+            </a>
+          )}
+
+          {!project.github && !project.demo && project.accessNote && (
+            <span className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-500">
+              <FaLock className="text-[10px]" />
+              {project.accessNote}
+            </span>
+          )}
+        </div>
       </div>
     </article>
   );

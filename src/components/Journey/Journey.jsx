@@ -5,26 +5,26 @@ export default function Journey() {
   return (
     <section
       id="experience"
-      className="py-20 bg-slate-50 border-b border-slate-200"
+      className="py-20 bg-[#f6f5f0] border-b border-[#e2dfd6]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold text-blue-700">
-            Experience &amp; Research
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#14532d]">
+            04 / Experience &amp; Research
           </p>
           <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-slate-900">
-            Teaching, Leadership &amp; Papers
+            Teaching, Campus Roles &amp; Papers
           </h2>
-          <p className="mt-3 text-base text-slate-600">
-            Academic teaching experience alongside ongoing MCA research in
-            multilingual AI and agricultural GIS.
+          <p className="mt-2.5 text-base text-slate-600">
+            University teaching background paired with graduate research in
+            multilingual AI and geospatial decision systems.
           </p>
         </div>
 
-        {/* Experience */}
+        {/* Teaching & Leadership */}
         <div className="mt-10">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500 mb-4">
-            Experience
+          <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 mb-4">
+            Teaching &amp; Leadership Experience
           </h3>
           <div className="grid md:grid-cols-2 gap-5">
             {experienceItems.map((item) => (
@@ -34,7 +34,7 @@ export default function Journey() {
                 subtitle={item.organization}
                 period={item.period}
                 summary={item.summary}
-                tags={item.highlights}
+                tags={item.tags}
               />
             ))}
           </div>
@@ -42,7 +42,7 @@ export default function Journey() {
 
         {/* Research Papers */}
         <div className="mt-10">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500 mb-4">
+          <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 mb-4">
             Research &amp; Technical Papers
           </h3>
           <div className="grid md:grid-cols-2 gap-5">
@@ -51,6 +51,7 @@ export default function Journey() {
                 key={paper.id}
                 title={paper.title}
                 subtitle={paper.venue}
+                period={paper.period}
                 summary={paper.summary}
                 tags={paper.tags}
               />
