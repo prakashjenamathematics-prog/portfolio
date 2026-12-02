@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Outfit", "Inter", system-ui, sans-serif;
+  --font-heading: "Manrope", "Inter", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-odia: "Noto Sans Oriya", "Inter", sans-serif;
 }
 
 @layer base {
@@ -20,8 +20,8 @@
     margin: 0;
     padding: 0;
     font-family: var(--font-sans);
-    color: #0f172a;
-    background-color: #f6f5f0;
+    color: #1a1614;
+    background-color: #fbf8f1;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
@@ -30,25 +30,27 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-display);
-    letter-spacing: -0.025em;
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
   }
 }
 
-.editorial-card {
-  background-color: #ffffff;
-  border: 1px solid #e5e2da;
-  border-radius: 1rem;
+/* Authentic handloom cotton weave background subtle grain */
+.loom-canvas {
+  background-color: #fbf8f1;
+  background-image:
+    linear-gradient(to right, rgba(26, 22, 20, 0.018) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 22, 20, 0.018) 1px, transparent 1px);
+  background-size: 6px 6px;
 }
 
-.editorial-surface {
-  background-color: #efece5;
-  border: 1px solid #e2dfd6;
+.font-odia {
+  font-family: var(--font-odia);
 }
 
 ::selection {
-  background-color: #14532d;
-  color: #ffffff;
+  background-color: #8c1d18;
+  color: #fbf8f1;
 }
 
 ::-webkit-scrollbar {
@@ -56,14 +58,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #efece5;
+  background: #f3ede0;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c5c0b5;
+  background: #c7bba6;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9c9689;
+  background: #8c1d18;
 }

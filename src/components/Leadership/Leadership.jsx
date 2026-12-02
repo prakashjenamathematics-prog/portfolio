@@ -1,75 +1,58 @@
-import { FaTrophy, FaAward, FaCertificate } from "react-icons/fa";
-
 const honors = [
   {
-    icon: <FaTrophy />,
     year: "2024 – 2025",
     title: "State Rajiv Gandhi Prativa Puraskar",
-    issuer: "State-Level Recognition · Odisha",
-    description:
-      "Honored at the state level for academic distinction, community leadership, and youth excellence.",
+    detail:
+      "State-level recognition in Odisha for academic achievement and community leadership.",
   },
   {
-    icon: <FaAward />,
     year: "2023 – 2024",
     title: "State NSS Award",
-    issuer: "National Service Scheme · Odisha",
-    description:
-      "Recognized for sustained community service, district-level volunteer coordination, and civic impact.",
+    detail:
+      "Awarded at the state level for National Service Scheme volunteer leadership and civic outreach.",
   },
   {
-    icon: <FaCertificate />,
-    year: "Hackathons & Campus",
-    title: "Technical Events & Competitions",
-    issuer: "ThermalX · AI RUSH HOUR · 24-Hr RRC",
-    description:
-      "Built geospatial pipelines for ThermalX, earned Certificate of Appreciation at AI RUSH HOUR, and completed the 24-Hour RRC Hackathon.",
+    year: "Competitions",
+    title: "Hackathons & Campus Events",
+    detail:
+      "ThermalX Geospatial Hackathon, AI RUSH HOUR (Certificate of Appreciation), and 24-Hour RRC Hackathon.",
   },
 ];
 
 export default function Leadership() {
   return (
-    <section
-      id="leadership"
-      className="py-20 bg-[#f6f5f0] border-b border-[#e2dfd6]"
-    >
-      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#14532d]">
-            06 / Achievements
-          </p>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-slate-900">
-            Honors &amp; Recognition
-          </h2>
-          <p className="mt-2.5 text-base text-slate-600">
-            State-level awards in Odisha alongside competitive engineering
-            hackathons.
-          </p>
-        </div>
+    <section id="leadership" className="py-16 sm:py-20">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+        <div className="grid md:grid-cols-12 gap-8 md:gap-12">
+          <div className="md:col-span-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1614]">
+              Honors
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-[#6e6359]">
+              State awards in Odisha and technical recognition.
+            </p>
+          </div>
 
-        <div className="mt-10 grid md:grid-cols-3 gap-5">
-          {honors.map((item) => (
-            <div key={item.title} className="editorial-card p-6 flex flex-col">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f0fdf4] text-[#14532d]">
-                  {item.icon}
+          <div className="md:col-span-8 space-y-5">
+            {honors.map((item) => (
+              <div
+                key={item.title}
+                className="border-l-2 border-[#8c1d18] pl-5 py-1"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-base font-bold text-[#1a1614]">
+                    {item.title}
+                  </h3>
+                  <span className="text-xs font-semibold text-[#b4691e]">
+                    {item.year}
+                  </span>
                 </div>
-                <span className="font-mono text-[11px] font-semibold text-slate-500">
-                  {item.year}
-                </span>
+                <p className="mt-1 text-sm leading-6 text-[#4a423b]">
+                  {item.detail}
+                </p>
               </div>
-
-              <h3 className="mt-4 text-lg font-bold text-slate-900 leading-snug">
-                {item.title}
-              </h3>
-              <p className="mt-1 font-mono text-xs text-[#14532d]">
-                {item.issuer}
-              </p>
-              <p className="mt-3 text-sm text-slate-600 leading-6">
-                {item.description}
-              </p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

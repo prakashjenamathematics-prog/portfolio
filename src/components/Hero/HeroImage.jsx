@@ -1,55 +1,25 @@
-import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 import profile from "../../assets/images/prakash-profile.jpg";
+import { PasapalliRibbon } from "../Sambalpuri/SambalpuriMotifs";
 
 export default function HeroImage() {
   return (
-    <div className="editorial-card w-full p-3.5 flex flex-col justify-between shadow-2xs">
-      <div className="relative flex-1 min-h-[320px] sm:min-h-[380px] lg:min-h-0 overflow-hidden rounded-xl bg-[#efece5]">
-        <img
-          src={profile}
-          alt="Prakash Jena portrait"
-          className="h-full w-full object-cover object-top"
-        />
-      </div>
-
-      <div className="mt-3.5 flex items-center justify-between gap-3 px-1.5 pt-1">
-        <div className="min-w-0">
-          <p className="text-sm font-bold text-slate-900 truncate">
-            Prakash Jena
-          </p>
-          <p className="font-mono text-xs text-slate-500 truncate">
-            M.Sc. Math · MCA (2025–2027)
-          </p>
+    <figure className="mx-auto max-w-[330px] md:max-w-none">
+      <div className="flex overflow-hidden rounded-sm border border-[#1a1614] bg-white p-2 shadow-[6px_6px_0px_#dfd6c5]">
+        <div className="aspect-[4/4.7] flex-1 overflow-hidden bg-[#f4efe3]">
+          <img
+            src={profile}
+            alt="Prakash Jena"
+            className="h-full w-full object-cover object-top"
+          />
         </div>
-
-        <div className="flex items-center gap-2 shrink-0">
-          <a
-            href="https://github.com/prakashjenamathematics-prog"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#e5e2da] bg-[#f6f5f0] text-slate-700 transition-colors hover:border-slate-900 hover:bg-slate-900 hover:text-white"
-          >
-            <FaGithub className="text-base" />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/prakash-jena90789"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#e5e2da] bg-[#f6f5f0] text-slate-700 transition-colors hover:border-[#14532d] hover:bg-[#14532d] hover:text-white"
-          >
-            <FaLinkedin className="text-base" />
-          </a>
-          <a
-            href="mailto:prakashjena.mathematics@gmail.com"
-            aria-label="Email Prakash"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#e5e2da] bg-[#f6f5f0] text-slate-700 transition-colors hover:border-[#14532d] hover:bg-[#14532d] hover:text-white"
-          >
-            <FaEnvelope className="text-sm" />
-          </a>
+        <div className="ml-2 flex">
+          <PasapalliRibbon />
         </div>
       </div>
-    </div>
+      <figcaption className="mt-3 flex items-center justify-between text-xs text-[#6e6359]">
+        <span>Presidency University, Bengaluru</span>
+        <span className="font-odia text-[#8c1d18]">ଓଡ଼ିଶା · ବେଙ୍ଗାଲୁରୁ</span>
+      </figcaption>
+    </figure>
   );
 }

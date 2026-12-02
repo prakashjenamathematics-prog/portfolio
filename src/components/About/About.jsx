@@ -1,81 +1,66 @@
-import {
-  FaCloud,
-  FaTerminal,
-  FaServer,
-  FaChalkboardTeacher,
-} from "react-icons/fa";
-
-const pillars = [
+const focusLines = [
   {
-    icon: <FaCloud />,
-    title: "Cloud Infrastructure",
-    caption: "Multi-AZ AWS VPCs, subnets, IAM, ALB, Auto Scaling & Terraform.",
+    area: "Cloud & Linux",
+    detail:
+      "Designing AWS 2-tier VPC topologies with Terraform, isolating private subnets, configuring Nginx and systemd on Ubuntu, and diagnosing ports with ss and curl.",
   },
   {
-    icon: <FaTerminal />,
-    title: "Linux & Diagnostics",
-    caption: "Ubuntu, systemd, Nginx, Bash, ss, curl, and Windows Server basics.",
+    area: "Backend & Data",
+    detail:
+      "Writing REST APIs in Python (Flask, FastAPI) and Java, modeling normalized relational schemas in MySQL, and integrating MongoDB for event and campus systems.",
   },
   {
-    icon: <FaServer />,
-    title: "Backend & Databases",
-    caption: "Python, Java, Flask, REST APIs, MySQL, MongoDB, and React.",
+    area: "Applied AI & GIS",
+    detail:
+      "Building practical regional tools—from Odisha village-level GIS and crop-yield estimation to multilingual Odia/Indian-language document retrieval.",
   },
   {
-    icon: <FaChalkboardTeacher />,
-    title: "Mathematics & Clarity",
-    caption: "M.Sc. Mathematics & B.Tech. instruction at KGITIM, Odisha.",
+    area: "Mathematics & Teaching",
+    detail:
+      "M.Sc. in Mathematics and former B.Tech. Assistant Professor (Probability & Stochastic Processes), bringing clarity to architecture docs and team collaboration.",
   },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="py-20 bg-white border-b border-[#e2dfd6]">
-      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-12 items-start">
-          {/* Editorial Bio */}
-          <div className="lg:col-span-6">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#14532d]">
-              01 / Profile
-            </p>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-slate-900">
-              Engineering Systems With Mathematical Rigor
+    <section id="about" className="py-16 sm:py-20">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+        <div className="grid md:grid-cols-12 gap-8 md:gap-12">
+          <div className="md:col-span-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1614]">
+              About
             </h2>
-
-            <p className="mt-5 text-base text-slate-600 leading-7">
-              I am an MCA candidate at Presidency University, Bengaluru, with a
-              strong foundation in Cloud Infrastructure fundamentals, Operating
-              Systems, Computer Networks, Python, and Java. I design backend
-              REST APIs, model relational databases, and deploy production
-              services in Linux environments.
-            </p>
-
-            <p className="mt-4 text-base text-slate-600 leading-7">
-              Combining an M.Sc. in Mathematics with university teaching
-              experience as an Assistant Professor at KGITIM, Odisha, I focus on
-              analyzing system performance, documenting architecture cleanly,
-              and shipping dependable software with cross-functional teams.
+            <p className="mt-3 text-sm leading-6 text-[#6e6359]">
+              A brief background on how Mathematics and teaching led me into
+              cloud systems and software engineering.
             </p>
           </div>
 
-          {/* Four Structured Pillars */}
-          <div className="lg:col-span-6 grid sm:grid-cols-2 gap-4">
-            {pillars.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-[#e5e2da] bg-[#f6f5f0] p-5 transition-colors hover:border-[#14532d]/40 hover:bg-white"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white border border-[#e5e2da] text-[#14532d]">
-                  {item.icon}
+          <div className="md:col-span-8">
+            <p className="text-[15.5px] leading-7 text-[#3f3832]">
+              Before joining the MCA program at Presidency University,
+              Bengaluru, I completed my M.Sc. in Mathematics at Fakir Mohan
+              University and taught undergraduate B.Tech. students at KGITIM,
+              Odisha. Teaching Probability and Stochastic Processes trained me
+              to break complex systems down step by step and document how every
+              piece behaves.
+            </p>
+
+            <dl className="mt-8 divide-y divide-[#dfd6c5] border-t border-b border-[#dfd6c5]">
+              {focusLines.map((item) => (
+                <div
+                  key={item.area}
+                  className="py-4 grid sm:grid-cols-12 gap-2 sm:gap-4"
+                >
+                  <dt className="sm:col-span-4 text-sm font-bold text-[#8c1d18]">
+                    {item.area}
+                  </dt>
+                  <dd className="sm:col-span-8 text-sm leading-6 text-[#4a423b]">
+                    {item.detail}
+                  </dd>
                 </div>
-                <h3 className="mt-4 text-base font-bold text-slate-900">
-                  {item.title}
-                </h3>
-                <p className="mt-1.5 text-sm text-slate-600 leading-6">
-                  {item.caption}
-                </p>
-              </div>
-            ))}
+              ))}
+            </dl>
           </div>
         </div>
       </div>

@@ -1,26 +1,18 @@
 import HeroContent from "./HeroContent";
 import HeroImage from "./HeroImage";
-import HeroStats from "./HeroStats";
 
-export default function Hero({ onInspectProject }) {
+export default function Hero() {
   return (
-    <section
-      id="home"
-      className="pt-24 pb-14 sm:pt-28 sm:pb-18 border-b border-[#e2dfd6]"
-    >
-      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
-        {/* Top Asymmetric Bento Row */}
-        <div className="grid lg:grid-cols-12 gap-5 items-stretch">
-          <div className="lg:col-span-7 flex">
+    <section id="home" className="py-14 sm:py-20">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+        <div className="grid md:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="md:col-span-7 order-2 md:order-1">
             <HeroContent />
           </div>
-          <div className="lg:col-span-5 flex">
+          <div className="md:col-span-5 order-1 md:order-2">
             <HeroImage />
           </div>
         </div>
-
-        {/* Bottom Interactive Bento Strip */}
-        <HeroStats onInspectProject={onInspectProject} />
       </div>
     </section>
   );

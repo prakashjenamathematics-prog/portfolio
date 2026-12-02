@@ -1,33 +1,11 @@
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import {
-  FaEnvelope,
-  FaPhone,
-  FaMapMarkerAlt,
-  FaGithub,
-  FaLinkedin,
-  FaCheckCircle,
-  FaExclamationCircle,
-  FaCopy,
-  FaCheck,
-  FaDownload,
-} from "react-icons/fa";
+import { SambalpuriTopBorder } from "../Sambalpuri/SambalpuriMotifs";
 
 export default function Contact() {
   const form = useRef(null);
   const [loading, setLoading] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState({ type: "", message: "" });
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText("prakashjena.mathematics@gmail.com");
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      window.location.href = "mailto:prakashjena.mathematics@gmail.com";
-    }
-  };
 
   const sendEmail = (e) => {
     e.preventDefault();
@@ -44,7 +22,7 @@ export default function Contact() {
       .then(() => {
         setStatus({
           type: "success",
-          message: "Message sent. Thank you for reaching out.",
+          message: "Thank you — your message has been sent.",
         });
         form.current?.reset();
         setLoading(false);
@@ -53,7 +31,7 @@ export default function Contact() {
         setStatus({
           type: "error",
           message:
-            "Could not deliver via form. Please email prakashjena.mathematics@gmail.com directly.",
+            "Could not send right now. Please write directly to prakashjena.mathematics@gmail.com.",
         });
         setLoading(false);
       });
@@ -61,141 +39,99 @@ export default function Contact() {
 
   return (
     <>
-      <section id="contact" className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#14532d]">
-              07 / Contact
-            </p>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-slate-900">
-              Let&apos;s Connect
-            </h2>
-            <p className="mt-2.5 text-base text-slate-600">
-              Available for Cloud Infrastructure, Linux, Backend, and Full-Stack
-              Engineering roles or collaborations.
-            </p>
-          </div>
+      <section id="contact" className="py-16 sm:py-20">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8">
+          <div className="grid md:grid-cols-12 gap-10 md:gap-12">
+            {/* Direct Contact Info */}
+            <div className="md:col-span-5">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1614]">
+                Contact
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-[#4a423b]">
+                Open to Cloud Infrastructure, Linux, Backend, and Full-Stack
+                roles, internships, or collaborative engineering projects.
+              </p>
 
-          <div className="mt-10 grid lg:grid-cols-12 gap-8">
-            {/* Direct Channels */}
-            <div className="lg:col-span-5 space-y-4">
-              <div className="rounded-2xl border border-[#e5e2da] bg-[#f6f5f0] p-5">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#14532d] text-white">
-                      <FaEnvelope />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="font-mono text-[11px] uppercase text-slate-500">
-                        Email
-                      </p>
-                      <a
-                        href="mailto:prakashjena.mathematics@gmail.com"
-                        className="block text-sm font-semibold text-slate-900 truncate hover:text-[#14532d]"
-                      >
-                        prakashjena.mathematics@gmail.com
-                      </a>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={copyEmail}
-                    aria-label="Copy email address"
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#d6d3c9] bg-white text-slate-700 hover:border-slate-900"
-                  >
-                    {copied ? <FaCheck className="text-[#14532d]" /> : <FaCopy />}
-                  </button>
-                </div>
-              </div>
-
-              <a
-                href="tel:+919078934709"
-                className="flex items-center gap-3.5 rounded-2xl border border-[#e5e2da] bg-[#f6f5f0] p-5 transition-colors hover:border-[#14532d]/40 hover:bg-white"
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#111827] text-white">
-                  <FaPhone />
-                </div>
+              <dl className="mt-7 space-y-4 text-sm">
                 <div>
-                  <p className="font-mono text-[11px] uppercase text-slate-500">
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-[#8c1d18]">
+                    Email
+                  </dt>
+                  <dd className="mt-0.5">
+                    <a
+                      href="mailto:prakashjena.mathematics@gmail.com"
+                      className="font-medium text-[#1a1614] underline decoration-[#c7bba6] underline-offset-4 hover:text-[#8c1d18]"
+                    >
+                      prakashjena.mathematics@gmail.com
+                    </a>
+                  </dd>
+                </div>
+
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-[#8c1d18]">
                     Phone
-                  </p>
-                  <p className="text-sm font-semibold text-slate-900">
-                    +91-9078934709
-                  </p>
+                  </dt>
+                  <dd className="mt-0.5">
+                    <a
+                      href="tel:+919078934709"
+                      className="font-medium text-[#1a1614] hover:text-[#8c1d18]"
+                    >
+                      +91-9078934709
+                    </a>
+                  </dd>
                 </div>
-              </a>
 
-              <div className="flex items-center gap-3.5 rounded-2xl border border-[#e5e2da] bg-[#f6f5f0] p-5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white border border-[#e5e2da] text-[#14532d]">
-                  <FaMapMarkerAlt />
-                </div>
                 <div>
-                  <p className="font-mono text-[11px] uppercase text-slate-500">
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-[#8c1d18]">
                     Location
-                  </p>
-                  <p className="text-sm font-semibold text-slate-900">
+                  </dt>
+                  <dd className="mt-0.5 text-[#4a423b]">
                     Bengaluru, Karnataka, India
-                  </p>
+                  </dd>
                 </div>
-              </div>
 
-              {/* Resume Card */}
-              <div className="rounded-2xl border border-slate-800 bg-[#111827] p-5 text-white flex items-center justify-between gap-4">
-                <div>
-                  <p className="font-mono text-[11px] uppercase text-emerald-300">
-                    Curriculum Vitae
-                  </p>
-                  <p className="mt-0.5 text-sm font-semibold text-white">
-                    Prakash Jena — Updated PDF
-                  </p>
+                <div className="pt-2 flex flex-wrap gap-5 font-semibold">
+                  <a
+                    href="https://github.com/prakashjenamathematics-prog"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#1a1614] underline decoration-[#c7bba6] underline-offset-4 hover:text-[#8c1d18]"
+                  >
+                    GitHub
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/prakash-jena90789"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#1a1614] underline decoration-[#c7bba6] underline-offset-4 hover:text-[#8c1d18]"
+                  >
+                    LinkedIn
+                  </a>
+                  <a
+                    href="/resume.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#8c1d18] underline decoration-[#b4691e] underline-offset-4 hover:text-[#1a1614]"
+                  >
+                    Resume (PDF)
+                  </a>
                 </div>
-                <a
-                  href="/resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-slate-900 hover:bg-slate-100"
-                >
-                  <FaDownload className="text-[11px]" />
-                  PDF
-                </a>
-              </div>
-
-              <div className="flex items-center gap-3 pt-1">
-                <a
-                  href="https://github.com/prakashjenamathematics-prog"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#d6d3c9] bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-slate-900 hover:text-slate-900"
-                >
-                  <FaGithub />
-                  GitHub
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/in/prakash-jena90789"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#d6d3c9] bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-[#14532d] hover:text-[#14532d]"
-                >
-                  <FaLinkedin />
-                  LinkedIn
-                </a>
-              </div>
+              </dl>
             </div>
 
-            {/* Form */}
+            {/* Clean Understated Form */}
             <form
               ref={form}
               onSubmit={sendEmail}
-              className="lg:col-span-7 rounded-2xl border border-[#e5e2da] bg-[#f6f5f0] p-6 sm:p-8 space-y-5"
+              className="md:col-span-7 rounded-sm border border-[#dfd6c5] bg-white p-6 sm:p-8 space-y-4"
             >
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block mb-1.5 text-sm font-semibold text-slate-800"
+                    className="block mb-1.5 text-xs font-semibold uppercase tracking-wide text-[#4a423b]"
                   >
-                    Full Name
+                    Name
                   </label>
                   <input
                     id="contact-name"
@@ -203,16 +139,16 @@ export default function Contact() {
                     name="name"
                     required
                     placeholder="Your name"
-                    className="w-full min-h-[44px] rounded-xl border border-[#d6d3c9] bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#14532d] focus:outline-none focus:ring-2 focus:ring-[#14532d]/20"
+                    className="w-full min-h-[44px] rounded-sm border border-[#d4cab7] bg-[#fbf8f1] px-3.5 py-2 text-sm text-[#1a1614] placeholder:text-[#9c9184] focus:border-[#8c1d18] focus:bg-white focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block mb-1.5 text-sm font-semibold text-slate-800"
+                    className="block mb-1.5 text-xs font-semibold uppercase tracking-wide text-[#4a423b]"
                   >
-                    Email Address
+                    Email
                   </label>
                   <input
                     id="contact-email"
@@ -220,7 +156,7 @@ export default function Contact() {
                     name="email"
                     required
                     placeholder="you@example.com"
-                    className="w-full min-h-[44px] rounded-xl border border-[#d6d3c9] bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#14532d] focus:outline-none focus:ring-2 focus:ring-[#14532d]/20"
+                    className="w-full min-h-[44px] rounded-sm border border-[#d4cab7] bg-[#fbf8f1] px-3.5 py-2 text-sm text-[#1a1614] placeholder:text-[#9c9184] focus:border-[#8c1d18] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
@@ -228,7 +164,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="block mb-1.5 text-sm font-semibold text-slate-800"
+                  className="block mb-1.5 text-xs font-semibold uppercase tracking-wide text-[#4a423b]"
                 >
                   Subject
                 </label>
@@ -237,15 +173,15 @@ export default function Contact() {
                   type="text"
                   name="title"
                   required
-                  placeholder="Role, project, or collaboration"
-                  className="w-full min-h-[44px] rounded-xl border border-[#d6d3c9] bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#14532d] focus:outline-none focus:ring-2 focus:ring-[#14532d]/20"
+                  placeholder="Role or project inquiry"
+                  className="w-full min-h-[44px] rounded-sm border border-[#d4cab7] bg-[#fbf8f1] px-3.5 py-2 text-sm text-[#1a1614] placeholder:text-[#9c9184] focus:border-[#8c1d18] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block mb-1.5 text-sm font-semibold text-slate-800"
+                  className="block mb-1.5 text-xs font-semibold uppercase tracking-wide text-[#4a423b]"
                 >
                   Message
                 </label>
@@ -255,32 +191,27 @@ export default function Contact() {
                   rows="5"
                   required
                   placeholder="Write your message..."
-                  className="w-full rounded-xl border border-[#d6d3c9] bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 resize-none focus:border-[#14532d] focus:outline-none focus:ring-2 focus:ring-[#14532d]/20"
+                  className="w-full rounded-sm border border-[#d4cab7] bg-[#fbf8f1] px-3.5 py-2.5 text-sm text-[#1a1614] placeholder:text-[#9c9184] resize-none focus:border-[#8c1d18] focus:bg-white focus:outline-none"
                 />
               </div>
 
               {status.message && (
-                <div
+                <p
                   role="status"
-                  className={`flex items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium ${
+                  className={`rounded-sm border px-3.5 py-2.5 text-sm font-medium ${
                     status.type === "success"
-                      ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-                      : "border-rose-200 bg-rose-50 text-rose-900"
+                      ? "border-[#14532d]/30 bg-[#f0fdf4] text-[#14532d]"
+                      : "border-[#8c1d18]/30 bg-[#fef2f2] text-[#8c1d18]"
                   }`}
                 >
-                  {status.type === "success" ? (
-                    <FaCheckCircle className="shrink-0" />
-                  ) : (
-                    <FaExclamationCircle className="shrink-0" />
-                  )}
-                  <span>{status.message}</span>
-                </div>
+                  {status.message}
+                </p>
               )}
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full min-h-[46px] rounded-xl bg-[#14532d] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#166534] disabled:opacity-60"
+                className="min-h-[44px] rounded-sm bg-[#8c1d18] px-6 py-2.5 text-sm font-semibold text-[#fbf8f1] transition-colors hover:bg-[#701612] disabled:opacity-60"
               >
                 {loading ? "Sending..." : "Send Message"}
               </button>
@@ -289,42 +220,50 @@ export default function Contact() {
         </div>
       </section>
 
-      <footer className="border-t border-[#e2dfd6] bg-[#f6f5f0] py-8">
-        <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600">
-          <p className="font-mono text-xs">
-            © {new Date().getFullYear()} Prakash Jena · Bengaluru, India
-          </p>
-          <div className="flex items-center gap-5 text-xs font-medium">
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#14532d]"
-            >
-              Resume
-            </a>
-            <a
-              href="https://github.com/prakashjenamathematics-prog"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#14532d]"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://www.linkedin.com/in/prakash-jena90789"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#14532d]"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="#home"
-              className="font-semibold text-slate-900 hover:text-[#14532d]"
-            >
-              Top ↑
-            </a>
+      {/* Authentic Sambalpuri Aanchal Footer */}
+      <footer>
+        <SambalpuriTopBorder flip />
+        <div className="bg-[#1a1614] text-[#dfd6c5] py-8">
+          <div className="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div className="flex items-center gap-3">
+              <span className="font-heading text-sm font-bold text-[#fbf8f1]">
+                Prakash Jena
+              </span>
+              <span className="font-odia text-sm text-[#e2a754]">
+                ପ୍ରକାଶ ଜେନା
+              </span>
+              <span className="text-[#9c9184]">· Odisha &amp; Bengaluru</span>
+            </div>
+
+            <div className="flex items-center gap-5">
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#fbf8f1]"
+              >
+                Resume
+              </a>
+              <a
+                href="https://github.com/prakashjenamathematics-prog"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#fbf8f1]"
+              >
+                GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/prakash-jena90789"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#fbf8f1]"
+              >
+                LinkedIn
+              </a>
+              <a href="#home" className="text-[#e2a754] hover:text-[#fbf8f1]">
+                Top ↑
+              </a>
+            </div>
           </div>
         </div>
       </footer>
