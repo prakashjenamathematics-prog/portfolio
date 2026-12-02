@@ -23,15 +23,10 @@ function App() {
         <About />
         <SambalpuriDivider />
         <Projects />
-        <SambalpuriDivider />
         <Skills />
-        <SambalpuriDivider />
         <Journey />
-        <SambalpuriDivider />
         <Education />
-        <SambalpuriDivider />
         <Leadership />
-        <SambalpuriDivider />
         <Contact />
       </main>
     </div>

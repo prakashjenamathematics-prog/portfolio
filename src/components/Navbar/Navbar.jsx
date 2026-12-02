@@ -1,81 +1,116 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
+import { BandhaBullet } from "../Sambalpuri/SambalpuriMotifs";
 
 const navLinks = [
-  { name: "About", href: "#about" },
-  { name: "Work", href: "#projects" },
-  { name: "Skills", href: "#skills" },
-  { name: "Teaching", href: "#experience" },
-  { name: "Education", href: "#education" },
-  { name: "Contact", href: "#contact" },
+  { name: "About", href: "#about", id: "about" },
+  { name: "Projects", href: "#projects", id: "projects" },
+  { name: "Skills", href: "#skills", id: "skills" },
+  { name: "Teaching", href: "#experience", id: "experience" },
+  { name: "Education", href: "#education", id: "education" },
+  { name: "Contact", href: "#contact", id: "contact" },
 ];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+
+  useEffect(() => {
+    const ids = ["home", ...navLinks.map((n) => n.id)];
+    const nodes = ids.map((id) => document.getElementById(id)).filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35] }
+    );
+
+    nodes.forEach((n) => observer.observe(n));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <header className="sticky top-0 z-40 bg-[#fbf8f1]/95 backdrop-blur-sm border-b border-[#dfd6c5]">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        <div className="flex h-16 items-center justify-between">
-          {/* Name + Authentic Odia Script */}
-          <a href="#home" className="flex items-baseline gap-2.5 group">
-            <span className="font-heading text-lg font-extrabold tracking-tight text-[#1a1614] group-hover:text-[#8c1d18] transition-colors">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="flex h-16 items-center justify-between gap-4">
+          {/* Identity */}
+          <a href="#home" className="flex items-center gap-2.5 group min-w-0">
+            <BandhaBullet />
+            <span className="font-heading text-lg font-extrabold tracking-tight text-[#1a1614] group-hover:text-[#8c1d18] transition-colors truncate">
               Prakash Jena
             </span>
-            <span className="hidden sm:inline font-odia text-sm text-[#8c1d18]">
+            <span className="hidden sm:inline font-odia text-sm font-medium text-[#8c1d18] shrink-0">
               ପ୍ରକାଶ ଜେନା
             </span>
           </a>
 
-          {/* Plain Human Navigation */}
+          {/* Desktop Navigation */}
           <nav
             aria-label="Primary"
             className="hidden md:flex items-center gap-6 text-sm"
           >
-            {navLinks.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className="font-medium text-[#4a423b] transition-colors hover:text-[#8c1d18]"
-              >
-                {item.name}
-              </a>
-            ))}
+            {navLinks.map((item) => {
+              const active = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  className={`py-1 font-medium transition-colors border-b-2 ${
+                    active
+                      ? "border-[#8c1d18] text-[#1a1614] font-semibold"
+                      : "border-transparent text-[#4a423b] hover:text-[#8c1d18]"
+                  }`}
+                >
+                  {item.name}
+                </a>
+              );
+            })}
             <a
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#8c1d18] underline decoration-[#b4691e] decoration-2 underline-offset-4 hover:text-[#1a1614]"
+              className="rounded-md border border-[#8c1d18] bg-white px-3.5 py-1.5 text-sm font-semibold text-[#8c1d18] transition-colors hover:bg-[#8c1d18] hover:text-[#fbf8f1]"
             >
               Resume
             </a>
           </nav>
 
-          {/* Mobile Button */}
+          {/* Mobile Toggle */}
           <button
             type="button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#dfd6c5] bg-white text-2xl text-[#1a1614] md:hidden"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-[#dfd6c5] bg-white text-2xl text-[#1a1614] md:hidden"
           >
             {menuOpen ? <HiX /> : <HiMenuAlt3 />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Drawer */}
       {menuOpen && (
-        <div className="border-t border-[#dfd6c5] bg-[#fbf8f1] md:hidden">
+        <div className="border-t border-[#dfd6c5] bg-[#fbf8f1] md:hidden shadow-md">
           <nav className="flex flex-col px-5 py-3">
             {navLinks.map((item) => (
               <a
-                key={item.name}
+                key={item.id}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="flex min-h-[44px] items-center border-b border-[#ece5d7] text-sm font-medium text-[#1a1614]"
+                className={`flex min-h-[44px] items-center justify-between border-b border-[#ece5d7] text-sm font-medium ${
+                  activeSection === item.id
+                    ? "text-[#8c1d18] font-semibold"
+                    : "text-[#1a1614]"
+                }`}
               >
-                {item.name}
+                <span>{item.name}</span>
+                {activeSection === item.id && <BandhaBullet />}
               </a>
             ))}
             <a

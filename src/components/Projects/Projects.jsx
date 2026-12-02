@@ -1,8 +1,15 @@
 import { useState } from "react";
 import ProjectCard from "./ProjectCard";
 import { allProjects } from "./projectsData";
+import { BandhaBullet } from "../Sambalpuri/SambalpuriMotifs";
 
 const tabs = ["All", "Cloud & Linux", "Full-Stack & GIS", "AI & Vision"];
+const featuredIds = new Set([
+  "cloudops-iaas",
+  "thermalx",
+  "presilink",
+  "krushi-samruddhi",
+]);
 
 export default function Projects() {
   const [activeTab, setActiveTab] = useState("All");
@@ -14,23 +21,27 @@ export default function Projects() {
 
   return (
     <section id="projects" className="py-16 sm:py-20">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        {/* Heading + Clean Underlined Filter Tabs */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-6 border-b border-[#dfd6c5]">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1614]">
-              Selected Projects
-            </h2>
-            <p className="mt-2 text-sm text-[#6e6359]">
-              Cloud infrastructure, geospatial systems, web platforms, and AI
-              research builds.
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+        {/* Section Header + Responsive Filter Tabs */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-6 border-b border-[#dfd6c5]">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-2.5">
+              <BandhaBullet />
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1614]">
+                Selected Projects
+              </h2>
+            </div>
+            <p className="mt-2.5 prose-justify text-sm sm:text-[15px] leading-6 text-[#4a423b]">
+              Key cloud infrastructure, geospatial data pipelines, university
+              platforms, and applied AI builds ordered after my latest resume.
+              Expand any Architecture button to inspect its system flow.
             </p>
           </div>
 
           <div
             role="tablist"
-            aria-label="Filter projects"
-            className="flex flex-wrap gap-x-5 gap-y-2 text-sm"
+            aria-label="Filter projects by category"
+            className="flex flex-wrap gap-2"
           >
             {tabs.map((tab) => {
               const selected = activeTab === tab;
@@ -41,10 +52,10 @@ export default function Projects() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveTab(tab)}
-                  className={`pb-1.5 font-medium transition-colors border-b-2 ${
+                  className={`min-h-[40px] rounded-md px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors ${
                     selected
-                      ? "border-[#8c1d18] text-[#1a1614] font-semibold"
-                      : "border-transparent text-[#6e6359] hover:text-[#1a1614]"
+                      ? "bg-[#8c1d18] text-[#fbf8f1]"
+                      : "border border-[#dfd6c5] bg-white text-[#4a423b] hover:border-[#8c1d18] hover:text-[#1a1614]"
                   }`}
                 >
                   {tab}
@@ -54,10 +65,14 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* Clean Editorial List */}
-        <div className="divide-y divide-[#dfd6c5]">
+        {/* Balanced Responsive 2-Column Handloom Card Grid */}
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           {visibleProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              featured={featuredIds.has(project.id)}
+            />
           ))}
         </div>
       </div>

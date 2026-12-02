@@ -1,16 +1,16 @@
 import { useId } from "react";
 
 /**
- * Authentic Sambalpuri Pasapalli + Kumbha (Temple) woven border strip.
- * Uses traditional Odisha handloom colors:
+ * Authentic Sambalpuri Pasapalli + Bandha Rudraksha + Kumbha (Temple) woven border.
+ * Traditional Odisha handloom dyes:
  * - Loom Charcoal (#1A1614)
  * - Sambalpuri Vermilion Crimson (#8C1D18)
- * - Tussar Gold (#B4691E)
- * - Handloom Ivory (#FBF8F1)
+ * - Tussar Zari Gold (#B4691E / #D49B42)
+ * - Handloom Kora Ivory (#FBF8F1)
  */
 export function SambalpuriTopBorder({ flip = false }) {
   const id = useId().replace(/:/g, "");
-  const patternId = `sambalpuri-band-${id}`;
+  const patternId = `sambalpuri-dhadi-${id}`;
 
   return (
     <div
@@ -19,101 +19,144 @@ export function SambalpuriTopBorder({ flip = false }) {
       }`}
       aria-hidden="true"
     >
-      <svg className="block w-full h-[22px]" preserveAspectRatio="none">
+      <svg className="block w-full h-[26px]" preserveAspectRatio="none">
         <defs>
           <pattern
             id={patternId}
-            width="48"
-            height="22"
+            width="64"
+            height="26"
             patternUnits="userSpaceOnUse"
           >
-            {/* Base handloom dark band */}
-            <rect width="48" height="22" fill="#1A1614" />
+            {/* Base charcoal loom band */}
+            <rect width="64" height="26" fill="#1A1614" />
 
-            {/* Top gold weft thread */}
-            <rect y="0" width="48" height="2" fill="#B4691E" />
+            {/* Top double zari gold & crimson selvedge */}
+            <rect y="0" width="64" height="2" fill="#D49B42" />
+            <rect y="2" width="64" height="1.5" fill="#8C1D18" />
 
-            {/* Pasapalli checkerboard weave row */}
-            <rect x="0" y="3" width="6" height="4" fill="#FBF8F1" />
-            <rect x="6" y="3" width="6" height="4" fill="#8C1D18" />
-            <rect x="12" y="3" width="6" height="4" fill="#FBF8F1" />
-            <rect x="18" y="3" width="6" height="4" fill="#1A1614" />
-            <rect x="24" y="3" width="6" height="4" fill="#FBF8F1" />
-            <rect x="30" y="3" width="6" height="4" fill="#8C1D18" />
-            <rect x="36" y="3" width="6" height="4" fill="#FBF8F1" />
-            <rect x="42" y="3" width="6" height="4" fill="#1A1614" />
+            {/* Pasapalli checkerboard weave + stepped Bandha diamond */}
+            <rect x="0" y="4" width="6" height="4" fill="#FBF8F1" />
+            <rect x="6" y="4" width="6" height="4" fill="#8C1D18" />
+            <rect x="12" y="4" width="6" height="4" fill="#FBF8F1" />
+            <rect x="18" y="4" width="6" height="4" fill="#1A1614" />
 
-            <rect x="0" y="7" width="6" height="4" fill="#8C1D18" />
-            <rect x="6" y="7" width="6" height="4" fill="#FBF8F1" />
-            <rect x="12" y="7" width="6" height="4" fill="#1A1614" />
-            <rect x="18" y="7" width="6" height="4" fill="#FBF8F1" />
-            <rect x="24" y="7" width="6" height="4" fill="#8C1D18" />
-            <rect x="30" y="7" width="6" height="4" fill="#FBF8F1" />
-            <rect x="36" y="7" width="6" height="4" fill="#1A1614" />
-            <rect x="42" y="7" width="6" height="4" fill="#FBF8F1" />
+            <rect x="0" y="8" width="6" height="4" fill="#8C1D18" />
+            <rect x="6" y="8" width="6" height="4" fill="#FBF8F1" />
+            <rect x="12" y="8" width="6" height="4" fill="#1A1614" />
+            <rect x="18" y="8" width="6" height="4" fill="#FBF8F1" />
 
-            {/* Crimson dividing line */}
-            <rect y="11" width="48" height="2" fill="#8C1D18" />
-            <rect y="13" width="48" height="1.5" fill="#B4691E" />
+            {/* Center Bandha Rudraksha motif */}
+            <polygon points="32,4 40,8 32,12 24,8" fill="#8C1D18" />
+            <polygon points="32,5.5 36.5,8 32,10.5 27.5,8" fill="#FBF8F1" />
+            <rect x="31" y="7" width="2" height="2" fill="#1A1614" />
+
+            {/* Mirror Pasapalli squares */}
+            <rect x="40" y="4" width="6" height="4" fill="#FBF8F1" />
+            <rect x="46" y="4" width="6" height="4" fill="#8C1D18" />
+            <rect x="52" y="4" width="6" height="4" fill="#FBF8F1" />
+            <rect x="58" y="4" width="6" height="4" fill="#1A1614" />
+
+            <rect x="40" y="8" width="6" height="4" fill="#8C1D18" />
+            <rect x="46" y="8" width="6" height="4" fill="#FBF8F1" />
+            <rect x="52" y="8" width="6" height="4" fill="#1A1614" />
+            <rect x="58" y="8" width="6" height="4" fill="#FBF8F1" />
+
+            {/* Lower crimson + gold dividing threads */}
+            <rect y="12.5" width="64" height="2" fill="#8C1D18" />
+            <rect y="14.5" width="64" height="1.5" fill="#D49B42" />
 
             {/* Kumbha (Temple Spire) serrated triangle edge */}
-            <rect y="14.5" width="48" height="7.5" fill="#FBF8F1" />
-            <polygon points="0,14.5 6,21 12,14.5" fill="#8C1D18" />
-            <polygon points="12,14.5 18,21 24,14.5" fill="#1A1614" />
-            <polygon points="24,14.5 30,21 36,14.5" fill="#8C1D18" />
-            <polygon points="36,14.5 42,21 48,14.5" fill="#1A1614" />
-            {/* Tiny ivory Bandha dot inside each temple spire */}
-            <rect x="5" y="16" width="2" height="2" fill="#FBF8F1" />
-            <rect x="17" y="16" width="2" height="2" fill="#B4691E" />
-            <rect x="29" y="16" width="2" height="2" fill="#FBF8F1" />
-            <rect x="41" y="16" width="2" height="2" fill="#B4691E" />
+            <rect y="16" width="64" height="10" fill="#FBF8F1" />
+            <polygon points="0,16 8,24.5 16,16" fill="#8C1D18" />
+            <polygon points="16,16 24,24.5 32,16" fill="#1A1614" />
+            <polygon points="32,16 40,24.5 48,16" fill="#8C1D18" />
+            <polygon points="48,16 56,24.5 64,16" fill="#1A1614" />
+            {/* Tiny Bandha dot inside each temple spire */}
+            <rect x="7" y="18" width="2" height="2" fill="#FBF8F1" />
+            <rect x="23" y="18" width="2" height="2" fill="#D49B42" />
+            <rect x="39" y="18" width="2" height="2" fill="#FBF8F1" />
+            <rect x="55" y="18" width="2" height="2" fill="#D49B42" />
           </pattern>
         </defs>
-        <rect width="100%" height="22" fill={`url(#${patternId})`} />
+        <rect width="100%" height="26" fill={`url(#${patternId})`} />
       </svg>
     </div>
   );
 }
 
 /**
- * Vertical Pasapalli handloom edge ribbon used along the portrait frame.
+ * Vertical Pasapalli + stepped Bandha loom ribbon framing the portrait.
  */
 export function PasapalliRibbon() {
   const id = useId().replace(/:/g, "");
   const patternId = `pasapalli-vert-${id}`;
 
   return (
-    <div className="h-full w-[16px] shrink-0 overflow-hidden" aria-hidden="true">
-      <svg className="block h-full w-[16px]">
+    <div className="h-full w-[18px] shrink-0 overflow-hidden" aria-hidden="true">
+      <svg className="block h-full w-[18px]">
         <defs>
           <pattern
             id={patternId}
-            width="16"
-            height="32"
+            width="18"
+            height="36"
             patternUnits="userSpaceOnUse"
           >
-            <rect width="16" height="32" fill="#1A1614" />
-            <rect x="0" y="0" width="2" height="32" fill="#8C1D18" />
-            <rect x="14" y="0" width="2" height="32" fill="#B4691E" />
+            <rect width="18" height="36" fill="#1A1614" />
+            <rect x="0" y="0" width="2" height="36" fill="#8C1D18" />
+            <rect x="16" y="0" width="2" height="36" fill="#D49B42" />
 
             {/* Stepped Bandha Ikat diamond */}
-            <rect x="6" y="2" width="4" height="4" fill="#FBF8F1" />
-            <rect x="4" y="6" width="8" height="4" fill="#8C1D18" />
-            <rect x="6" y="6" width="4" height="4" fill="#FBF8F1" />
-            <rect x="2" y="10" width="12" height="4" fill="#FBF8F1" />
-            <rect x="6" y="10" width="4" height="4" fill="#1A1614" />
-            <rect x="4" y="14" width="8" height="4" fill="#8C1D18" />
-            <rect x="6" y="14" width="4" height="4" fill="#FBF8F1" />
-            <rect x="6" y="18" width="4" height="4" fill="#FBF8F1" />
+            <rect x="7" y="2" width="4" height="4" fill="#FBF8F1" />
+            <rect x="5" y="6" width="8" height="4" fill="#8C1D18" />
+            <rect x="7" y="6" width="4" height="4" fill="#FBF8F1" />
+            <rect x="3" y="10" width="12" height="4" fill="#FBF8F1" />
+            <rect x="7" y="10" width="4" height="4" fill="#1A1614" />
+            <rect x="5" y="14" width="8" height="4" fill="#8C1D18" />
+            <rect x="7" y="14" width="4" height="4" fill="#FBF8F1" />
+            <rect x="7" y="18" width="4" height="4" fill="#FBF8F1" />
 
             {/* Pasapalli squares */}
-            <rect x="3" y="24" width="5" height="4" fill="#FBF8F1" />
-            <rect x="8" y="24" width="5" height="4" fill="#8C1D18" />
-            <rect x="3" y="28" width="5" height="4" fill="#8C1D18" />
-            <rect x="8" y="28" width="5" height="4" fill="#FBF8F1" />
+            <rect x="3" y="25" width="6" height="5" fill="#FBF8F1" />
+            <rect x="9" y="25" width="6" height="5" fill="#8C1D18" />
+            <rect x="3" y="30" width="6" height="5" fill="#8C1D18" />
+            <rect x="9" y="30" width="6" height="5" fill="#FBF8F1" />
           </pattern>
         </defs>
-        <rect width="16" height="100%" fill={`url(#${patternId})`} />
+        <rect width="18" height="100%" fill={`url(#${patternId})`} />
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * Thin horizontal Pasapalli trim accent for featured handloom cards.
+ */
+export function SambalpuriCardTrim() {
+  const id = useId().replace(/:/g, "");
+  const patternId = `card-trim-${id}`;
+
+  return (
+    <div className="w-full h-[6px] overflow-hidden" aria-hidden="true">
+      <svg className="block w-full h-[6px]" preserveAspectRatio="none">
+        <defs>
+          <pattern
+            id={patternId}
+            width="24"
+            height="6"
+            patternUnits="userSpaceOnUse"
+          >
+            <rect width="24" height="6" fill="#1A1614" />
+            <rect x="0" y="0" width="6" height="3" fill="#8C1D18" />
+            <rect x="6" y="0" width="6" height="3" fill="#FBF8F1" />
+            <rect x="12" y="0" width="6" height="3" fill="#B4691E" />
+            <rect x="18" y="0" width="6" height="3" fill="#FBF8F1" />
+            <rect x="0" y="3" width="6" height="3" fill="#FBF8F1" />
+            <rect x="6" y="3" width="6" height="3" fill="#8C1D18" />
+            <rect x="12" y="3" width="6" height="3" fill="#FBF8F1" />
+            <rect x="18" y="3" width="6" height="3" fill="#1A1614" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="6" fill={`url(#${patternId})`} />
       </svg>
     </div>
   );
@@ -125,23 +168,74 @@ export function PasapalliRibbon() {
 export function SambalpuriDivider() {
   return (
     <div
-      className="max-w-5xl mx-auto px-5 sm:px-8 flex items-center gap-4 select-none"
+      className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 flex items-center gap-4 select-none"
       aria-hidden="true"
     >
       <div className="h-px flex-1 bg-[#dfd6c5]" />
-      <svg width="72" height="16" viewBox="0 0 72 16" fill="none">
-        {/* Left small stepped diamond */}
-        <polygon points="8,8 14,4 20,8 14,12" fill="#B4691E" />
-        <rect x="13" y="7" width="2" height="2" fill="#FBF8F1" />
-        {/* Center Sambalpuri Bandha diamond */}
-        <polygon points="26,8 36,1 46,8 36,15" fill="#8C1D18" />
-        <polygon points="31,8 36,4.5 41,8 36,11.5" fill="#FBF8F1" />
-        <rect x="34.5" y="6.5" width="3" height="3" fill="#1A1614" />
-        {/* Right small stepped diamond */}
-        <polygon points="52,8 58,4 64,8 58,12" fill="#B4691E" />
-        <rect x="57" y="7" width="2" height="2" fill="#FBF8F1" />
+      <svg width="92" height="18" viewBox="0 0 92 18" fill="none">
+        <polygon points="4,9 10,5 16,9 10,13" fill="#1A1614" />
+        <polygon points="20,9 26,4 32,9 26,14" fill="#B4691E" />
+        <rect x="25" y="8" width="2" height="2" fill="#FBF8F1" />
+        <polygon points="36,9 46,1 56,9 46,17" fill="#8C1D18" />
+        <polygon points="41,9 46,5 51,9 46,13" fill="#FBF8F1" />
+        <rect x="44.5" y="7.5" width="3" height="3" fill="#1A1614" />
+        <polygon points="60,9 66,4 72,9 66,14" fill="#B4691E" />
+        <rect x="65" y="8" width="2" height="2" fill="#FBF8F1" />
+        <polygon points="76,9 82,5 88,9 82,13" fill="#1A1614" />
       </svg>
       <div className="h-px flex-1 bg-[#dfd6c5]" />
     </div>
+  );
+}
+
+/**
+ * Subtle Bandha Ikat rosette medallion watermark for the hero sheet.
+ */
+export function BandhaMedallion({ className = "" }) {
+  return (
+    <svg
+      viewBox="0 0 120 120"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      <polygon
+        points="60,6 114,60 60,114 6,60"
+        stroke="#8C1D18"
+        strokeWidth="2"
+      />
+      <polygon
+        points="60,18 102,60 60,102 18,60"
+        stroke="#B4691E"
+        strokeWidth="1.5"
+        strokeDasharray="4 4"
+      />
+      <polygon
+        points="60,32 88,60 60,88 32,60"
+        stroke="#1A1614"
+        strokeWidth="1.5"
+      />
+      <polygon points="60,46 74,60 60,74 46,60" fill="#8C1D18" />
+      <rect x="57" y="57" width="6" height="6" fill="#FBF8F1" />
+    </svg>
+  );
+}
+
+/**
+ * Inline Sambalpuri diamond marker for section headings.
+ */
+export function BandhaBullet() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 14 14"
+      fill="none"
+      className="shrink-0"
+      aria-hidden="true"
+    >
+      <polygon points="7,1 13,7 7,13 1,7" fill="#8C1D18" />
+      <rect x="5.5" y="5.5" width="3" height="3" fill="#FBF8F1" />
+    </svg>
   );
 }
