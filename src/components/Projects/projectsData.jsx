@@ -68,7 +68,8 @@ export const allProjects = [
       "Tailwind CSS",
     ],
     diagramType: "presilink",
-    accessNote: "Campus Platform · Private Repo",
+    demo: "https://presi-link.vercel.app/",
+    accessNote: "Private Repo",
   },
   {
     id: "krushi-samruddhi",

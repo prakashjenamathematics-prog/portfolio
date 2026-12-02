@@ -277,7 +277,7 @@ export function PresiLinkDiagram() {
             w={104}
             h={110}
             title="Vercel Proxy"
-            lines={["/api/*", "/uploads/*", "HTTPS Rewrites", "CORS Policy"]}
+            lines={["presi-link.vercel", "/api/* · /uploads/*", "HTTPS Rewrites", "CORS Policy"]}
             variant="white"
           />
           <Node
