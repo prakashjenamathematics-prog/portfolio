@@ -10,21 +10,18 @@ import Contact from "./components/Contact/Contact";
 
 function App() {
   return (
-    <div
-      className="min-h-screen bg-cover bg-center bg-repeat"
-      style={{
-        backgroundImage: "url('/textures/paper-texture.jpg')",
-      }}
-    >
+    <div className="min-h-screen bg-slate-50 text-slate-900">
       <Navbar />
-      <Hero />
-      <About />
-      <Journey />
-      <Skills />
-      <Projects />
-      <Education />
-      <Leadership />
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Journey />
+        <Skills />
+        <Projects />
+        <Education />
+        <Leadership />
+        <Contact />
+      </main>
     </div>
   );
 }

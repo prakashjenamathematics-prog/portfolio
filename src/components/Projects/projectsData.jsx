@@ -1,127 +1,135 @@
+export const featuredProject = {
+  id: "krushi-samruddhi",
+  title: "Krushi Samruddhi Odisha AI",
+  subtitle: "MCA Major Project · Village-Level Agricultural GIS & AI Platform",
+  category: "AI & ML",
+  description:
+    "Bilingual (Odia & English) agricultural decision-support platform covering all 30 districts, 318 blocks, 7,283 Gram Panchayats, and 49,413 villages of Odisha. Combines Survey of India WGS84 GeoJSON village boundaries, live Open-Meteo & NASA POWER weather risk rules, XGBoost crop-yield forecasting (R² = 0.9438), Gymnasium DQN reinforcement learning resource policies, dual-CNN leaf disease detection (EfficientNet-B0 & MobileNetV3-Large + Grad-CAM), and the SATHI Odia AI assistant.",
+  technologies: [
+    "Python",
+    "Flask",
+    "React",
+    "MySQL",
+    "XGBoost",
+    "PyTorch",
+    "Gymnasium RL",
+    "GeoJSON / GIS",
+  ],
+  github: "https://github.com/prakashjenamathematics-prog/krushi-samruddhi-odisha-ai",
+};
+
 const projects = [
   {
     id: 1,
-    title: "VisionOS-AI",
-    status: "Ongoing",
+    title: "CloudOps Incident & SLA Platform",
+    category: "Cloud & GIS",
+    subtitle: "HA 2-Tier AWS IaaS · Terraform",
     description:
-      "An AI-powered intelligent platform built using React, Flask, Python, and Machine Learning to deliver modern vision-based applications with a clean, responsive, and scalable architecture.",
+      "Production-grade 2-tier enterprise incident platform on AWS with Multi-AZ VPC, ALB, Auto Scaling Ubuntu 24.04 EC2 instances (Nginx + Gunicorn/Flask), private RDS MySQL 8.0, keyless SSM operations, RBAC, P1–P4 SLA timers, mandatory RCA gates, and live MTTA/MTTR KPI reports.",
     technologies: [
-      "React",
-      "Vite",
-      "Tailwind CSS",
-      "Flask",
-      "Python",
-      "Machine Learning",
-      "AI",
+      "AWS IaaS",
+      "Terraform",
+      "Python Flask",
+      "Nginx",
+      "RDS MySQL",
+      "Docker",
     ],
-   
+    github: "https://github.com/prakashjenamathematics-prog/ha-2tier-cloud-iaas",
   },
-
   {
     id: 2,
-    title: "Cigarette Violation Detection in Restricted Areas",
-    status: "Completed",
+    title: "PresiLink — University Platform",
+    category: "Full-Stack",
+    subtitle: "Web Portal & Flutter Android Apps",
     description:
-      "An AI-powered surveillance system that detects cigarette smoking in restricted areas using YOLOv11 and OpenCV. The application analyzes CCTV footage in real time, identifies smoking violations, and helps organizations enforce no-smoking policies.",
+      "Full-stack academic collaboration platform for Presidency University MCA cohorts (MCA01–MCA06) supporting Students, Class Representatives, Course Coordinators, and Admins with verified PDF notes, assignments, all-section group chat, announcements, and standalone Flutter mobile apps.",
     technologies: [
-      "Python",
-      "YOLOv11",
-      "OpenCV",
-      "Flask",
-      "Computer Vision",
-      "Deep Learning",
+      "React 18",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Flutter",
+      "Tailwind CSS",
     ],
-    
+    accessNote: "Campus Deployment · Private Repo",
   },
-
   {
     id: 3,
-    title: "AI Leaf Disease Prediction",
-    status: "Completed",
+    title: "ThermalX — Geospatial Event Analysis",
+    category: "Cloud & GIS",
+    subtitle: "Hackathon · GIS & Frontend Integration",
     description:
-      "A deep learning application that detects plant leaf diseases using CNN models and image processing techniques, helping farmers identify diseases at an early stage.",
+      "Collaborative thermal anomaly detection and prioritization dashboard built for geospatial event monitoring. Led interactive Leaflet and GeoJSON map layers, thermal-event markers, and frontend-to-REST API integration.",
     technologies: [
-      "Python",
-      "TensorFlow",
-      "Flask",
-      "OpenCV",
-      "CNN",
+      "React",
+      "TypeScript",
+      "Leaflet",
+      "GeoJSON",
+      "Node.js",
+      "MongoDB Atlas",
     ],
-    
+    github: "https://github.com/PiushCodeCraft/ThermalX",
+    demo: "https://thermal-x-seven.vercel.app/",
   },
-
   {
     id: 4,
-    title: "Blood Bank Management System",
-    status: "Completed",
+    title: "IndicRAG — Multilingual Indian-Language RAG",
+    category: "AI & ML",
+    subtitle: "MCA Research Framework",
     description:
-      "A web-based blood bank management platform for managing donors, blood inventory, emergency requests, hospital records, and blood availability efficiently.",
+      "Document question-answering architecture for English, Odia, Hindi, and Kannada integrating Multilingual E5-base embeddings, FAISS dense search, BM25 lexical retrieval, Reciprocal Rank Fusion, BGE Reranker v2 M3, and 4-bit Qwen2.5-3B-Instruct with verifiable citations.",
     technologies: [
-      "Flask",
-      "Python",
-      "MySQL",
-      "Bootstrap",
+      "FastAPI",
+      "React",
+      "FAISS",
+      "BM25 + RRF",
+      "PyTorch",
+      "MySQL 8.0",
     ],
-   
+    accessNote: "Research Architecture",
   },
-
   {
     id: 5,
-    title: "Smart Hostel Management System",
-    status: "Completed",
+    title: "Cigarette Violation Detection",
+    category: "AI & ML",
+    subtitle: "Computer Vision Surveillance",
     description:
-      "A complete hostel management solution for student registration, room allocation, attendance tracking, fee management, complaints, and administrative operations.",
-    technologies: [
-      "Java",
-      "MySQL",
-      "HTML",
-      "CSS",
-    ],
-   
+      "Automated surveillance pipeline that detects persons and cigarettes in video streams, tracks individuals using ByteTrack, associates detections to identify restricted-area smoking violations, and logs violation events.",
+    technologies: ["Python", "YOLOv11", "ByteTrack", "OpenCV", "Flask"],
+    github:
+      "https://github.com/prakashjenamathematics-prog/cigarette-violation-detection",
   },
-
   {
     id: 6,
-    title: "Weather Web Application",
-    status: "Completed",
+    title: "AI Leaf Disease Prediction System",
+    category: "AI & ML",
+    subtitle: "CNN Plant Health Classifier",
     description:
-      "A responsive weather forecasting application that displays real-time weather information using REST APIs with a modern and user-friendly interface.",
-    technologies: [
-      "React",
-      "REST API",
-      "JavaScript",
-      "CSS",
-    ],
-   
+      "Deep learning web application for diagnosing plant leaf diseases from uploaded images using convolutional neural networks, preprocessing pipelines, and disease guidance served via Flask.",
+    technologies: ["Python", "TensorFlow", "Keras", "OpenCV", "Flask"],
+    github:
+      "https://github.com/prakashjenamathematics-prog/ai-leaf-disease-prediction",
   },
-
   {
     id: 7,
-    title: "Pathfinder Visualizer",
-    status: "Completed",
+    title: "Smart Hostel Entry & Exit System",
+    category: "AI & ML",
+    subtitle: "Face Recognition Gate Monitoring",
     description:
-      "An interactive visualization tool that demonstrates graph algorithms including Dijkstra, Breadth-First Search (BFS), Depth-First Search (DFS), and A* Search.",
-    technologies: [
-      "JavaScript",
-      "HTML",
-      "CSS",
-      "Algorithms",
-    ],
-    
+      "Automated hostel attendance and security system replacing manual registers with real-time facial recognition, automatic IN/OUT logging, unknown-person alerts, and a warden dashboard.",
+    technologies: ["Python", "OpenCV", "Face Recognition", "Flask", "MySQL"],
+    github: "https://github.com/prakashjenamathematics-prog/smart-hostel-system",
   },
-
   {
     id: 8,
-    title: "MoneyMap",
-    status: "Completed",
+    title: "Blood Bank Management System",
+    category: "Full-Stack",
+    subtitle: "Java/JSP Web Application",
     description:
-      "A personal finance management application that enables users to track income, expenses, savings, budgeting, and financial reports through an intuitive dashboard.",
-    technologies: [
-      "React",
-      "JavaScript",
-      "Chart.js",
-    ],
-   
+      "Server-side web application for organizing blood donors, patient records, blood-group inventory, and hospital blood requests with structured relational storage.",
+    technologies: ["Java", "JSP", "MySQL", "HTML5", "CSS3"],
+    github:
+      "https://github.com/prakashjenamathematics-prog/blood-bank-management-system",
   },
 ];
 

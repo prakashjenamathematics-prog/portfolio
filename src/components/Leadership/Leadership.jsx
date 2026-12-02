@@ -1,39 +1,37 @@
-import { motion } from "framer-motion";
-import {
-  FaUsers,
-  FaLightbulb,
-  FaComments,
-  FaBullseye,
-} from "react-icons/fa";
+import { FaTrophy, FaAward, FaUsers, FaCertificate } from "react-icons/fa";
 
-const leadershipData = [
+const recognitions = [
   {
-    icon: FaUsers,
-    title: "Team Collaboration",
+    icon: <FaTrophy />,
+    year: "2024 – 2025",
+    title: "State Rajiv Gandhi Prativa Puraskar",
+    subtitle: "Government of Odisha State Honor",
     description:
-      "Worked effectively with teams, contributing ideas, sharing knowledge, and ensuring successful project execution.",
-    color: "from-blue-500 to-cyan-500",
+      "Awarded at the state level for academic excellence, community contribution, and youth leadership.",
   },
   {
-    icon: FaLightbulb,
-    title: "Initiative",
+    icon: <FaAward />,
+    year: "2023 – 2024",
+    title: "State NSS Best Volunteer Award",
+    subtitle: "National Service Scheme, Odisha",
     description:
-      "Took ownership of tasks, proposed innovative solutions, and continuously looked for opportunities to improve outcomes.",
-    color: "from-purple-500 to-pink-500",
+      "Recognized for sustained community outreach, district-level coordination, and civic service initiatives.",
   },
   {
-    icon: FaComments,
-    title: "Communication",
+    icon: <FaUsers />,
+    year: "2025 – Present",
+    title: "GenAI Club — Coordinator & Marketing Head",
+    subtitle: "Presidency University, Bengaluru",
     description:
-      "Maintained clear communication with teammates and mentors, encouraging collaboration and transparency.",
-    color: "from-emerald-500 to-teal-500",
+      "Planning and promoting Generative AI workshops, technical hackathons, and student collaboration events.",
   },
   {
-    icon: FaBullseye,
-    title: "Problem Solving",
+    icon: <FaCertificate />,
+    year: "Hackathons & Events",
+    title: "Certifications & Competitions",
+    subtitle: "AI RUSH HOUR · RRC 24-Hour · ThermalX",
     description:
-      "Applied analytical thinking and logical decision-making to overcome technical and organizational challenges.",
-    color: "from-orange-500 to-red-500",
+      "Earned Certificate of Appreciation at AI RUSH HOUR, completed the 24-Hour RRC Hackathon, and built GIS layers for ThermalX.",
   },
 ];
 
@@ -41,105 +39,49 @@ export default function Leadership() {
   return (
     <section
       id="leadership"
-      className="py-24 bg-gradient-to-b from-white via-slate-50 to-white"
+      className="py-20 bg-slate-50 border-b border-slate-200"
     >
-      <div className="max-w-7xl mx-auto px-6">
-
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <span className="inline-block px-5 py-2 rounded-full bg-blue-100 text-blue-700 font-semibold tracking-wider">
-            LEADERSHIP
-          </span>
-
-          <h2 className="mt-6 text-5xl font-extrabold text-slate-900">
-            Leading Through
-            <span className="text-blue-600"> Collaboration</span>
-          </h2>
-
-          <p className="mt-6 max-w-3xl mx-auto text-lg text-slate-600 leading-8">
-            Leadership is about taking initiative, inspiring collaboration,
-            solving challenges, and creating meaningful impact while working
-            together toward shared goals.
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="max-w-2xl">
+          <p className="text-sm font-semibold text-blue-700">
+            Awards &amp; Leadership
           </p>
-        </motion.div>
-
-        {/* Cards */}
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {leadershipData.map((item, index) => {
-            const Icon = item.icon;
-
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                whileHover={{
-                  y: -8,
-                  scale: 1.03,
-                }}
-                className="group"
-              >
-                <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg hover:shadow-2xl transition-all duration-300">
-
-                  {/* Top Gradient */}
-                  <div className={`h-2 bg-gradient-to-r ${item.color}`}></div>
-
-                  {/* Glow */}
-                  <div
-                    className={`absolute -top-20 left-1/2 h-40 w-40 -translate-x-1/2 rounded-full bg-gradient-to-r ${item.color} blur-3xl opacity-0 transition-opacity duration-300 group-hover:opacity-20`}
-                  ></div>
-
-                  <div className="relative p-8">
-
-                    {/* Icon */}
-                    <div
-                      className={`mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r ${item.color} text-white text-3xl shadow-lg`}
-                    >
-                      <Icon />
-                    </div>
-
-                    {/* Title */}
-                    <h3 className="mt-6 text-xl font-bold text-center text-slate-900">
-                      {item.title}
-                    </h3>
-
-                    {/* Divider */}
-                    <div className="mx-auto mt-4 h-1 w-12 rounded-full bg-blue-500"></div>
-
-                    {/* Description */}
-                    <p className="mt-5 text-center text-sm leading-7 text-slate-600">
-                      {item.description}
-                    </p>
-
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
+          <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-slate-900">
+            Recognition &amp; Campus Impact
+          </h2>
+          <p className="mt-3 text-base text-slate-600">
+            State-level honors, university club leadership, and technical
+            hackathon participation.
+          </p>
         </div>
 
-        {/* Quote */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          viewport={{ once: true }}
-          className="mt-20 text-center"
-        >
-          <blockquote className="text-2xl italic font-medium text-slate-700 max-w-4xl mx-auto">
-            “Great software is built by great teams, and great teams are built
-            through trust, collaboration, and continuous learning.”
-          </blockquote>
-        </motion.div>
+        <div className="mt-10 grid sm:grid-cols-2 gap-5">
+          {recognitions.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-lg text-blue-700">
+                  {item.icon}
+                </div>
+                <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
+                  {item.year}
+                </span>
+              </div>
 
+              <h3 className="mt-4 text-lg font-bold text-slate-900">
+                {item.title}
+              </h3>
+              <p className="mt-0.5 text-xs font-medium text-blue-700">
+                {item.subtitle}
+              </p>
+              <p className="mt-3 text-sm leading-6 text-slate-600">
+                {item.description}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

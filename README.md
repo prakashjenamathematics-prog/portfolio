@@ -1,16 +1,25 @@
-# React + Vite
+# Prakash Jena — Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio of **Prakash Jena**, MCA student at Presidency University, Bengaluru (M.Sc. Mathematics, Fakir Mohan University).
 
-Currently, two official plugins are available:
+Live site: [portfolio-oc9o.vercel.app](https://portfolio-oc9o.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Highlights
+- **Flagship & Featured Projects:** Krushi Samruddhi Odisha AI, CloudOps Incident & SLA Platform (`ha-2tier-cloud-iaas`), PresiLink, ThermalX, IndicRAG, Cigarette Violation Detection, AI Leaf Disease Prediction, Smart Hostel System, and Blood Bank Management System.
+- **Experience & Research:** Assistant Professor (Mathematics), GenAI Club Coordinator & Marketing Head, and MCA research papers (`IndicRAG`, `Krushi Samruddhi Odisha`).
+- **Education, Awards & Resume:** Academic timeline, state-level honors, downloadable latest resume (`/resume.pdf`), and working EmailJS contact form.
 
-## React Compiler
+## Tech Stack
+- React 19, Vite, Tailwind CSS v4, React Icons, EmailJS
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Local Development
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Production Build
+```bash
+npm run lint
+npm run build
+```

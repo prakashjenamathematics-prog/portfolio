@@ -1,183 +1,121 @@
 import {
-  FaJava,
-  FaPython,
-  FaReact,
-  FaHtml5,
-  FaCss3Alt,
-  FaJs,
-  FaBootstrap,
-  FaGitAlt,
-  FaGithub,
   FaCode,
+  FaLayerGroup,
+  FaBrain,
+  FaCloud,
+  FaDatabase,
 } from "react-icons/fa";
 
-import {
-  SiTailwindcss,
-  SiMysql,
-  SiTensorflow,
-  SiOpencv,
-  SiScikitlearn,
-} from "react-icons/si";
-
-const categories = [
+const skillGroups = [
   {
-    title: "Programming Languages",
-    skills: [
-      {
-        name: "Java",
-        icon: <FaJava />,
-        color: "text-orange-500",
-      },
-      {
-        name: "Python",
-        icon: <FaPython />,
-        color: "text-blue-500",
-      },
-      {
-        name: "C Programming",
-        icon: <FaCode />,
-        color: "text-gray-700",
-      },
+    title: "Languages",
+    icon: <FaCode />,
+    items: ["Python", "Java", "JavaScript", "SQL", "C", "Dart"],
+  },
+  {
+    title: "Full-Stack & Mobile",
+    icon: <FaLayerGroup />,
+    items: [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Bootstrap",
+      "Node.js",
+      "Express",
+      "Flask",
+      "FastAPI",
+      "Flutter",
+      "REST APIs",
+      "HTML5 & CSS3",
+      "JSP",
     ],
   },
-
   {
-    title: "Web Development",
-    skills: [
-      {
-        name: "React",
-        icon: <FaReact />,
-        color: "text-cyan-500",
-      },
-      {
-        name: "HTML5",
-        icon: <FaHtml5 />,
-        color: "text-orange-600",
-      },
-      {
-        name: "CSS3",
-        icon: <FaCss3Alt />,
-        color: "text-blue-600",
-      },
-      {
-        name: "JavaScript",
-        icon: <FaJs />,
-        color: "text-yellow-400",
-      },
-      {
-        name: "Tailwind CSS",
-        icon: <SiTailwindcss />,
-        color: "text-sky-500",
-      },
-      {
-        name: "Bootstrap",
-        icon: <FaBootstrap />,
-        color: "text-purple-600",
-      },
+    title: "AI, ML & Computer Vision",
+    icon: <FaBrain />,
+    items: [
+      "TensorFlow",
+      "Keras",
+      "PyTorch",
+      "OpenCV",
+      "YOLOv11",
+      "Scikit-learn",
+      "XGBoost",
+      "FAISS",
+      "NumPy",
+      "Pandas",
+      "Grad-CAM",
     ],
   },
-
   {
-    title: "AI & Machine Learning",
-    skills: [
-      {
-        name: "TensorFlow",
-        icon: <SiTensorflow />,
-        color: "text-orange-500",
-      },
-      {
-        name: "OpenCV",
-        icon: <SiOpencv />,
-        color: "text-green-600",
-      },
-      {
-        name: "Scikit-Learn",
-        icon: <SiScikitlearn />,
-        color: "text-orange-400",
-      },
+    title: "Cloud, DevOps & GIS",
+    icon: <FaCloud />,
+    items: [
+      "AWS (VPC, EC2, ALB, RDS, S3, SSM)",
+      "Terraform",
+      "Docker",
+      "Nginx",
+      "Gunicorn",
+      "Linux",
+      "GeoJSON",
+      "Leaflet",
     ],
   },
-
   {
-    title: "Database & Tools",
-    skills: [
-      {
-        name: "MySQL",
-        icon: <SiMysql />,
-        color: "text-blue-600",
-      },
-      {
-        name: "Git",
-        icon: <FaGitAlt />,
-        color: "text-red-500",
-      },
-      {
-        name: "GitHub",
-        icon: <FaGithub />,
-        color: "text-gray-800",
-      },
-      {
-        name: "VS Code",
-        icon: <FaCode />,
-        color: "text-blue-500",
-      },
+    title: "Databases & Core CS",
+    icon: <FaDatabase />,
+    items: [
+      "MySQL",
+      "MongoDB",
+      "SQLite",
+      "Git & GitHub",
+      "Data Structures & Algorithms",
+      "OOP",
+      "DBMS",
+      "Operating Systems",
+      "Computer Networks",
     ],
   },
 ];
 
 export default function Skills() {
   return (
-    <section
-      id="skills"
-      className="py-24 bg-gradient-to-b from-white to-slate-50"
-    >
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Heading */}
-
-        <div className="text-center mb-16">
-          <p className="uppercase tracking-[6px] text-blue-600 font-semibold">
-            My Skills
-          </p>
-
-          <h2 className="text-5xl font-bold text-slate-900 mt-4">
-            Technologies I Work With
+    <section id="skills" className="py-20 bg-white border-b border-slate-200">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="max-w-2xl">
+          <p className="text-sm font-semibold text-blue-700">Technical Skills</p>
+          <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-slate-900">
+            Tools &amp; Technologies
           </h2>
-
-          <p className="mt-5 text-gray-600 max-w-3xl mx-auto leading-8">
-            My technical toolkit includes programming languages,
-            frameworks, AI technologies, databases and development tools
-            used to build modern software applications.
+          <p className="mt-3 text-base text-slate-600">
+            Core languages, frameworks, AI libraries, and cloud infrastructure
+            used across production and research builds.
           </p>
         </div>
 
-        {/* Categories */}
-
-        <div className="grid md:grid-cols-2 gap-8">
-          {categories.map((category) => (
+        <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {skillGroups.map((group) => (
             <div
-              key={category.title}
-              className="bg-white rounded-3xl border border-gray-200 shadow-lg p-8 hover:-translate-y-2 hover:shadow-2xl transition-all duration-300"
+              key={group.title}
+              className="rounded-xl border border-slate-200 bg-slate-50 p-6"
             >
-              <h3 className="text-2xl font-bold text-slate-900 mb-8">
-                {category.title}
-              </h3>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-base text-blue-700">
+                  {group.icon}
+                </div>
+                <h3 className="text-base font-bold text-slate-900">
+                  {group.title}
+                </h3>
+              </div>
 
-              <div className="grid sm:grid-cols-2 gap-5">
-                {category.skills.map((skill) => (
-                  <div
-                    key={skill.name}
-                    className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-gray-100 hover:bg-blue-50 transition-all duration-300"
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700"
                   >
-                    <div className={`text-4xl ${skill.color}`}>
-                      {skill.icon}
-                    </div>
-
-                    <div>
-                      <h4 className="font-semibold text-slate-800">
-                        {skill.name}
-                      </h4>
-                    </div>
-                  </div>
+                    {skill}
+                  </span>
                 ))}
               </div>
             </div>

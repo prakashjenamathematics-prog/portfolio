@@ -1,45 +1,52 @@
-import { FaLaptopCode, FaAward, FaUsers, FaGraduationCap } from "react-icons/fa";
+import {
+  FaLaptopCode,
+  FaChalkboardTeacher,
+  FaAward,
+  FaGraduationCap,
+} from "react-icons/fa";
 
 const stats = [
   {
     icon: <FaLaptopCode />,
-    number: "5+",
-    title: "Projects",
+    value: "9",
+    label: "Projects & Research",
+  },
+  {
+    icon: <FaChalkboardTeacher />,
+    value: "1 Yr",
+    label: "Assistant Professor",
   },
   {
     icon: <FaAward />,
-    number: "2",
-    title: "State Awards",
-  },
-  {
-    icon: <FaUsers />,
-    number: "5+",
-    title: "Years Leadership",
+    value: "2",
+    label: "State-Level Awards",
   },
   {
     icon: <FaGraduationCap />,
-    number: "MCA",
-    title: "Student",
+    value: "MCA",
+    label: "M.Sc. Mathematics",
   },
 ];
 
 export default function HeroStats() {
   return (
-    <div className="mt-20 grid grid-cols-2 lg:grid-cols-4 gap-6">
-      {stats.map((item, index) => (
+    <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+      {stats.map((item) => (
         <div
-          key={index}
-          className="bg-white rounded-2xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300"
+          key={item.label}
+          className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs"
         >
-          <div className="text-4xl text-blue-600 mb-4 flex justify-center">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-lg text-blue-700">
             {item.icon}
           </div>
-
-          <h2 className="text-3xl font-bold text-slate-900">
-            {item.number}
-          </h2>
-
-          <p className="text-gray-500 mt-2">{item.title}</p>
+          <div className="min-w-0">
+            <p className="text-xl sm:text-2xl font-bold text-slate-900 leading-tight">
+              {item.value}
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 truncate">
+              {item.label}
+            </p>
+          </div>
         </div>
       ))}
     </div>

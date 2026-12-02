@@ -1,72 +1,49 @@
-import {
-  FaCalculator,
-  FaUsers,
-  FaLaptopCode,
-  FaBrain,
-  FaPuzzlePiece,
-  FaRocket,
-} from "react-icons/fa";
-
-const journey = [
+export const experienceItems = [
   {
-    id: 1,
-    title: "Mathematics",
-    subtitle: "Strong Foundation",
-    icon: FaCalculator,
-    color: "from-sky-500 to-blue-600",
-    description:
-      "Developed strong analytical thinking and logical reasoning through Mathematics.",
+    id: "exp-1",
+    role: "Assistant Professor — Mathematics",
+    organization: "Undergraduate B.Tech. Program",
+    period: "2024 – 2025",
+    summary:
+      "Taught B.Tech. engineering students with a specialization in Probability and Stochastic Processes, strengthening analytical rigor and technical communication.",
+    highlights: [
+      "Probability & Stochastic Processes",
+      "B.Tech. Curriculum Delivery",
+      "Analytical Mentorship",
+    ],
   },
-
   {
-    id: 2,
-    title: "Leadership",
-    subtitle: "Team Collaboration",
-    icon: FaUsers,
-    color: "from-violet-500 to-purple-600",
-    description:
-      "Improved communication, teamwork, and leadership while organizing academic activities.",
-  },
-
-  {
-    id: 3,
-    title: "Development",
-    subtitle: "Full Stack",
-    icon: FaLaptopCode,
-    color: "from-indigo-500 to-blue-600",
-    description:
-      "Built modern web applications using Java, React, Flask, MySQL, HTML, CSS, and JavaScript.",
-  },
-
-  {
-    id: 4,
-    title: "Artificial Intelligence",
-    subtitle: "Machine Learning",
-    icon: FaBrain,
-    color: "from-emerald-500 to-teal-600",
-    description:
-      "Worked on AI-powered applications using Python, TensorFlow, CNNs, and Computer Vision.",
-  },
-
-  {
-    id: 5,
-    title: "Problem Solving",
-    subtitle: "DSA & Logic",
-    icon: FaPuzzlePiece,
-    color: "from-orange-500 to-red-500",
-    description:
-      "Practiced Data Structures, Algorithms, Java programming, and debugging to solve real-world problems.",
-  },
-
-  {
-    id: 6,
-    title: "Career Goal",
-    subtitle: "Future Vision",
-    icon: FaRocket,
-    color: "from-cyan-500 to-indigo-600",
-    description:
-      "Aspiring to become a Software Engineer building scalable and AI-powered applications.",
+    id: "exp-2",
+    role: "Event Coordinator & Marketing Head",
+    organization: "GenAI Club · Presidency University, Bengaluru",
+    period: "2025 – Present",
+    summary:
+      "Leading technical event planning, student outreach, and competition coordination for Generative AI initiatives across campus.",
+    highlights: [
+      "Technical Workshops",
+      "GenAI Competitions",
+      "Campus Outreach",
+    ],
   },
 ];
 
-export default journey;
+export const researchItems = [
+  {
+    id: "res-1",
+    title:
+      "IndicRAG: Multilingual Retrieval-Augmented Generation for Indian Languages",
+    venue: "MCA Research Paper · Presidency University, Bengaluru",
+    summary:
+      "Unified document QA framework for English, Odia, Hindi, and Kannada combining Multilingual E5-base + FAISS dense search, BM25 lexical retrieval, Reciprocal Rank Fusion, BGE Reranker v2 M3, and 4-bit Qwen2.5-3B-Instruct with page-level citation validation.",
+    tags: ["Multilingual RAG", "FAISS", "BM25 + RRF", "FastAPI", "React"],
+  },
+  {
+    id: "res-2",
+    title:
+      "Krushi Samruddhi Odisha: A GIS-Enabled Framework for Agricultural Decision Support",
+    venue: "IEEE Conference Format Paper · School of Information Science",
+    summary:
+      "Presents a layered software architecture connecting Odisha LGD administrative registries, WGS84 GeoJSON village boundaries, weather telemetry, and reproducible evaluation protocols for crop-yield estimation and plant-disease classification.",
+    tags: ["GIS & GeoJSON", "LGD Interoperability", "XGBoost", "CNN", "Flask"],
+  },
+];

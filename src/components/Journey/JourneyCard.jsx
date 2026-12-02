@@ -1,65 +1,41 @@
-import { motion } from "framer-motion";
-
 export default function JourneyCard({
   title,
   subtitle,
-  description,
-  icon: Icon,
-  color,
+  period,
+  summary,
+  tags = [],
 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      whileHover={{
-        y: -8,
-        scale: 1.03,
-      }}
-      transition={{ duration: 0.4 }}
-      viewport={{ once: true }}
-      className="group w-full max-w-[320px]"
-    >
-      <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg transition-all duration-300 hover:shadow-2xl">
-
-        {/* Top Gradient */}
-        <div className={`h-2 bg-gradient-to-r ${color}`}></div>
-
-        {/* Hover Glow */}
-        <div
-          className={`absolute -top-20 left-1/2 h-40 w-40 -translate-x-1/2 rounded-full bg-gradient-to-r ${color} opacity-0 blur-3xl transition-opacity duration-300 group-hover:opacity-20`}
-        ></div>
-
-        <div className="relative p-6">
-
-          {/* Icon */}
-          <motion.div
-            whileHover={{ rotate: 360 }}
-            transition={{ duration: 0.8 }}
-            className={`mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r ${color} text-3xl text-white shadow-lg`}
-          >
-            <Icon />
-          </motion.div>
-
-          {/* Title */}
-          <h3 className="mt-5 text-center text-xl font-bold text-slate-900">
-            {title}
-          </h3>
-
-          {/* Subtitle */}
-          <p className="mt-1 text-center text-sm font-medium text-blue-600">
-            {subtitle}
-          </p>
-
-          {/* Divider */}
-          <div className="mx-auto mt-4 h-1 w-12 rounded-full bg-blue-500"></div>
-
-          {/* Description */}
-          <p className="mt-4 text-center text-sm leading-7 text-slate-600">
-            {description}
-          </p>
-
-        </div>
+    <article className="h-full flex flex-col rounded-xl border border-slate-200 bg-white p-6 shadow-xs transition-shadow hover:shadow-md">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <h3 className="text-lg font-bold text-slate-900 leading-snug">
+          {title}
+        </h3>
+        {period && (
+          <span className="shrink-0 rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
+            {period}
+          </span>
+        )}
       </div>
-    </motion.div>
+
+      <p className="mt-1 text-sm font-medium text-blue-700">{subtitle}</p>
+
+      <p className="mt-3 flex-grow text-sm text-slate-600 leading-6">
+        {summary}
+      </p>
+
+      {tags.length > 0 && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+    </article>
   );
 }
