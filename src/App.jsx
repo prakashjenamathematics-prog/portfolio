@@ -14,7 +14,7 @@ import Contact from "./components/Contact/Contact";
 
 function App() {
   return (
-    <div className="min-h-screen loom-canvas text-[#1a1614]">
+    <div className="min-h-screen w-full overflow-x-clip loom-canvas text-[#1a1614]">
       <SambalpuriTopBorder />
       <Navbar />
       <main>

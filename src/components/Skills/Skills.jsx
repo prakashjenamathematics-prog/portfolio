@@ -91,12 +91,12 @@ const skillGroups = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-16 sm:py-20 loom-band">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+    <section id="skills" className="section-pad loom-band">
+      <div className="site-container">
         <div className="max-w-2xl">
           <div className="flex items-center gap-2.5">
             <BandhaBullet />
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1614]">
+            <h2 className="fluid-h2 font-bold text-[#1a1614]">
               Technical Skills
             </h2>
           </div>
@@ -107,25 +107,25 @@ export default function Skills() {
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+        <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch">
           {skillGroups.map((group) => (
             <div
               key={group.category}
-              className="loom-card p-6 flex flex-col justify-between"
+              className="loom-card p-4 sm:p-6 flex flex-col justify-between"
             >
               <div>
-                <h3 className="text-base font-bold text-[#1a1614] pb-2.5 border-b border-[#ece5d7]">
+                <h3 className="text-[15px] sm:text-base font-bold text-[#1a1614] pb-2 border-b border-[#ece5d7]">
                   {group.category}
                 </h3>
-                <p className="mt-3 prose-justify text-xs sm:text-sm leading-6 text-[#5a5047]">
+                <p className="mt-2.5 prose-justify text-xs sm:text-sm leading-6 text-[#5a5047]">
                   {group.summary}
                 </p>
 
-                <div className="mt-4 flex flex-wrap gap-1.5">
+                <div className="mt-3.5 flex flex-wrap gap-1.5">
                   {group.items.map((item) => (
                     <span
                       key={item}
-                      className="rounded-sm border border-[#e5dccb] bg-[#fbf8f1] px-2.5 py-1 text-xs font-medium text-[#1a1614]"
+                      className="rounded-sm border border-[#e5dccb] bg-[#fbf8f1] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[11px] sm:text-xs font-medium text-[#1a1614]"
                     >
                       {item}
                     </span>

@@ -63,12 +63,12 @@ export default function Contact() {
 
   return (
     <>
-      <section id="contact" className="py-16 sm:py-20 loom-band">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+      <section id="contact" className="section-pad loom-band">
+        <div className="site-container">
           <div className="max-w-2xl">
             <div className="flex items-center gap-2.5">
               <BandhaBullet />
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1614]">
+              <h2 className="fluid-h2 font-bold text-[#1a1614]">
                 Get in Touch
               </h2>
             </div>
@@ -79,27 +79,27 @@ export default function Contact() {
             </p>
           </div>
 
-          <div className="mt-8 grid lg:grid-cols-12 gap-6 items-stretch">
+          <div className="mt-6 sm:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
             {/* Dark Charcoal Handloom Contact Card */}
-            <div className="lg:col-span-5 rounded-xl border border-[#2d2622] bg-[#1a1614] text-[#fbf8f1] p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+            <div className="min-w-0 lg:col-span-5 rounded-xl border border-[#2d2622] bg-[#1a1614] text-[#fbf8f1] p-5 sm:p-7 flex flex-col justify-between shadow-sm">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#d49b42]">
                   Direct Details
                 </p>
-                <h3 className="mt-2 text-xl font-bold text-[#fbf8f1]">
+                <h3 className="mt-2 text-lg sm:text-xl font-bold text-[#fbf8f1]">
                   Prakash Jena
                 </h3>
-                <p className="mt-2 prose-justify text-sm leading-6 text-[#dfd6c5]">
+                <p className="mt-2 prose-justify text-xs sm:text-sm leading-6 text-[#dfd6c5]">
                   Feel free to reach out directly by email or phone, review my
                   uploaded resume, or explore my code repositories on GitHub.
                 </p>
 
-                <div className="mt-6 space-y-4 text-sm">
-                  <div className="flex items-start justify-between gap-3 pb-3.5 border-b border-[#2e2723]">
-                    <div className="flex items-start gap-3 min-w-0">
+                <div className="mt-5 space-y-3.5 text-xs sm:text-sm">
+                  <div className="flex items-start justify-between gap-2.5 pb-3 border-b border-[#2e2723]">
+                    <div className="flex items-start gap-2.5 min-w-0">
                       <FaEnvelope className="mt-1 shrink-0 text-[#d49b42]" />
                       <div className="min-w-0">
-                        <p className="text-[11px] uppercase tracking-wide text-[#a89e92]">
+                        <p className="text-[10px] sm:text-[11px] uppercase tracking-wide text-[#a89e92]">
                           Email
                         </p>
                         <a
@@ -124,10 +124,10 @@ export default function Contact() {
                     </button>
                   </div>
 
-                  <div className="flex items-start gap-3 pb-3.5 border-b border-[#2e2723]">
+                  <div className="flex items-start gap-2.5 pb-3 border-b border-[#2e2723]">
                     <FaPhone className="mt-1 shrink-0 text-[#d49b42]" />
                     <div>
-                      <p className="text-[11px] uppercase tracking-wide text-[#a89e92]">
+                      <p className="text-[10px] sm:text-[11px] uppercase tracking-wide text-[#a89e92]">
                         Phone
                       </p>
                       <a
@@ -139,10 +139,10 @@ export default function Contact() {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3">
+                  <div className="flex items-start gap-2.5">
                     <FaMapMarkerAlt className="mt-1 shrink-0 text-[#d49b42]" />
                     <div>
-                      <p className="text-[11px] uppercase tracking-wide text-[#a89e92]">
+                      <p className="text-[10px] sm:text-[11px] uppercase tracking-wide text-[#a89e92]">
                         Location
                       </p>
                       <p className="font-medium text-[#fbf8f1]">
@@ -153,32 +153,32 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="mt-8 pt-5 border-t border-[#2e2723] flex flex-wrap gap-2.5">
+              <div className="mt-6 pt-4 border-t border-[#2e2723] grid grid-cols-1 xs:grid-cols-3 sm:grid-cols-3 gap-2">
                 <a
                   href="/resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-md bg-[#8c1d18] px-4 py-2 text-xs font-semibold text-[#fbf8f1] transition-colors hover:bg-[#a5231d]"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-md bg-[#8c1d18] px-3 py-2 text-xs font-semibold text-[#fbf8f1] transition-colors hover:bg-[#a5231d]"
                 >
-                  <FaDownload className="text-[11px]" />
-                  Resume PDF
+                  <FaDownload className="text-[11px] shrink-0" />
+                  Resume
                 </a>
                 <a
                   href="https://github.com/prakashjenamathematics-prog"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-[#3a312c] bg-[#26201d] px-4 py-2 text-xs font-semibold text-[#fbf8f1] transition-colors hover:border-[#d49b42]"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-md border border-[#3a312c] bg-[#26201d] px-3 py-2 text-xs font-semibold text-[#fbf8f1] transition-colors hover:border-[#d49b42]"
                 >
-                  <FaGithub />
+                  <FaGithub className="shrink-0" />
                   GitHub
                 </a>
                 <a
                   href="https://www.linkedin.com/in/prakash-jena90789"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-[#3a312c] bg-[#26201d] px-4 py-2 text-xs font-semibold text-[#fbf8f1] transition-colors hover:border-[#d49b42]"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-md border border-[#3a312c] bg-[#26201d] px-3 py-2 text-xs font-semibold text-[#fbf8f1] transition-colors hover:border-[#d49b42]"
                 >
-                  <FaLinkedin />
+                  <FaLinkedin className="shrink-0" />
                   LinkedIn
                 </a>
               </div>
@@ -188,10 +188,10 @@ export default function Contact() {
             <form
               ref={form}
               onSubmit={sendEmail}
-              className="lg:col-span-7 loom-card p-6 sm:p-8 flex flex-col justify-between space-y-4"
+              className="min-w-0 lg:col-span-7 loom-card p-5 sm:p-7 flex flex-col justify-between space-y-4"
             >
               <div className="space-y-4">
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
                       htmlFor="contact-name"
@@ -275,7 +275,7 @@ export default function Contact() {
                 )}
               </div>
 
-              <div className="pt-2">
+              <div className="pt-1">
                 <button
                   type="submit"
                   disabled={loading}
@@ -292,9 +292,9 @@ export default function Contact() {
       {/* Authentic Sambalpuri Aanchal Footer */}
       <footer>
         <SambalpuriTopBorder flip />
-        <div className="bg-[#1a1614] text-[#dfd6c5] py-8">
-          <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+        <div className="bg-[#1a1614] text-[#dfd6c5] py-7">
+          <div className="site-container flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
               <span className="font-heading text-sm font-bold text-[#fbf8f1]">
                 Prakash Jena
               </span>
@@ -306,7 +306,7 @@ export default function Contact() {
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-5">
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
               <a
                 href="/resume.pdf"
                 target="_blank"
@@ -331,7 +331,10 @@ export default function Contact() {
               >
                 LinkedIn
               </a>
-              <a href="#home" className="font-semibold text-[#d49b42] hover:text-[#fbf8f1]">
+              <a
+                href="#home"
+                className="font-semibold text-[#d49b42] hover:text-[#fbf8f1]"
+              >
                 Back to top ↑
               </a>
             </div>

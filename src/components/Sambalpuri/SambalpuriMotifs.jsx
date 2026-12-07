@@ -168,7 +168,7 @@ export function SambalpuriCardTrim() {
 export function SambalpuriDivider() {
   return (
     <div
-      className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 flex items-center gap-4 select-none"
+      className="site-container flex items-center gap-3 sm:gap-4 select-none"
       aria-hidden="true"
     >
       <div className="h-px flex-1 bg-[#dfd6c5]" />

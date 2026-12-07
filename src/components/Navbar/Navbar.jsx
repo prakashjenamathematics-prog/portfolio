@@ -35,25 +35,40 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth >= 768) setMenuOpen(false);
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("resize", onResize);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
   return (
     <header className="sticky top-0 z-40 bg-[#fbf8f1]/95 backdrop-blur-sm border-b border-[#dfd6c5]">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="flex h-16 items-center justify-between gap-4">
+      <div className="site-container">
+        <div className="flex h-15 sm:h-16 items-center justify-between gap-3">
           {/* Identity */}
-          <a href="#home" className="flex items-center gap-2.5 group min-w-0">
+          <a href="#home" className="flex items-center gap-2 group min-w-0">
             <BandhaBullet />
-            <span className="font-heading text-lg font-extrabold tracking-tight text-[#1a1614] group-hover:text-[#8c1d18] transition-colors truncate">
+            <span className="font-heading text-base sm:text-lg font-extrabold tracking-tight text-[#1a1614] group-hover:text-[#8c1d18] transition-colors truncate">
               Prakash Jena
             </span>
-            <span className="hidden sm:inline font-odia text-sm font-medium text-[#8c1d18] shrink-0">
+            <span className="hidden sm:inline md:hidden lg:inline font-odia text-sm font-medium text-[#8c1d18] shrink-0">
               ପ୍ରକାଶ ଜେନା
             </span>
           </a>
 
-          {/* Desktop Navigation */}
+          {/* Tablet & Desktop Navigation */}
           <nav
             aria-label="Primary"
-            className="hidden md:flex items-center gap-6 text-sm"
+            className="hidden md:flex items-center md:gap-4 lg:gap-6 text-sm shrink-0"
           >
             {navLinks.map((item) => {
               const active = activeSection === item.id;
@@ -61,7 +76,7 @@ export default function Navbar() {
                 <a
                   key={item.id}
                   href={item.href}
-                  className={`py-1 font-medium transition-colors border-b-2 ${
+                  className={`py-1 font-medium whitespace-nowrap transition-colors border-b-2 ${
                     active
                       ? "border-[#8c1d18] text-[#1a1614] font-semibold"
                       : "border-transparent text-[#4a423b] hover:text-[#8c1d18]"
@@ -75,7 +90,7 @@ export default function Navbar() {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-md border border-[#8c1d18] bg-white px-3.5 py-1.5 text-sm font-semibold text-[#8c1d18] transition-colors hover:bg-[#8c1d18] hover:text-[#fbf8f1]"
+              className="rounded-md border border-[#8c1d18] bg-white px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap text-[#8c1d18] transition-colors hover:bg-[#8c1d18] hover:text-[#fbf8f1]"
             >
               Resume
             </a>
@@ -97,7 +112,7 @@ export default function Navbar() {
       {/* Mobile Drawer */}
       {menuOpen && (
         <div className="border-t border-[#dfd6c5] bg-[#fbf8f1] md:hidden shadow-md">
-          <nav className="flex flex-col px-5 py-3">
+          <nav className="site-container flex flex-col py-3">
             {navLinks.map((item) => (
               <a
                 key={item.id}

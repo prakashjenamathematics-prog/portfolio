@@ -25,19 +25,17 @@ const focusAreas = [
 
 export default function About() {
   return (
-    <section id="about" className="py-16 sm:py-20">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+    <section id="about" className="section-pad">
+      <div className="site-container">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-start">
           {/* Left Intro Column */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="flex items-center gap-2.5">
               <BandhaBullet />
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1614]">
-                About Me
-              </h2>
+              <h2 className="fluid-h2 font-bold text-[#1a1614]">About Me</h2>
             </div>
 
-            <p className="mt-4 prose-justify text-[15px] leading-7 text-[#3f3832]">
+            <p className="mt-4 prose-justify text-sm sm:text-[15px] leading-6 sm:leading-7 text-[#3f3832]">
               Before joining the MCA (2025–2027) program at Presidency
               University, Bengaluru, I completed my M.Sc. in Mathematics at
               Fakir Mohan University and taught undergraduate B.Tech. students
@@ -46,7 +44,7 @@ export default function About() {
               written documentation, and team communication.
             </p>
 
-            <p className="mt-4 prose-justify text-[15px] leading-7 text-[#4a423b]">
+            <p className="mt-3.5 prose-justify text-sm sm:text-[15px] leading-6 sm:leading-7 text-[#4a423b]">
               Across my projects, I work comfortably on both application
               engineering and underlying infrastructure—building full-stack Java
               and Python REST platforms, geospatial and applied AI solutions,
@@ -56,16 +54,16 @@ export default function About() {
           </div>
 
           {/* Right 2x2 Tactile Handloom Cards */}
-          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+          <div className="min-w-0 lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {focusAreas.map((item) => (
               <div
                 key={item.area}
-                className="loom-card p-5 border-t-[3px] border-t-[#8c1d18] flex flex-col"
+                className="loom-card p-4 sm:p-5 border-t-[3px] border-t-[#8c1d18] flex flex-col"
               >
-                <h3 className="text-base font-bold text-[#1a1614]">
+                <h3 className="text-[15px] sm:text-base font-bold text-[#1a1614]">
                   {item.area}
                 </h3>
-                <p className="mt-2.5 prose-justify text-sm leading-6 text-[#4a423b]">
+                <p className="mt-2 prose-justify text-xs sm:text-sm leading-6 text-[#4a423b]">
                   {item.detail}
                 </p>
               </div>
