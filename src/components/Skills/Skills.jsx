@@ -2,80 +2,89 @@ import { BandhaBullet } from "../Sambalpuri/SambalpuriMotifs";
 
 const skillGroups = [
   {
-    category: "Cloud Infrastructure & IaaS",
+    category: "Programming Languages",
     summary:
-      "Provisioning isolated multi-tier AWS and Azure environments with least-privilege access, load balancing, and Infrastructure as Code.",
+      "Primary backend, scripting, and query languages used across web applications, APIs, and machine learning pipelines.",
+    items: ["Java", "Python", "JavaScript", "SQL", "C", "Dart"],
+  },
+  {
+    category: "Web, Mobile & REST APIs",
+    summary:
+      "Designing responsive frontends, structured REST APIs, and cross-platform web and Android client-server applications.",
     items: [
-      "AWS EC2 & Azure VMs",
-      "VPC / VNet & Subnets",
-      "Security Groups / NSGs",
-      "IAM Roles",
-      "Object Storage (S3)",
-      "Load Balancing (ALB)",
-      "Auto Scaling",
-      "Terraform",
-      "Docker",
+      "HTML5 & CSS3",
+      "Bootstrap",
+      "Tailwind CSS",
+      "React & Vite",
+      "Flask & FastAPI",
+      "Node.js & Express",
+      "JSP & Servlets",
+      "Flutter",
+      "REST APIs",
     ],
   },
   {
-    category: "OS & System Administration",
+    category: "Databases & Core CS",
     summary:
-      "Deploying and diagnosing Linux web tiers, systemd services, reverse proxies, and Windows Server directory fundamentals.",
+      "Relational and document persistence backed by strong foundations in algorithms, systems, and network protocols.",
     items: [
-      "Linux CLI & Permissions",
-      "systemd Services",
-      "Network Diagnostics (ss, curl)",
-      "Nginx",
-      "Gunicorn",
-      "Bash Scripting",
-      "Windows Server (AD, GPO)",
-      "PowerShell",
-    ],
-  },
-  {
-    category: "Networking & Core CS",
-    summary:
-      "Foundational protocol understanding paired with structured algorithmic design and relational modeling.",
-    items: [
-      "TCP/IP & Subnetting",
-      "DNS & HTTP / HTTPS",
-      "Operating Systems",
-      "DBMS",
-      "Data Structures & Algorithms",
-      "OOP",
-    ],
-  },
-  {
-    category: "Programming & Databases",
-    summary:
-      "Writing clean server-side services and managing relational and document-oriented persistence layers.",
-    items: [
-      "Python",
-      "Java",
-      "SQL",
-      "JavaScript",
-      "C",
-      "Dart",
-      "MySQL 8.0",
+      "MySQL",
       "MongoDB",
       "SQLite",
+      "JDBC",
+      "Data Structures & Algorithms",
+      "OOP",
+      "DBMS",
+      "Operating Systems",
+      "Computer Networks",
     ],
   },
   {
-    category: "Web, GIS & AI Frameworks",
+    category: "AI, ML & Geospatial Libraries",
     summary:
-      "Full-stack application delivery, interactive geospatial mapping, and deep learning / retrieval workflows.",
+      "Applied deep learning, computer vision, tabular modeling, hybrid RAG retrieval, and interactive GIS mapping.",
     items: [
-      "REST APIs",
-      "Flask & FastAPI",
-      "React & Vite",
-      "Node.js & Express",
-      "Flutter",
+      "TensorFlow",
+      "Keras",
+      "PyTorch",
+      "OpenCV",
+      "YOLOv11",
+      "NumPy",
+      "Pandas",
+      "XGBoost",
+      "FAISS",
       "Leaflet & GeoJSON",
-      "TensorFlow / Keras / PyTorch",
-      "OpenCV & YOLOv11",
-      "XGBoost & FAISS",
-      "Git & GitHub",
+    ],
+  },
+  {
+    category: "Cloud Infrastructure & Linux",
+    summary:
+      "Provisioning isolated multi-tier AWS and Azure environments, Linux web tiers, reverse proxies, and diagnostic workflows.",
+    items: [
+      "AWS / Azure Fundamentals",
+      "VPC, Subnets & ALB",
+      "IAM & Security Groups",
+      "RDS & S3",
+      "Terraform",
+      "Docker",
+      "Linux CLI & systemd",
+      "Nginx & Gunicorn",
+      "Bash & PowerShell",
+    ],
+  },
+  {
+    category: "Developer & AI-Assisted Tools",
+    summary:
+      "Version control, web containers, and disciplined AI-assisted coding, testing, documentation, and output verification.",
+    items: [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Apache Tomcat",
+      "ChatGPT",
+      "Claude",
+      "GitHub Copilot",
+      "Gemini",
     ],
   },
 ];
@@ -92,8 +101,9 @@ export default function Skills() {
             </h2>
           </div>
           <p className="mt-2.5 prose-justify text-sm sm:text-[15px] leading-6 text-[#4a423b]">
-            Organized across cloud infrastructure, Linux administration,
-            networking, core programming, databases, and full-stack AI tools.
+            Spanning full-stack Java and Python development, relational and
+            NoSQL databases, applied AI/ML, cloud infrastructure, and verified
+            AI-assisted engineering workflows.
           </p>
         </div>
 

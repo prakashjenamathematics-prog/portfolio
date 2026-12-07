@@ -1,8 +1,8 @@
 const highlights = [
-  { label: "Current Degree", value: "MCA · Presidency University" },
-  { label: "Teaching Background", value: "Asst. Professor · KGITIM, Odisha" },
-  { label: "Core Focus", value: "AWS IaaS · Linux · Python · Java" },
-  { label: "State Recognition", value: "2 Odisha State-Level Awards" },
+  { label: "Current Degree", value: "MCA (2025–2027) · Presidency Univ." },
+  { label: "Core Languages", value: "Java · Python · JavaScript · SQL" },
+  { label: "Engineering Span", value: "Full-Stack APIs · AI/ML · AWS/Linux" },
+  { label: "Teaching & Honors", value: "Ex-Asst. Professor · 2 State Awards" },
 ];
 
 export default function HeroStats() {

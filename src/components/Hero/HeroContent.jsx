@@ -34,16 +34,18 @@ export default function HeroContent() {
       </div>
 
       <p className="mt-3 text-base sm:text-lg font-semibold text-[#3f3832]">
-        MCA Candidate · Cloud Infrastructure, Linux &amp; Backend Developer
+        MCA Student (2027 Batch) · Java &amp; Python Developer · Full-Stack, AI &amp; Cloud
       </p>
 
       <p className="mt-5 prose-justify text-[15px] sm:text-[15.5px] leading-7 text-[#4a423b]">
-        I am pursuing my Master of Computer Applications at Presidency
-        University, Bengaluru, building on an M.Sc. in Mathematics and hands-on
-        teaching experience as an Assistant Professor for B.Tech. students in
-        Odisha. My engineering work spans AWS 2-tier cloud infrastructure,
-        Linux-hosted web servers, Python and Java backend REST APIs, relational
-        databases, and applied AI tools grounded in real regional needs.
+        I am pursuing my Master of Computer Applications (2025–2027) at
+        Presidency University, Bengaluru, building on an M.Sc. in Mathematics
+        and university teaching experience as an Assistant Professor in Odisha.
+        I build REST APIs, database-driven full-stack applications in Java,
+        Python, JavaScript, and SQL, applied AI/GIS platforms, and Linux-backed
+        AWS cloud architectures—leveraging modern AI development tools like
+        ChatGPT, Claude, Copilot, and Gemini to write, test, document, and
+        rigorously verify reliable code.
       </p>
 
       <div className="mt-7 flex flex-wrap items-center gap-3">

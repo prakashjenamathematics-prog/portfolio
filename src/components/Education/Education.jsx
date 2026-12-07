@@ -2,11 +2,11 @@ import { BandhaBullet } from "../Sambalpuri/SambalpuriMotifs";
 
 const education = [
   {
-    year: "2025 – Present",
+    year: "2025 – 2027",
     degree: "Master of Computer Applications (MCA)",
     institute: "Presidency University, Bengaluru, Karnataka",
     summary:
-      "Focusing on Cloud Infrastructure, Operating Systems, Computer Networks, backend REST engineering, and applied machine learning.",
+      "Focusing on Java and Python backend engineering, full-stack web and mobile applications, applied AI/ML, and cloud infrastructure.",
   },
   {
     year: "2022 – 2024",
@@ -37,7 +37,7 @@ export default function Education() {
           </div>
           <p className="mt-2.5 prose-justify text-sm sm:text-[15px] leading-6 text-[#4a423b]">
             Academic progression from undergraduate and postgraduate Mathematics
-            in Odisha to Computer Applications in Bengaluru.
+            in Odisha to Computer Applications (2027 batch) in Bengaluru.
           </p>
         </div>
 

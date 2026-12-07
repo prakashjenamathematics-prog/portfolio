@@ -1,38 +1,14 @@
 export const allProjects = [
   {
-    id: "cloudops-iaas",
-    title: "CloudOps — 2-Tier Cloud IaaS Architecture",
-    category: "Cloud & Linux",
-    subtitle: "AWS · Terraform · VPC · Linux · Nginx",
-    summary:
-      "Production-grade 2-tier highly available web architecture provisioned on AWS with Terraform, custom public and private subnets, least-privilege IAM, and a Linux web tier connected to private RDS MySQL.",
-    highlights: [
-      "Provisioned a custom VPC (10.0.0.0/16) split across public and private subnets with an Internet Gateway, NAT Gateway, and least-privilege IAM roles to isolate backend resources.",
-      "Configured an Application Load Balancer, chained Security Groups, and an Ubuntu Linux web tier (Nginx + Gunicorn/Flask under systemd) connected to a private database subnet; verified health and reachability with ss, curl, and system logs.",
-    ],
-    technologies: [
-      "AWS",
-      "Terraform",
-      "VPC & Subnets",
-      "Linux / systemd",
-      "Nginx",
-      "Python Flask",
-      "RDS MySQL 8.0",
-      "Docker",
-    ],
-    diagramType: "cloudops",
-    github: "https://github.com/prakashjenamathematics-prog/ha-2tier-cloud-iaas",
-  },
-  {
     id: "thermalx",
     title: "ThermalX — Geospatial Event Intelligence Platform",
-    category: "Full-Stack & GIS",
-    subtitle: "Python · Flask · REST APIs · MySQL · MongoDB",
+    category: "Full-Stack & APIs",
+    subtitle: "REST APIs · Data Processing · MySQL · MongoDB · Leaflet",
     summary:
-      "Collaborative geospatial thermal event detection and prioritization platform powering live interactive map monitoring and event analysis.",
+      "Collaborative full-stack and geospatial platform focused on thermal anomaly visualization, persistent event classification, and priority-based risk analysis.",
     highlights: [
-      "Led data collection, cleaning, and preprocessing workflows—validating coordinates, standardizing timestamps, and building a structured MongoDB-ready event schema.",
-      "Contributed to backend REST API development, MySQL integration, and interactive Leaflet/GeoJSON map visualization.",
+      "Contributed to REST API development, data collection and preprocessing workflows, MySQL database integration, and structured MongoDB event schemas.",
+      "Built collaborative geospatial visualization and interactive Leaflet/GeoJSON map layers for live thermal event monitoring.",
     ],
     technologies: [
       "Python",
@@ -48,39 +24,15 @@ export const allProjects = [
     demo: "https://thermal-x-seven.vercel.app/",
   },
   {
-    id: "presilink",
-    title: "PresiLink — University Student Collaboration Platform",
-    category: "Full-Stack & GIS",
-    subtitle: "React · Node.js · Express · MongoDB · Flutter",
-    summary:
-      "Modular client-server web and Android collaboration platform built for Presidency University MCA cohorts supporting verified academic resources, assignments, and campus communication.",
-    highlights: [
-      "Architected a modular client-server web platform and standalone Flutter Android apps supporting Students, Class Representatives, Course Coordinators, and Administrators.",
-      "Implemented responsive frontend components, JWT authentication, %PDF upload validation, and structured backend endpoints with clean separation of concerns.",
-    ],
-    technologies: [
-      "React",
-      "Node.js",
-      "Express",
-      "MongoDB",
-      "Flutter",
-      "JWT Auth",
-      "Tailwind CSS",
-    ],
-    diagramType: "presilink",
-    demo: "https://presi-link.vercel.app/",
-    accessNote: "Private Repo",
-  },
-  {
     id: "krushi-samruddhi",
     title: "Krushi Samruddhi Odisha AI",
-    category: "AI & Vision",
-    subtitle: "Python · GIS · XGBoost · RL · Deep Learning",
+    category: "AI & GIS",
+    subtitle: "Python · AI/ML · GIS · Flask · React · MySQL",
     summary:
-      "Bilingual (Odia & English) village-level agricultural decision-support system for Odisha covering 30 districts and 49,413 villages with Survey of India GIS, crop-yield estimation, and leaf disease diagnosis.",
+      "Bilingual (Odia & English) village-level agricultural decision-support platform for Odisha covering 30 districts and 49,413 villages with crop-yield forecasting, GIS mapping, and plant disease intelligence.",
     highlights: [
-      "Connected LGD administrative hierarchies and WGS84 GeoJSON village boundaries with live Open-Meteo/NASA POWER weather risk rules and XGBoost crop-yield forecasting (Test R² = 0.9438).",
-      "Integrated Gymnasium RL irrigation policies, dual-CNN plant disease detection (EfficientNet-B0 & MobileNetV3-Large + Grad-CAM across 50 classes), and the SATHI Odia assistant.",
+      "Connected Odisha LGD administrative hierarchies and WGS84 GeoJSON boundaries with weather risk alerts and XGBoost crop-yield forecasting (Test R² = 0.9438).",
+      "Integrated Gymnasium RL irrigation guidance, dual-CNN leaf disease diagnosis (EfficientNet-B0 & MobileNetV3-Large + Grad-CAM across 50 classes), and the SATHI Odia assistant.",
     ],
     technologies: [
       "Python",
@@ -96,15 +48,88 @@ export const allProjects = [
       "https://github.com/prakashjenamathematics-prog/krushi-samruddhi-odisha-ai",
   },
   {
+    id: "presilink",
+    title: "PresiLink — University Student Collaboration Platform",
+    category: "Full-Stack & APIs",
+    subtitle: "React · Node.js · Backend APIs · MongoDB · Flutter",
+    summary:
+      "Centralized student management and academic collaboration platform built for Presidency University MCA cohorts supporting verified notes, assignments, group chat, and 4-role administration.",
+    highlights: [
+      "Architected a modular client-server web portal and standalone Flutter Android apps with clean separation of concerns for maintainability and cloud deployment readiness.",
+      "Implemented JWT authentication, role- and section-isolated permissions, %PDF magic-byte upload verification, and real-time campus announcements.",
+    ],
+    technologies: [
+      "React",
+      "Node.js",
+      "Express",
+      "REST APIs",
+      "MongoDB",
+      "Flutter",
+      "Tailwind CSS",
+    ],
+    diagramType: "presilink",
+    demo: "https://presi-link.vercel.app/",
+    accessNote: "Private Repo",
+  },
+  {
+    id: "blood-bank",
+    title: "Blood Bank Management System",
+    category: "Full-Stack & APIs",
+    subtitle: "Java · JSP · Servlets · JDBC · MySQL · Apache Tomcat",
+    summary:
+      "Java web application for organizing blood bank records, donor profiles, blood group stock levels, and hospital blood request workflows on a relational MySQL database.",
+    highlights: [
+      "Implemented server-side Java Servlets, JSP/JSTL views, and JDBC PreparedStatements connected to MySQL (mysql_database.sql) for reliable database operations.",
+      "Built admin authentication, donor CRUD management, live stock tracking, and request approval/rejection workflows.",
+    ],
+    technologies: [
+      "Java",
+      "JSP & JSTL",
+      "Servlets",
+      "JDBC",
+      "MySQL",
+      "HTML5",
+      "CSS3",
+      "Bootstrap",
+    ],
+    diagramType: "bloodbank",
+    github:
+      "https://github.com/prakashjenamathematics-prog/blood-bank-management-system",
+  },
+  {
+    id: "cloudops-iaas",
+    title: "CloudOps — 2-Tier Cloud IaaS Architecture",
+    category: "Cloud & Linux",
+    subtitle: "AWS · Terraform · VPC · Linux · Nginx · RDS MySQL",
+    summary:
+      "Production-grade 2-tier highly available web architecture provisioned on AWS with Terraform, isolated public and private subnets, least-privilege IAM, and a Linux web tier connected to private RDS MySQL.",
+    highlights: [
+      "Provisioned a custom Multi-AZ VPC (10.0.0.0/16) with Internet Gateway, NAT Gateway, Application Load Balancer, and chained Security Groups to isolate backend tiers.",
+      "Deployed Ubuntu 24.04 with Nginx and Gunicorn/Flask under systemd backed by private RDS MySQL 8.0, verified via ss, curl, keyless SSM, and automated integration tests.",
+    ],
+    technologies: [
+      "AWS",
+      "Terraform",
+      "VPC & Subnets",
+      "Linux / systemd",
+      "Nginx",
+      "Python Flask",
+      "RDS MySQL 8.0",
+      "Docker",
+    ],
+    diagramType: "cloudops",
+    github: "https://github.com/prakashjenamathematics-prog/ha-2tier-cloud-iaas",
+  },
+  {
     id: "indicrag",
     title: "IndicRAG — Multilingual Retrieval-Augmented Generation",
-    category: "AI & Vision",
+    category: "AI & GIS",
     subtitle: "MCA Research · English, Odia, Hindi & Kannada",
     summary:
-      "Document question-answering architecture built for Indian languages with hybrid semantic + lexical retrieval and verifiable page-level citations.",
+      "Multilingual document question-answering framework for Indian languages combining hybrid semantic + lexical retrieval with verifiable page-level source citations.",
     highlights: [
       "Combined 768-D Multilingual E5-base + FAISS dense search with BM25 lexical retrieval via Reciprocal Rank Fusion and BGE Reranker v2 M3.",
-      "Grounded answers using 4-bit Qwen2.5-3B-Instruct with FastAPI backend citation verification against MySQL 8.0 UTF-8 (utf8mb4) metadata.",
+      "Grounded generation using 4-bit Qwen2.5-3B-Instruct with FastAPI citation validation backed by MySQL 8.0 UTF-8 (utf8mb4) metadata.",
     ],
     technologies: [
       "FastAPI",
@@ -120,7 +145,7 @@ export const allProjects = [
   {
     id: "cigarette-detection",
     title: "Cigarette Violation Detection in Restricted Areas",
-    category: "AI & Vision",
+    category: "AI & GIS",
     subtitle: "Python · YOLOv11s · ByteTrack · OpenCV",
     summary:
       "Real-time computer vision surveillance pipeline combining COCO person detection and custom-trained cigarette detection with spatial containment and ByteTrack tracking.",
@@ -136,7 +161,7 @@ export const allProjects = [
   {
     id: "leaf-disease",
     title: "AI Leaf Disease Prediction System",
-    category: "AI & Vision",
+    category: "AI & GIS",
     subtitle: "Python · TensorFlow · Keras · OpenCV · Flask",
     summary:
       "Deep learning web application that classifies plant leaf diseases from uploaded images using convolutional neural networks and structured remediation info.",
@@ -152,7 +177,7 @@ export const allProjects = [
   {
     id: "smart-hostel",
     title: "Smart Hostel Entry & Exit System",
-    category: "AI & Vision",
+    category: "AI & GIS",
     subtitle: "Python · OpenCV · Face Recognition · Streamlit · MySQL",
     summary:
       "Automated hostel security and attendance system replacing manual registers with real-time facial recognition, automated IN/OUT logging, and a warden portal.",
@@ -170,29 +195,5 @@ export const allProjects = [
     ],
     diagramType: "hostel",
     github: "https://github.com/prakashjenamathematics-prog/smart-hostel-system",
-  },
-  {
-    id: "blood-bank",
-    title: "Blood Bank Management System",
-    category: "Full-Stack & GIS",
-    subtitle: "Java · JSP · Servlets · JDBC · MySQL · Tomcat",
-    summary:
-      "3-tier Java EE web application on Apache Tomcat for managing blood donors, blood group inventory, patient records, and emergency hospital requests.",
-    highlights: [
-      "Implemented Java Servlets, JSP/JSTL dynamic views, and JDBC PreparedStatements connected to MySQL (mysql_database.sql) for secure CRUD operations.",
-      "Built admin authentication, donor management, blood-group stock monitoring, and approval/rejection workflows for hospital blood requests.",
-    ],
-    technologies: [
-      "Java",
-      "JSP & JSTL",
-      "Servlets",
-      "JDBC",
-      "MySQL",
-      "Apache Tomcat",
-      "Bootstrap",
-    ],
-    diagramType: "bloodbank",
-    github:
-      "https://github.com/prakashjenamathematics-prog/blood-bank-management-system",
   },
 ];

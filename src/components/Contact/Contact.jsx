@@ -73,9 +73,9 @@ export default function Contact() {
               </h2>
             </div>
             <p className="mt-2.5 prose-justify text-sm sm:text-[15px] leading-6 text-[#4a423b]">
-              Open to Cloud Infrastructure, Linux, Backend, and Full-Stack
-              Engineering roles, internships, and collaborative technical
-              projects.
+              Open to Java &amp; Python Backend, Full-Stack Development, Applied
+              AI, and Cloud Infrastructure roles, internships, and collaborative
+              technical projects.
             </p>
           </div>
 

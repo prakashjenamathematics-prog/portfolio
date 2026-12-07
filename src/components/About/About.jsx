@@ -2,24 +2,24 @@ import { BandhaBullet } from "../Sambalpuri/SambalpuriMotifs";
 
 const focusAreas = [
   {
+    area: "Full-Stack & REST APIs",
+    detail:
+      "Designing database-driven web and mobile applications in Java (JSP, Servlets, JDBC), Python (Flask, FastAPI), React, Node.js, Flutter, MySQL, and MongoDB with clean modular architecture.",
+  },
+  {
+    area: "Applied AI, GIS & Modern Workflow",
+    detail:
+      "Building agricultural AI, geospatial mapping, and multilingual RAG systems with TensorFlow, Keras, PyTorch, OpenCV, and XGBoost—paired with verified AI-assisted engineering using ChatGPT, Claude, Copilot, and Gemini.",
+  },
+  {
     area: "Cloud Infrastructure & Linux",
     detail:
-      "Designing Multi-AZ AWS VPC architectures using Terraform, isolating private database tiers, configuring Nginx and systemd on Ubuntu, and verifying live services with ss, curl, and logs.",
-  },
-  {
-    area: "Backend APIs & Databases",
-    detail:
-      "Developing structured REST services in Python (Flask, FastAPI) and Java, modeling normalized relational schemas in MySQL, and integrating MongoDB for geospatial and campus platforms.",
-  },
-  {
-    area: "Applied AI & Regional GIS",
-    detail:
-      "Building practical systems for Odisha and Indian languages—including village-level agricultural GIS with XGBoost and dual-CNN diagnosis as well as multilingual Odia document retrieval.",
+      "Provisioning Multi-AZ AWS 2-tier VPC architectures with Terraform, isolating private RDS database tiers, configuring Ubuntu/Nginx/systemd services, and diagnosing networks using ss and curl.",
   },
   {
     area: "Mathematics & Mentorship",
     detail:
-      "Backed by an M.Sc. in Mathematics and B.Tech. instruction in Probability and Stochastic Processes, turning complex quantitative systems into clear documentation and reliable code.",
+      "Backed by an M.Sc. in Mathematics and B.Tech. instruction in Probability and Stochastic Processes at KGITIM, Odisha—bringing clear technical communication and structured problem-solving to engineering teams.",
   },
 ];
 
@@ -38,19 +38,20 @@ export default function About() {
             </div>
 
             <p className="mt-4 prose-justify text-[15px] leading-7 text-[#3f3832]">
-              Before beginning my MCA at Presidency University in Bengaluru, I
-              completed an M.Sc. in Mathematics at Fakir Mohan University and
-              served as an Assistant Professor of Mathematics at KGITIM, Odisha.
-              Teaching engineering undergraduates taught me how to dissect
-              complex concepts, verify assumptions rigorously, and communicate
-              technical ideas with clarity.
+              Before joining the MCA (2025–2027) program at Presidency
+              University, Bengaluru, I completed my M.Sc. in Mathematics at
+              Fakir Mohan University and taught undergraduate B.Tech. students
+              as an Assistant Professor at KGITIM, Odisha. Teaching Probability
+              and Stochastic Processes strengthened my analytical discipline,
+              written documentation, and team communication.
             </p>
 
             <p className="mt-4 prose-justify text-[15px] leading-7 text-[#4a423b]">
-              Today I bring that same analytical discipline to cloud
-              infrastructure, Linux administration, backend engineering, and
-              applied machine learning—building dependable software rooted in
-              clean architecture and real-world utility.
+              Across my projects, I work comfortably on both application
+              engineering and underlying infrastructure—building full-stack Java
+              and Python REST platforms, geospatial and applied AI solutions,
+              and Linux-hosted AWS cloud deployments with careful testing and
+              verification.
             </p>
           </div>
 

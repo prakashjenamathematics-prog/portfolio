@@ -3,12 +3,13 @@ import ProjectCard from "./ProjectCard";
 import { allProjects } from "./projectsData";
 import { BandhaBullet } from "../Sambalpuri/SambalpuriMotifs";
 
-const tabs = ["All", "Cloud & Linux", "Full-Stack & GIS", "AI & Vision"];
+const tabs = ["All", "Full-Stack & APIs", "AI & GIS", "Cloud & Linux"];
 const featuredIds = new Set([
-  "cloudops-iaas",
   "thermalx",
-  "presilink",
   "krushi-samruddhi",
+  "presilink",
+  "blood-bank",
+  "cloudops-iaas",
 ]);
 
 export default function Projects() {
@@ -32,9 +33,9 @@ export default function Projects() {
               </h2>
             </div>
             <p className="mt-2.5 prose-justify text-sm sm:text-[15px] leading-6 text-[#4a423b]">
-              Key cloud infrastructure, geospatial data pipelines, university
-              platforms, and applied AI builds ordered after my latest resume.
-              Expand any Architecture button to inspect its system flow.
+              Full-stack web and API systems, applied AI/GIS platforms, and
+              cloud infrastructure deployments. Click View Architecture on any
+              card to inspect its multi-layer system blueprint.
             </p>
           </div>
 
