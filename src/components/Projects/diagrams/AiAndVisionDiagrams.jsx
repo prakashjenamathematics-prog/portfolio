@@ -4,7 +4,7 @@ export function KrushiDiagram() {
   return (
     <BlueprintFrame
       viewBox="0 0 860 420"
-      title="Krushi Samruddhi Odisha AI End-to-End Platform Architecture"
+      title="Krushi Samruddhi Odisha AI Live Production Architecture"
     >
       {({ arrowId, arrowCrimsonId }) => (
         <>
@@ -14,7 +14,7 @@ export function KrushiDiagram() {
             y={22}
             w={188}
             h={376}
-            label="REACT 19 + VITE (OR / EN)"
+            label="VERCEL · REACT 19 (OR/EN)"
             accent="gold"
           />
           <Node
@@ -24,9 +24,9 @@ export function KrushiDiagram() {
             h={112}
             title="12 Localized Screens"
             lines={[
+              "krushi-samruddhi.vercel",
               "i18next Odia & English",
               "Village Explorer · GIS Map",
-              "Weather · Risk Alerts",
               "Yield/RL · Disease Scan",
               "Reports · RBAC Admin",
             ]}
@@ -40,8 +40,8 @@ export function KrushiDiagram() {
             title="SATHI Odia Assistant"
             lines={[
               "Context-Aware Drawer",
+              "Gemini 2.5 Flash + Fallback",
               "Live Village Telemetry",
-              "Advisory Tool Calls",
             ]}
             variant="cream"
           />
@@ -52,8 +52,8 @@ export function KrushiDiagram() {
             h={96}
             title="Axios API + Leaflet"
             lines={[
-              "JWT Bearer Interceptor",
-              "React-Leaflet EPSG:4326",
+              "JWT Bearer · Client Cache",
+              "203KB Simplified GeoJSON",
               "CSV / XLSX / PDF Export",
             ]}
             variant="white"
@@ -65,7 +65,7 @@ export function KrushiDiagram() {
             y={22}
             w={398}
             h={376}
-            label="FLASK 3.1 REST API SERVER (UTF-8 ODIA JSON)"
+            label="RENDER DOCKER · FLASK REST API (14 BLUEPRINTS)"
             accent="crimson"
           />
           <Node
@@ -73,7 +73,7 @@ export function KrushiDiagram() {
             y={48}
             w={366}
             h={44}
-            title="API Gateway · CORS · Sliding-Window Rate Limiter · JWT / RBAC"
+            title="API Gateway · Gzip · Rate Limiter · PBKDF2 + JWT RBAC"
             lines={["Administrator · Agricultural Officer · Researcher · Farmer"]}
             variant="dark"
           />
@@ -87,7 +87,7 @@ export function KrushiDiagram() {
             title="Admin & GIS Services"
             lines={[
               "30 Dist · 49,413 Villages",
-              "PyProj + Shapely + O(1) LGD",
+              "PyProj + Shapely + 2dsphere",
             ]}
             variant="white"
           />
@@ -96,10 +96,10 @@ export function KrushiDiagram() {
             y={110}
             w={176}
             h={64}
-            title="Weather & Risk Engine"
+            title="Weather, Soil & Risk"
             lines={[
-              "Open-Meteo + NASA POWER",
-              "MySQL TTL Cache + IMD Rules",
+              "Open-Meteo + SoilGrids v2",
+              "60m Atlas TTL Cache + IMD",
             ]}
             variant="white"
           />
@@ -109,10 +109,10 @@ export function KrushiDiagram() {
             y={192}
             w={176}
             h={78}
-            title="XGBoost Yield Service"
+            title="Slim XGBoost Yield"
             lines={[
               "13,517 Odisha DES Records",
-              "Test R² = 0.9438 · MAE 0.94",
+              "Test R² = 0.9438 · 0.62MB",
               "Calibrated P10–P90 Bands",
             ]}
             variant="crimson"
@@ -125,8 +125,8 @@ export function KrushiDiagram() {
             title="RL Resource Policy"
             lines={[
               "FAO-56 Gymnasium MDP",
-              "DQN / PPO / A2C Benchmark",
-              "-42% Nitrate Leaching",
+              "20KB NumPy DQN Inference",
+              "-38.5% Nitrate Leaching",
             ]}
             variant="crimson"
           />
@@ -136,12 +136,12 @@ export function KrushiDiagram() {
             y={288}
             w={176}
             h={92}
-            title="Dual-CNN Disease Lab"
+            title="ONNX Dual-CNN Lab"
             lines={[
-              "EfficientNet-B0 (83.1%)",
-              "MobileNetV3-Large (83.3%)",
-              "50 Crop|Disease Classes",
-              "Live Grad-CAM Overlays",
+              "EfficientNet + MobileNetV3",
+              "86.12% Ensemble Top-1",
+              "92.67% Consensus Gate",
+              "OOD Filter + Grad-CAM",
             ]}
             variant="crimson"
           />
@@ -152,8 +152,8 @@ export function KrushiDiagram() {
             h={92}
             title="SATHI & Export Router"
             lines={[
-              "Intent & DB Tool Router",
-              "Village Context Injection",
+              "Intent & Live DB Tools",
+              "Gemini Vision / Chat",
               "CSV / Excel / PDF Reports",
             ]}
             variant="white"
@@ -165,7 +165,7 @@ export function KrushiDiagram() {
             y={22}
             w={198}
             h={376}
-            label="DATA, GIS & MODELS"
+            label="CLOUD DATA & EXTERNAL"
             accent="dark"
           />
           <DbNode
@@ -173,11 +173,11 @@ export function KrushiDiagram() {
             y={50}
             w={166}
             h={96}
-            title="MySQL 8.0"
+            title="MongoDB Atlas 8.0"
             lines={[
-              "15 Relational Tables",
-              "49,413 LGD Villages",
-              "Weather & Risk Logs",
+              "18 Collections · 71 Indexes",
+              "48,749 2dsphere Villages",
+              "AWS ap-south-1 Mumbai",
             ]}
           />
           <Node
@@ -188,8 +188,8 @@ export function KrushiDiagram() {
             title="Survey of India GIS"
             lines={[
               "ODISHA.shp (53,025 Poly)",
-              "LCC -> EPSG:4326 JSON",
-              "50,578 LGD Hash Keys",
+              "EPSG:4326 District JSON",
+              "O(1) LGD Village Polygons",
             ]}
             variant="cream"
           />
@@ -198,8 +198,8 @@ export function KrushiDiagram() {
             y={252}
             w={166}
             h={64}
-            title="AI Model Artifacts"
-            lines={[".joblib · .zip · .pt", "PyTorch + SB3 Weights"]}
+            title="Lightweight Inference"
+            lines={[".onnx · Slim .joblib · .npy", "Zero-PyTorch Container"]}
             variant="white"
           />
           <Node
@@ -207,8 +207,8 @@ export function KrushiDiagram() {
             y={330}
             w={166}
             h={54}
-            title="External Agro APIs"
-            lines={["Open-Meteo · NASA POWER"]}
+            title="External Agro & AI APIs"
+            lines={["Open-Meteo · SoilGrids · Gemini"]}
             variant="white"
           />
 

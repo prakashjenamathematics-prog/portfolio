@@ -27,25 +27,26 @@ export const allProjects = [
     id: "krushi-samruddhi",
     title: "Krushi Samruddhi Odisha AI",
     category: "AI & GIS",
-    subtitle: "Python · AI/ML · GIS · Flask · React · MySQL",
+    subtitle: "Python · Flask · React · MongoDB Atlas · GIS · AI/ML",
     summary:
-      "Bilingual (Odia & English) village-level agricultural decision-support platform for Odisha covering 30 districts and 49,413 villages with crop-yield forecasting, GIS mapping, and plant disease intelligence.",
+      "Live bilingual (Odia & English) village-level agricultural decision-support platform for Odisha covering 30 districts and 49,413 villages with Survey of India GIS, quantile crop-yield forecasting, RL guidance, and dual-CNN plant disease screening.",
     highlights: [
-      "Connected Odisha LGD administrative hierarchies and WGS84 GeoJSON boundaries with weather risk alerts and XGBoost crop-yield forecasting (Test R² = 0.9438).",
-      "Integrated Gymnasium RL irrigation guidance, dual-CNN leaf disease diagnosis (EfficientNet-B0 & MobileNetV3-Large + Grad-CAM across 50 classes), and the SATHI Odia assistant.",
+      "Powered by MongoDB Atlas (18 collections, 2dsphere GIS across 48,749 villages), Survey of India EPSG:4326 boundaries, Open-Meteo/SoilGrids telemetry, and XGBoost yield forecasting (Test R² = 0.9438).",
+      "Deployed on Vercel + Render Docker with ONNX consensus Dual-CNN leaf screening (86.12% ensemble Top-1 + Grad-CAM across 50 classes), Gymnasium DQN irrigation policies, and the SATHI Odia AI assistant.",
     ],
     technologies: [
       "Python",
       "Flask",
-      "React",
-      "MySQL",
+      "React 19",
+      "MongoDB Atlas",
       "XGBoost",
-      "PyTorch",
+      "ONNX / CNN",
       "GeoJSON / GIS",
     ],
     diagramType: "krushi",
     github:
       "https://github.com/prakashjenamathematics-prog/krushi-samruddhi-odisha-ai",
+    demo: "https://krushi-samruddhi-odisha-ai.vercel.app",
   },
   {
     id: "presilink",

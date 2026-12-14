@@ -34,7 +34,7 @@ const diagramRegistry = {
   krushi: {
     Component: KrushiDiagram,
     caption:
-      "React 19 Odia/English UI + SATHI drawer → Flask 3.1 API (JWT/RBAC, O(1) LGD GIS, Open-Meteo/NASA POWER, XGBoost yield, SB3 RL, Dual-CNN + Grad-CAM) → MySQL 8.0 & Survey of India GIS.",
+      "Vercel React 19 Odia/English UI + SATHI drawer → Render Flask Docker API (JWT/RBAC, 2dsphere GIS, Open-Meteo/SoilGrids, slim XGBoost yield, NumPy DQN RL, ONNX Dual-CNN + Grad-CAM) → MongoDB Atlas (18 collections) & Survey of India GIS.",
   },
   indicrag: {
     Component: IndicRagDiagram,

@@ -40,12 +40,12 @@ export default function HeroContent() {
       <p className="mt-4 prose-justify text-sm sm:text-[15.5px] leading-6 sm:leading-7 text-[#4a423b]">
         I am pursuing my Master of Computer Applications (2025–2027) at
         Presidency University, Bengaluru, building on an M.Sc. in Mathematics
-        and university teaching experience as an Assistant Professor in Odisha.
-        I build REST APIs, database-driven full-stack applications in Java,
-        Python, JavaScript, and SQL, applied AI/GIS platforms, and Linux-backed
-        AWS cloud architectures—leveraging modern AI development tools like
-        ChatGPT, Claude, Copilot, and Gemini to write, test, document, and
-        rigorously verify reliable code.
+        and university-level teaching experience as an Assistant Professor in
+        Odisha. I build full-stack web applications, scalable REST APIs, and
+        AI-integrated solutions using Python, JavaScript (React), Java, and SQL,
+        alongside Linux-backed AWS cloud architectures—combining end-to-end
+        debugging, database design, and modern AI developer tools to accelerate
+        testing and delivery.
       </p>
 
       <div className="mt-6 flex flex-col xs:flex-row sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">

@@ -2,14 +2,14 @@ import { BandhaBullet } from "../Sambalpuri/SambalpuriMotifs";
 
 const focusAreas = [
   {
-    area: "Full-Stack & REST APIs",
+    area: "Full-Stack & Scalable REST APIs",
     detail:
-      "Designing database-driven web and mobile applications in Java (JSP, Servlets, JDBC), Python (Flask, FastAPI), React, Node.js, Flutter, MySQL, and MongoDB with clean modular architecture.",
+      "Designing database-driven web and mobile applications in Python (Flask, FastAPI), JavaScript (React, Node.js), Java (JSP, Servlets, JDBC), Flutter, MySQL, and MongoDB Atlas with end-to-end debugging and clean architecture.",
   },
   {
-    area: "Applied AI, GIS & Modern Workflow",
+    area: "Applied AI, GIS & Modern Delivery",
     detail:
-      "Building agricultural AI, geospatial mapping, and multilingual RAG systems with TensorFlow, Keras, PyTorch, OpenCV, and XGBoost—paired with verified AI-assisted engineering using ChatGPT, Claude, Copilot, and Gemini.",
+      "Building agricultural AI, Survey of India GIS, and multilingual RAG systems with TensorFlow, Keras, PyTorch/ONNX, OpenCV, and XGBoost—leveraging modern AI developer tools to accelerate testing and reliable delivery.",
   },
   {
     area: "Cloud Infrastructure & Linux",
