@@ -1,184 +1,136 @@
-import {
-  FaJava,
-  FaPython,
-  FaReact,
-  FaHtml5,
-  FaCss3Alt,
-  FaJs,
-  FaBootstrap,
-  FaGitAlt,
-  FaGithub,
-  FaCode,
-} from "react-icons/fa";
+import { BandhaBullet } from "../Sambalpuri/SambalpuriMotifs";
 
-import {
-  SiTailwindcss,
-  SiMysql,
-  SiTensorflow,
-  SiOpencv,
-  SiScikitlearn,
-} from "react-icons/si";
-
-const categories = [
+const skillGroups = [
   {
-    title: "Programming Languages",
-    skills: [
-      {
-        name: "Java",
-        icon: <FaJava />,
-        color: "text-orange-500",
-      },
-      {
-        name: "Python",
-        icon: <FaPython />,
-        color: "text-blue-500",
-      },
-      {
-        name: "C Programming",
-        icon: <FaCode />,
-        color: "text-gray-700",
-      },
+    category: "Programming Languages",
+    summary:
+      "Primary backend, scripting, and query languages used across web applications, APIs, and machine learning pipelines.",
+    items: ["Java", "Python", "JavaScript", "SQL", "C", "Dart"],
+  },
+  {
+    category: "Web, Mobile & REST APIs",
+    summary:
+      "Designing responsive frontends, structured REST APIs, and cross-platform web and Android client-server applications.",
+    items: [
+      "HTML5 & CSS3",
+      "Bootstrap",
+      "Tailwind CSS",
+      "React & Vite",
+      "Flask & FastAPI",
+      "Node.js & Express",
+      "JSP & Servlets",
+      "Flutter",
+      "REST APIs",
     ],
   },
-
   {
-    title: "Web Development",
-    skills: [
-      {
-        name: "React",
-        icon: <FaReact />,
-        color: "text-cyan-500",
-      },
-      {
-        name: "HTML5",
-        icon: <FaHtml5 />,
-        color: "text-orange-600",
-      },
-      {
-        name: "CSS3",
-        icon: <FaCss3Alt />,
-        color: "text-blue-600",
-      },
-      {
-        name: "JavaScript",
-        icon: <FaJs />,
-        color: "text-yellow-400",
-      },
-      {
-        name: "Tailwind CSS",
-        icon: <SiTailwindcss />,
-        color: "text-sky-500",
-      },
-      {
-        name: "Bootstrap",
-        icon: <FaBootstrap />,
-        color: "text-purple-600",
-      },
+    category: "Databases & Core CS",
+    summary:
+      "Relational and document persistence backed by strong foundations in algorithms, systems, and network protocols.",
+    items: [
+      "MySQL",
+      "MongoDB",
+      "SQLite",
+      "JDBC",
+      "Data Structures & Algorithms",
+      "OOP",
+      "DBMS",
+      "Operating Systems",
+      "Computer Networks",
     ],
   },
-
   {
-    title: "AI & Machine Learning",
-    skills: [
-      {
-        name: "TensorFlow",
-        icon: <SiTensorflow />,
-        color: "text-orange-500",
-      },
-      {
-        name: "OpenCV",
-        icon: <SiOpencv />,
-        color: "text-green-600",
-      },
-      {
-        name: "Scikit-Learn",
-        icon: <SiScikitlearn />,
-        color: "text-orange-400",
-      },
+    category: "AI, ML & Geospatial Libraries",
+    summary:
+      "Applied deep learning, computer vision, tabular modeling, hybrid RAG retrieval, and interactive GIS mapping.",
+    items: [
+      "TensorFlow",
+      "Keras",
+      "PyTorch",
+      "OpenCV",
+      "YOLOv11",
+      "NumPy",
+      "Pandas",
+      "XGBoost",
+      "FAISS",
+      "Leaflet & GeoJSON",
     ],
   },
-
   {
-    title: "Database & Tools",
-    skills: [
-      {
-        name: "MySQL",
-        icon: <SiMysql />,
-        color: "text-blue-600",
-      },
-      {
-        name: "Git",
-        icon: <FaGitAlt />,
-        color: "text-red-500",
-      },
-      {
-        name: "GitHub",
-        icon: <FaGithub />,
-        color: "text-gray-800",
-      },
-      {
-        name: "VS Code",
-        icon: <FaCode />,
-        color: "text-blue-500",
-      },
+    category: "Cloud Infrastructure & Linux",
+    summary:
+      "Provisioning isolated multi-tier AWS and Azure environments, Linux web tiers, reverse proxies, and diagnostic workflows.",
+    items: [
+      "AWS / Azure Fundamentals",
+      "VPC, Subnets & ALB",
+      "IAM & Security Groups",
+      "RDS & S3",
+      "Terraform",
+      "Docker",
+      "Linux CLI & systemd",
+      "Nginx & Gunicorn",
+      "Bash & PowerShell",
+    ],
+  },
+  {
+    category: "Developer & AI-Assisted Tools",
+    summary:
+      "Version control, web containers, and disciplined AI-assisted coding, testing, documentation, and output verification.",
+    items: [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Apache Tomcat",
+      "ChatGPT",
+      "Claude",
+      "GitHub Copilot",
+      "Gemini",
     ],
   },
 ];
 
 export default function Skills() {
   return (
-    <section
-      id="skills"
-      className="py-24 bg-gradient-to-b from-white to-slate-50"
-    >
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Heading */}
-
-        <div className="text-center mb-16">
-          <p className="uppercase tracking-[6px] text-blue-600 font-semibold">
-            My Skills
-          </p>
-
-          <h2 className="text-5xl font-bold text-slate-900 mt-4">
-            Technologies I Work With
-          </h2>
-
-          <p className="mt-5 text-gray-600 max-w-3xl mx-auto leading-8">
-            My technical toolkit includes programming languages,
-            frameworks, AI technologies, databases and development tools
-            used to build modern software applications.
+    <section id="skills" className="section-pad loom-band">
+      <div className="site-container">
+        <div className="max-w-2xl">
+          <div className="flex items-center gap-2.5">
+            <BandhaBullet />
+            <h2 className="fluid-h2 font-bold text-[#1a1614]">
+              Technical Skills
+            </h2>
+          </div>
+          <p className="mt-2.5 prose-justify text-sm sm:text-[15px] leading-6 text-[#4a423b]">
+            Spanning full-stack Java and Python development, relational and
+            NoSQL databases, applied AI/ML, cloud infrastructure, and verified
+            AI-assisted engineering workflows.
           </p>
         </div>
 
-        {/* Categories */}
-
-        <div className="grid md:grid-cols-2 gap-8">
-          {categories.map((category) => (
+        <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch">
+          {skillGroups.map((group) => (
             <div
-              key={category.title}
-              className="bg-white rounded-3xl border border-gray-200 shadow-lg p-8 hover:-translate-y-2 hover:shadow-2xl transition-all duration-300"
+              key={group.category}
+              className="loom-card p-4 sm:p-6 flex flex-col justify-between"
             >
-              <h3 className="text-2xl font-bold text-slate-900 mb-8">
-                {category.title}
-              </h3>
+              <div>
+                <h3 className="text-[15px] sm:text-base font-bold text-[#1a1614] pb-2 border-b border-[#ece5d7]">
+                  {group.category}
+                </h3>
+                <p className="mt-2.5 prose-justify text-xs sm:text-sm leading-6 text-[#5a5047]">
+                  {group.summary}
+                </p>
 
-              <div className="grid sm:grid-cols-2 gap-5">
-                {category.skills.map((skill) => (
-                  <div
-                    key={skill.name}
-                    className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-gray-100 hover:bg-blue-50 transition-all duration-300"
-                  >
-                    <div className={`text-4xl ${skill.color}`}>
-                      {skill.icon}
-                    </div>
-
-                    <div>
-                      <h4 className="font-semibold text-slate-800">
-                        {skill.name}
-                      </h4>
-                    </div>
-                  </div>
-                ))}
+                <div className="mt-3.5 flex flex-wrap gap-1.5">
+                  {group.items.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-sm border border-[#e5dccb] bg-[#fbf8f1] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[11px] sm:text-xs font-medium text-[#1a1614]"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           ))}

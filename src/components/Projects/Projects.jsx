@@ -1,110 +1,81 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
 import ProjectCard from "./ProjectCard";
-import projects from "./projectsData";
+import { allProjects } from "./projectsData";
+import { BandhaBullet } from "../Sambalpuri/SambalpuriMotifs";
+
+const tabs = ["All", "Full-Stack & APIs", "AI & GIS", "Cloud & Linux"];
+const featuredIds = new Set([
+  "thermalx",
+  "krushi-samruddhi",
+  "presilink",
+  "blood-bank",
+  "cloudops-iaas",
+]);
 
 export default function Projects() {
+  const [activeTab, setActiveTab] = useState("All");
+
+  const visibleProjects =
+    activeTab === "All"
+      ? allProjects
+      : allProjects.filter((p) => p.category === activeTab);
+
   return (
-    <section
-      id="projects"
-      className="py-20 bg-gradient-to-b from-slate-50 to-white"
-    >
-      <div className="max-w-7xl mx-auto px-6">
-
-        {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <div className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-2 text-blue-700 font-semibold">
-           M Y    P R O J E C T S
-          </div>
-
-          <h2 className="mt-5 text-4xl md:text-5xl font-bold text-slate-900">
-            Featured Projects
-          </h2>
-
-          <p className="mx-auto mt-6 max-w-3xl text-gray-600 leading-8">
-            Building intelligent software solutions using Artificial
-            Intelligence, Machine Learning, Computer Vision,
-            Full-Stack Development, and modern web technologies.
-          </p>
-        </motion.div>
-
-        {/* Featured Project */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 shadow-2xl">
-
-            {/* Background Blur */}
-            <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-blue-500/20 blur-3xl"></div>
-            <div className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl"></div>
-
-            <div className="relative p-10 md:p-14 text-white">
-
-              <span className="inline-flex items-center rounded-full bg-white/20 px-4 py-2 text-sm font-semibold">
-                ⭐ Featured Project
-              </span>
-
-              <h2 className="mt-6 text-4xl md:text-5xl font-bold">
-                VisionOS-AI
+    <section id="projects" className="section-pad">
+      <div className="site-container">
+        {/* Section Header + Responsive Filter Tabs */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-5 pb-5 sm:pb-6 border-b border-[#dfd6c5]">
+          <div className="min-w-0 max-w-2xl">
+            <div className="flex items-center gap-2.5">
+              <BandhaBullet />
+              <h2 className="fluid-h2 font-bold text-[#1a1614]">
+                Selected Projects
               </h2>
-
-              <p className="mt-6 max-w-3xl leading-8 text-blue-100">
-                VisionOS-AI is an intelligent software platform built using
-                React, Flask, Python, Artificial Intelligence, and Machine
-                Learning to deliver modern vision-based applications with a
-                responsive and scalable architecture.
-              </p>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                {[
-                  "React",
-                  "Vite",
-                  "Tailwind CSS",
-                  "Flask",
-                  "Python",
-                  "Machine Learning",
-                  "AI",
-                ].map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full bg-white/10 px-4 py-2 text-sm backdrop-blur"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
             </div>
+            <p className="mt-2.5 prose-justify text-sm sm:text-[15px] leading-6 text-[#4a423b]">
+              Full-stack web and API systems, applied AI/GIS platforms, and
+              cloud infrastructure deployments. Click View Architecture on any
+              card to inspect its multi-layer system blueprint.
+            </p>
           </div>
-        </motion.div>
 
-        {/* Project Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projects.slice(1).map((project, index) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.5,
-                delay: index * 0.1,
-              }}
-              viewport={{ once: true }}
-            >
-              <ProjectCard project={project} />
-            </motion.div>
-          ))}
+          <div
+            role="tablist"
+            aria-label="Filter projects by category"
+            className="flex flex-wrap gap-2 shrink-0"
+          >
+            {tabs.map((tab) => {
+              const selected = activeTab === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActiveTab(tab)}
+                  className={`min-h-[40px] rounded-md px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors ${
+                    selected
+                      ? "bg-[#8c1d18] text-[#fbf8f1]"
+                      : "border border-[#dfd6c5] bg-white text-[#4a423b] hover:border-[#8c1d18] hover:text-[#1a1614]"
+                  }`}
+                >
+                  {tab}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
+        {/* Balanced Responsive 1-col Mobile / 2-col Desktop Handloom Card Grid */}
+        <div className="mt-6 sm:mt-8 grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 items-stretch">
+          {visibleProjects.map((project) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              featured={featuredIds.has(project.id)}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

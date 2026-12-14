@@ -1,117 +1,143 @@
 import { useEffect, useState } from "react";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
-import profile from "../../assets/images/prakash.png";
+import { BandhaBullet } from "../Sambalpuri/SambalpuriMotifs";
 
 const navLinks = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Journey", href: "#journey" },
-  { name: "Skills", href: "#skills" },
-  { name: "Projects", href: "#projects" },
-  { name: "Education", href: "#education" },
-  { name: "Leadership", href: "#leadership" },
-  { name: "Contact", href: "#contact" },
+  { name: "About", href: "#about", id: "about" },
+  { name: "Projects", href: "#projects", id: "projects" },
+  { name: "Skills", href: "#skills", id: "skills" },
+  { name: "Teaching", href: "#experience", id: "experience" },
+  { name: "Education", href: "#education", id: "education" },
+  { name: "Contact", href: "#contact", id: "contact" },
 ];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
+    const ids = ["home", ...navLinks.map((n) => n.id)];
+    const nodes = ids.map((id) => document.getElementById(id)).filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35] }
+    );
+
+    nodes.forEach((n) => observer.observe(n));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth >= 768) setMenuOpen(false);
     };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onKey = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("resize", onResize);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   return (
-    <header
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/80 backdrop-blur-xl shadow-md"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between">
-          {/* Logo */}
-          <a href="#home" className="flex items-center gap-3">
-            <div className="h-11 w-11 overflow-hidden rounded-full shadow-lg">
-  <img
-    src={profile}
-    alt="Prakash"
-    className="h-full w-full object-contain bg-white"
-  />
-</div>
-
-            <div>
-              <h1 className="text-xl font-bold text-slate-900">
-                Prakash Jena
-              </h1>
-
-              <p className="text-xs text-slate-500">
-                Software Engineer
-              </p>
-            </div>
+    <header className="sticky top-0 z-40 bg-[#fbf8f1]/95 backdrop-blur-sm border-b border-[#dfd6c5]">
+      <div className="site-container">
+        <div className="flex h-15 sm:h-16 items-center justify-between gap-3">
+          {/* Identity */}
+          <a href="#home" className="flex items-center gap-2 group min-w-0">
+            <BandhaBullet />
+            <span className="font-heading text-base sm:text-lg font-extrabold tracking-tight text-[#1a1614] group-hover:text-[#8c1d18] transition-colors truncate">
+              Prakash Jena
+            </span>
+            <span className="hidden sm:inline md:hidden lg:inline font-odia text-sm font-medium text-[#8c1d18] shrink-0">
+              ପ୍ରକାଶ ଜେନା
+            </span>
           </a>
 
-          {/* Desktop Menu */}
-          <nav className="hidden lg:flex items-center gap-8">
-            {navLinks.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className="relative font-medium text-slate-700 transition hover:text-blue-600 after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-0 after:bg-blue-600 after:transition-all hover:after:w-full"
-              >
-                {item.name}
-              </a>
-            ))}
-
+          {/* Tablet & Desktop Navigation */}
+          <nav
+            aria-label="Primary"
+            className="hidden md:flex items-center md:gap-4 lg:gap-6 text-sm shrink-0"
+          >
+            {navLinks.map((item) => {
+              const active = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  className={`py-1 font-medium whitespace-nowrap transition-colors border-b-2 ${
+                    active
+                      ? "border-[#8c1d18] text-[#1a1614] font-semibold"
+                      : "border-transparent text-[#4a423b] hover:text-[#8c1d18]"
+                  }`}
+                >
+                  {item.name}
+                </a>
+              );
+            })}
             <a
-  href="/resume.pdf"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="rounded-full bg-blue-600 px-6 py-3 font-medium text-white shadow-lg transition hover:bg-blue-700"
->
-  Resume
-</a>
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md border border-[#8c1d18] bg-white px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap text-[#8c1d18] transition-colors hover:bg-[#8c1d18] hover:text-[#fbf8f1]"
+            >
+              Resume
+            </a>
           </nav>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Toggle */}
           <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="text-3xl text-slate-800 lg:hidden"
+            type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-[#dfd6c5] bg-white text-2xl text-[#1a1614] md:hidden"
           >
             {menuOpen ? <HiX /> : <HiMenuAlt3 />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Drawer */}
       {menuOpen && (
-        <div className="bg-white shadow-xl lg:hidden">
-          <div className="flex flex-col gap-5 px-6 py-6">
+        <div className="border-t border-[#dfd6c5] bg-[#fbf8f1] md:hidden shadow-md">
+          <nav className="site-container flex flex-col py-3">
             {navLinks.map((item) => (
               <a
-                key={item.name}
+                key={item.id}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="font-medium text-slate-700 hover:text-blue-600"
+                className={`flex min-h-[44px] items-center justify-between border-b border-[#ece5d7] text-sm font-medium ${
+                  activeSection === item.id
+                    ? "text-[#8c1d18] font-semibold"
+                    : "text-[#1a1614]"
+                }`}
               >
-                {item.name}
+                <span>{item.name}</span>
+                {activeSection === item.id && <BandhaBullet />}
               </a>
             ))}
-
             <a
               href="/resume.pdf"
-              className="rounded-lg bg-blue-600 py-3 text-center font-semibold text-white"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+              className="mt-3 mb-2 flex min-h-[44px] items-center justify-center rounded-md bg-[#8c1d18] px-4 text-sm font-semibold text-[#fbf8f1]"
             >
-              Resume
+              Open Resume (PDF)
             </a>
-          </div>
+          </nav>
         </div>
       )}
     </header>

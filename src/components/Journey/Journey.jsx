@@ -1,107 +1,115 @@
-import { motion } from "framer-motion";
-import journey from "./journeyData";
-import JourneyCard from "./JourneyCard";
+import { experienceItems, researchItems } from "./journeyData";
+import { BandhaBullet } from "../Sambalpuri/SambalpuriMotifs";
 
 export default function Journey() {
   return (
-    <section
-      id="journey"
-      className="py-24 bg-gradient-to-b from-white via-slate-50 to-white"
-    >
-      <div className="max-w-7xl mx-auto px-6">
-
-        {/* Header */}
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-20"
-        >
-          <span className="inline-block px-5 py-2 rounded-full bg-blue-100 text-blue-700 font-semibold">
-            MY JOURNEY
-          </span>
-
-          <h2 className="mt-6 text-5xl font-extrabold text-slate-900">
-            From Mathematics to
-            <span className="text-blue-600">
-              {" "}Software Engineering
-            </span>
-          </h2>
-
-          <p className="mt-6 max-w-3xl mx-auto text-lg text-slate-600 leading-8">
-            Every milestone has shaped my journey—from analytical thinking
-            to building intelligent software solutions.
-          </p>
-        </motion.div>
-
-        {/* Mathematics */}
-
-        <div className="flex justify-center mb-12">
-          <JourneyCard {...journey[0]} />
-        </div>
-
-        {/* Middle Row */}
-
-        <div className="grid lg:grid-cols-3 gap-10 items-center mb-12">
-
-          <div className="flex justify-center">
-            <JourneyCard {...journey[1]} />
+    <section id="experience" className="section-pad">
+      <div className="site-container space-y-10 sm:space-y-14">
+        {/* Teaching & Campus Roles */}
+        <div>
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-2.5">
+              <BandhaBullet />
+              <h2 className="fluid-h2 font-bold text-[#1a1614]">
+                Teaching &amp; Leadership
+              </h2>
+            </div>
+            <p className="mt-2.5 prose-justify text-sm sm:text-[15px] leading-6 text-[#4a423b]">
+              Undergraduate engineering instruction in Odisha paired with
+              technical event leadership at Presidency University.
+            </p>
           </div>
 
-          {/* Center */}
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-stretch">
+            {experienceItems.map((item) => (
+              <article
+                key={item.id}
+                className="loom-card p-4 sm:p-6 border-l-4 border-l-[#8c1d18] flex flex-col"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-base sm:text-lg font-bold text-[#1a1614]">
+                    {item.role}
+                  </h3>
+                  <span className="rounded-sm bg-[#f3ede0] px-2.5 py-0.5 text-xs font-semibold text-[#8c1d18] shrink-0">
+                    {item.period}
+                  </span>
+                </div>
 
-          <motion.div
-            initial={{ scale: 0 }}
-            whileInView={{ scale: 1 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="flex justify-center"
-          >
-            <div className="relative">
-
-              <div className="absolute inset-0 rounded-full bg-blue-400 blur-3xl opacity-30 scale-150"></div>
-
-              <div className="relative w-44 h-44 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-8 border-white shadow-2xl flex flex-col items-center justify-center">
-
-                <h2 className="text-4xl font-bold">
-                  YOU
-                </h2>
-
-                <p className="text-center mt-2 text-sm">
-                  Software Engineer
+                <p className="mt-1 text-xs sm:text-sm font-semibold text-[#6e6359]">
+                  {item.organization}
                 </p>
 
-              </div>
+                <p className="mt-2.5 flex-grow prose-justify text-xs sm:text-sm leading-6 text-[#4a423b]">
+                  {item.summary}
+                </p>
 
+                {item.tags?.length > 0 && (
+                  <div className="mt-4 pt-3 border-t border-[#ece5d7] flex flex-wrap gap-1.5">
+                    {item.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-sm border border-[#e5dccb] bg-[#fbf8f1] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[11px] sm:text-xs font-medium text-[#3f3832]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+
+        {/* Research Papers */}
+        <div>
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-2.5">
+              <BandhaBullet />
+              <h2 className="fluid-h2 font-bold text-[#1a1614]">
+                Research Papers
+              </h2>
             </div>
-          </motion.div>
-
-          <div className="flex justify-center">
-            <JourneyCard {...journey[2]} />
+            <p className="mt-2.5 prose-justify text-sm sm:text-[15px] leading-6 text-[#4a423b]">
+              Graduate research exploring multilingual retrieval for Indian
+              languages and geospatial decision-support architectures for
+              Odisha.
+            </p>
           </div>
 
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-stretch">
+            {researchItems.map((paper) => (
+              <article
+                key={paper.id}
+                className="loom-card p-4 sm:p-6 border-l-4 border-l-[#b4691e] flex flex-col"
+              >
+                <h3 className="text-[15px] sm:text-lg font-bold text-[#1a1614] leading-snug">
+                  {paper.title}
+                </h3>
+
+                <p className="mt-1.5 text-xs font-semibold text-[#8c1d18]">
+                  {paper.venue}
+                </p>
+
+                <p className="mt-2.5 flex-grow prose-justify text-xs sm:text-sm leading-6 text-[#4a423b]">
+                  {paper.summary}
+                </p>
+
+                {paper.tags?.length > 0 && (
+                  <div className="mt-4 pt-3 border-t border-[#ece5d7] flex flex-wrap gap-1.5">
+                    {paper.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-sm border border-[#e5dccb] bg-[#fbf8f1] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[11px] sm:text-xs font-medium text-[#3f3832]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
         </div>
-
-        {/* Bottom Row */}
-
-        <div className="grid lg:grid-cols-3 gap-10">
-
-          <div className="flex justify-center">
-            <JourneyCard {...journey[3]} />
-          </div>
-
-          <div className="flex justify-center">
-            <JourneyCard {...journey[4]} />
-          </div>
-
-          <div className="flex justify-center">
-            <JourneyCard {...journey[5]} />
-          </div>
-
-        </div>
-
       </div>
     </section>
   );
