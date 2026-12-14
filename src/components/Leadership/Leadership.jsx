@@ -1,4 +1,7 @@
-import { BandhaBullet } from "../Sambalpuri/SambalpuriMotifs";
+import {
+  BandhaBullet,
+  PasapalliCornerInlays,
+} from "../Sambalpuri/SambalpuriMotifs";
 
 const honors = [
   {
@@ -31,32 +34,33 @@ export default function Leadership() {
         <div className="max-w-2xl">
           <div className="flex items-center gap-2.5">
             <BandhaBullet />
-            <h2 className="fluid-h2 font-bold text-[#1a1614]">
+            <h2 className="fluid-h2 font-bold text-[#F4EFE6]">
               Honors &amp; Recognition
             </h2>
           </div>
-          <p className="mt-2.5 prose-justify text-sm sm:text-[15px] leading-6 text-[#4a423b]">
+          <p className="mt-2.5 prose-justify text-sm sm:text-[15px] leading-6 text-[#C5BEB2]">
             Odisha state-level honors for leadership and academic merit
             alongside technical hackathon participation.
           </p>
         </div>
 
-        <div className="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch">
+        <div className="mt-7 sm:mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch">
           {honors.map((item) => (
             <article
               key={item.title}
-              className="loom-card p-4 sm:p-6 border-l-4 border-l-[#8c1d18] flex flex-col"
+              className="loom-card p-5 sm:p-6 border-l-4 border-l-[#C83E2B] flex flex-col overflow-hidden"
             >
-              <span className="text-xs font-semibold uppercase tracking-wide text-[#b4691e]">
+              <PasapalliCornerInlays />
+              <span className="mt-1 font-mono-tech text-[11px] font-medium uppercase tracking-wider text-[#E2A03F]">
                 {item.year}
               </span>
-              <h3 className="mt-1.5 text-base sm:text-lg font-bold text-[#1a1614] leading-snug">
+              <h3 className="mt-2 font-serif text-base sm:text-lg font-bold text-[#F4EFE6] leading-snug">
                 {item.title}
               </h3>
-              <p className="mt-1 text-xs font-semibold text-[#8c1d18]">
+              <p className="mt-1 text-xs font-semibold text-[#B85D3B]">
                 {item.issuer}
               </p>
-              <p className="mt-2.5 flex-grow prose-justify text-xs sm:text-sm leading-6 text-[#4a423b]">
+              <p className="mt-2.5 flex-grow prose-justify text-xs sm:text-sm leading-6 text-[#C5BEB2]">
                 {item.detail}
               </p>
             </article>

@@ -1,4 +1,7 @@
-import { BandhaBullet } from "../Sambalpuri/SambalpuriMotifs";
+import {
+  BandhaBullet,
+  PasapalliCornerInlays,
+} from "../Sambalpuri/SambalpuriMotifs";
 
 const education = [
   {
@@ -31,30 +34,31 @@ export default function Education() {
         <div className="max-w-2xl">
           <div className="flex items-center gap-2.5">
             <BandhaBullet />
-            <h2 className="fluid-h2 font-bold text-[#1a1614]">Education</h2>
+            <h2 className="fluid-h2 font-bold text-[#F4EFE6]">Education</h2>
           </div>
-          <p className="mt-2.5 prose-justify text-sm sm:text-[15px] leading-6 text-[#4a423b]">
+          <p className="mt-2.5 prose-justify text-sm sm:text-[15px] leading-6 text-[#C5BEB2]">
             Academic progression from undergraduate and postgraduate Mathematics
             in Odisha to Computer Applications (2027 batch) in Bengaluru.
           </p>
         </div>
 
-        <div className="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch">
+        <div className="mt-7 sm:mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch">
           {education.map((item) => (
             <article
               key={item.degree}
-              className="loom-card p-4 sm:p-6 flex flex-col border-t-[3px] border-t-[#1a1614]"
+              className="loom-card p-5 sm:p-6 flex flex-col border-t-[3px] border-t-[#E2A03F] overflow-hidden"
             >
-              <span className="self-start rounded-sm bg-[#f3ede0] border border-[#dfd6c5] px-2.5 py-0.5 text-xs font-semibold text-[#8c1d18]">
+              <PasapalliCornerInlays />
+              <span className="mt-1 self-start rounded border border-[#E2A03F]/30 bg-[#100E12] px-2.5 py-0.5 font-mono-tech text-[11px] font-medium text-[#E2A03F]">
                 {item.year}
               </span>
-              <h3 className="mt-3 text-base sm:text-lg font-bold text-[#1a1614] leading-snug">
+              <h3 className="mt-3.5 font-serif text-base sm:text-lg font-bold text-[#F4EFE6] leading-snug">
                 {item.degree}
               </h3>
-              <p className="mt-1 text-xs sm:text-sm font-semibold text-[#6e6359]">
+              <p className="mt-1.5 text-xs sm:text-sm font-semibold text-[#B85D3B]">
                 {item.institute}
               </p>
-              <p className="mt-2.5 flex-grow prose-justify text-xs sm:text-sm leading-6 text-[#4a423b]">
+              <p className="mt-2.5 flex-grow prose-justify text-xs sm:text-sm leading-6 text-[#C5BEB2]">
                 {item.summary}
               </p>
             </article>

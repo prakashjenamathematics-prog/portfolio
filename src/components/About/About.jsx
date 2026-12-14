@@ -1,23 +1,31 @@
-import { BandhaBullet } from "../Sambalpuri/SambalpuriMotifs";
+import { motion } from "framer-motion";
+import {
+  BandhaBullet,
+  PasapalliCornerInlays,
+} from "../Sambalpuri/SambalpuriMotifs";
 
 const focusAreas = [
   {
     area: "Full-Stack & Scalable REST APIs",
+    accent: "#C83E2B",
     detail:
       "Designing database-driven web and mobile applications in Python (Flask, FastAPI), JavaScript (React, Node.js), Java (JSP, Servlets, JDBC), Flutter, MySQL, and MongoDB Atlas with end-to-end debugging and clean architecture.",
   },
   {
     area: "Applied AI, GIS & Modern Delivery",
+    accent: "#E2A03F",
     detail:
       "Building agricultural AI, Survey of India GIS, and multilingual RAG systems with TensorFlow, Keras, PyTorch/ONNX, OpenCV, and XGBoost—leveraging modern AI developer tools to accelerate testing and reliable delivery.",
   },
   {
     area: "Cloud Infrastructure & Linux",
+    accent: "#7C9070",
     detail:
       "Provisioning Multi-AZ AWS 2-tier VPC architectures with Terraform, isolating private RDS database tiers, configuring Ubuntu/Nginx/systemd services, and diagnosing networks using ss and curl.",
   },
   {
     area: "Mathematics & Mentorship",
+    accent: "#B85D3B",
     detail:
       "Backed by an M.Sc. in Mathematics and B.Tech. instruction in Probability and Stochastic Processes at KGITIM, Odisha—bringing clear technical communication and structured problem-solving to engineering teams.",
   },
@@ -27,15 +35,21 @@ export default function About() {
   return (
     <section id="about" className="section-pad">
       <div className="site-container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-start">
-          {/* Left Intro Column */}
-          <div className="min-w-0 lg:col-span-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left Narrative Column */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.4 }}
+            className="min-w-0 lg:col-span-5"
+          >
             <div className="flex items-center gap-2.5">
               <BandhaBullet />
-              <h2 className="fluid-h2 font-bold text-[#1a1614]">About Me</h2>
+              <h2 className="fluid-h2 font-bold text-[#F4EFE6]">About Me</h2>
             </div>
 
-            <p className="mt-4 prose-justify text-sm sm:text-[15px] leading-6 sm:leading-7 text-[#3f3832]">
+            <p className="mt-4 prose-justify text-sm sm:text-[15px] leading-6 sm:leading-7 text-[#C5BEB2]">
               Before joining the MCA (2025–2027) program at Presidency
               University, Bengaluru, I completed my M.Sc. in Mathematics at
               Fakir Mohan University and taught undergraduate B.Tech. students
@@ -44,29 +58,47 @@ export default function About() {
               written documentation, and team communication.
             </p>
 
-            <p className="mt-3.5 prose-justify text-sm sm:text-[15px] leading-6 sm:leading-7 text-[#4a423b]">
+            <p className="mt-3.5 prose-justify text-sm sm:text-[15px] leading-6 sm:leading-7 text-[#C5BEB2]">
               Across my projects, I work comfortably on both application
               engineering and underlying infrastructure—building full-stack Java
               and Python REST platforms, geospatial and applied AI solutions,
               and Linux-hosted AWS cloud deployments with careful testing and
               verification.
             </p>
-          </div>
 
-          {/* Right 2x2 Tactile Handloom Cards */}
-          <div className="min-w-0 lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {focusAreas.map((item) => (
-              <div
+            <div className="mt-5 flex flex-wrap items-center gap-2.5 font-mono-tech text-[11px] text-[#E2A03F]">
+              <span className="rounded border border-[#E2A03F]/25 bg-[#18151C] px-2.5 py-1">
+                M.Sc. Mathematics · FM Univ.
+              </span>
+              <span className="rounded border border-[#E2A03F]/25 bg-[#18151C] px-2.5 py-1">
+                Ex-Asst. Prof. · KGITIM
+              </span>
+              <span className="rounded border border-[#E2A03F]/25 bg-[#18151C] px-2.5 py-1">
+                MCA · Presidency Univ.
+              </span>
+            </div>
+          </motion.div>
+
+          {/* Right 4 Structured Handloom Pillars */}
+          <div className="min-w-0 lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            {focusAreas.map((item, idx) => (
+              <motion.div
                 key={item.area}
-                className="loom-card p-4 sm:p-5 border-t-[3px] border-t-[#8c1d18] flex flex-col"
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.35, delay: idx * 0.06 }}
+                className="loom-card p-5 sm:p-6 flex flex-col overflow-hidden"
+                style={{ borderTop: `3px solid ${item.accent}` }}
               >
-                <h3 className="text-[15px] sm:text-base font-bold text-[#1a1614]">
+                <PasapalliCornerInlays />
+                <h3 className="mt-1 font-serif text-base sm:text-[17px] font-bold text-[#F4EFE6]">
                   {item.area}
                 </h3>
-                <p className="mt-2 prose-justify text-xs sm:text-sm leading-6 text-[#4a423b]">
+                <p className="mt-2.5 prose-justify text-xs sm:text-sm leading-6 text-[#C5BEB2]">
                   {item.detail}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
