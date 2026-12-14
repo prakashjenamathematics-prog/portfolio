@@ -23,19 +23,19 @@ export default function Projects({ onInspect3D }) {
   return (
     <section id="projects" className="section-pad">
       <div className="site-container">
-        {/* Section Header + Filter Tabs */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-6 border-b border-[#E2A03F]/20">
+        {/* Frosted Section Header + iPhone Segmented Filter Tabs */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-6 border-b border-[#C78A2B]/25">
           <div className="min-w-0 max-w-2xl">
             <div className="flex items-center gap-2.5">
               <BandhaBullet />
-              <h2 className="fluid-h2 font-bold text-[#F4EFE6]">
+              <h2 className="fluid-h2 font-bold text-[#171312]">
                 Selected Projects
               </h2>
             </div>
-            <p className="mt-2.5 prose-justify text-sm sm:text-[15px] leading-6 text-[#C5BEB2]">
+            <p className="mt-2.5 prose-justify text-sm sm:text-[15px] leading-6 text-[#3E3631]">
               Full-stack web and API systems, applied AI/GIS platforms, and
               cloud infrastructure deployments. Click{" "}
-              <span className="font-semibold text-[#E2A03F]">
+              <span className="font-semibold text-[#A8241C]">
                 View 3D Architecture
               </span>{" "}
               on any card to orbit its interactive multi-tier system blueprint.
@@ -45,7 +45,7 @@ export default function Projects({ onInspect3D }) {
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="flex flex-wrap gap-2 shrink-0"
+            className="glass-pill inline-flex flex-wrap gap-1.5 rounded-2xl p-1.5 shrink-0"
           >
             {tabs.map((tab) => {
               const selected = activeTab === tab;
@@ -56,10 +56,10 @@ export default function Projects({ onInspect3D }) {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveTab(tab)}
-                  className={`min-h-[40px] rounded-md px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors ${
+                  className={`min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-all ${
                     selected
-                      ? "bg-[#C83E2B] text-[#F4EFE6]"
-                      : "border border-[#E2A03F]/25 bg-[#18151C] text-[#C5BEB2] hover:border-[#E2A03F]/60 hover:text-[#F4EFE6]"
+                      ? "bg-[#A8241C] text-white shadow-xs"
+                      : "text-[#3E3631] hover:bg-white/80 hover:text-[#171312]"
                   }`}
                 >
                   {tab}
@@ -69,7 +69,7 @@ export default function Projects({ onInspect3D }) {
           </div>
         </div>
 
-        {/* Balanced Responsive 1-col Mobile / 2-col Desktop Handloom Card Grid */}
+        {/* Balanced Responsive 1-col Mobile / 2-col Desktop iPhone Glass Card Grid */}
         <div className="mt-7 sm:mt-8 grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 items-stretch">
           {visibleProjects.map((project) => (
             <ProjectCard

@@ -1,67 +1,71 @@
 import { Environment, Lightformer } from "@react-three/drei";
 
 /**
- * Physical warm studio lighting rig — zero neon bloom, zero external HDRI fetches.
- * Produces authentic brushed-brass specular highlights and soft matte clay shadows.
+ * Bright, physical warm-daylight architectural studio lighting for the
+ * luminous White Sambalpuri & iPhone Frosted-Glass theme.
  */
 export default function StudioLighting({ shadowMapSize = 1024 }) {
   return (
     <>
-      <color attach="background" args={["#141118"]} />
-      <hemisphereLight args={["#F4EFE6", "#18151C", 0.72]} />
+      <ambientLight intensity={0.85} color="#FFFBF4" />
+      <hemisphereLight args={["#FFFFFF", "#E6DCCB", 0.72]} />
 
-      {/* Warm Studio Key Light */}
+      {/* Warm daylight key light casting crisp soft tabletop shadows */}
       <directionalLight
-        position={[6, 9, 6]}
-        intensity={2.1}
-        color="#FFF3DF"
+        position={[5.5, 8.5, 5.5]}
+        intensity={1.75}
+        color="#FFF8EC"
         castShadow
-        shadow-mapSize-width={shadowMapSize}
-        shadow-mapSize-height={shadowMapSize}
+        shadow-mapSize={[shadowMapSize, shadowMapSize]}
         shadow-camera-near={1}
-        shadow-camera-far={25}
+        shadow-camera-far={24}
         shadow-camera-left={-5.5}
         shadow-camera-right={5.5}
         shadow-camera-top={5.5}
         shadow-camera-bottom={-5.5}
-        shadow-bias={-0.0005}
+        shadow-bias={-0.0004}
       />
 
-      {/* Subtle Warm Terracotta Rim Light */}
+      {/* Cool daylight fill light from left for clean glass speculars */}
       <directionalLight
-        position={[-6, 5, -4]}
-        intensity={0.75}
-        color="#E2A03F"
+        position={[-6, 4.5, -3.5]}
+        intensity={0.65}
+        color="#EEF4FA"
       />
 
-      {/* Gentle Fill Light */}
-      <pointLight position={[0, 4, 5]} intensity={0.45} color="#F4EFE6" />
+      {/* Subtle warm turmeric-brass rim light */}
+      <pointLight
+        position={[-2.5, 3.2, 4.2]}
+        intensity={0.55}
+        distance={14}
+        color="#F6D59B"
+      />
 
-      {/* Procedural Local Studio Environment Map (Brushed-Brass Reflections) */}
+      {/* Procedural Studio Softbox Environment (Zero external HDRI network calls) */}
       <Environment resolution={256} frames={1}>
         <Lightformer
           form="rect"
-          intensity={2.2}
-          color="#FFF5E4"
-          position={[4, 6, 4]}
-          scale={[8, 4, 1]}
-          target={[0, 0, 0]}
+          intensity={2.4}
+          color="#FFFFFF"
+          position={[0, 6, 2]}
+          rotation={[Math.PI / 2, 0, 0]}
+          scale={[12, 8, 1]}
         />
         <Lightformer
           form="rect"
-          intensity={1.4}
-          color="#E2A03F"
-          position={[-5, 3, -3]}
-          scale={[6, 3, 1]}
-          target={[0, 0, 0]}
+          intensity={1.5}
+          color="#FFF3DE"
+          position={[6, 3, 4]}
+          rotation={[0, -Math.PI / 3, 0]}
+          scale={[6, 5, 1]}
         />
         <Lightformer
-          form="ring"
-          intensity={0.8}
-          color="#F4EFE6"
-          position={[0, 8, 0]}
-          rotation={[Math.PI / 2, 0, 0]}
-          scale={[5, 5, 1]}
+          form="rect"
+          intensity={1.1}
+          color="#EDF2F7"
+          position={[-6, 3, -2]}
+          rotation={[0, Math.PI / 3, 0]}
+          scale={[7, 5, 1]}
         />
       </Environment>
     </>

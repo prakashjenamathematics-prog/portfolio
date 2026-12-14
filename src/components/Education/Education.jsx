@@ -29,14 +29,14 @@ const education = [
 
 export default function Education() {
   return (
-    <section id="education" className="section-pad loom-band">
+    <section id="education" className="section-pad glass-band">
       <div className="site-container">
         <div className="max-w-2xl">
           <div className="flex items-center gap-2.5">
             <BandhaBullet />
-            <h2 className="fluid-h2 font-bold text-[#F4EFE6]">Education</h2>
+            <h2 className="fluid-h2 font-bold text-[#171312]">Education</h2>
           </div>
-          <p className="mt-2.5 prose-justify text-sm sm:text-[15px] leading-6 text-[#C5BEB2]">
+          <p className="mt-2.5 prose-justify text-sm sm:text-[15px] leading-6 text-[#3E3631]">
             Academic progression from undergraduate and postgraduate Mathematics
             in Odisha to Computer Applications (2027 batch) in Bengaluru.
           </p>
@@ -46,19 +46,19 @@ export default function Education() {
           {education.map((item) => (
             <article
               key={item.degree}
-              className="loom-card p-5 sm:p-6 flex flex-col border-t-[3px] border-t-[#E2A03F] overflow-hidden"
+              className="glass-card p-5 sm:p-6 flex flex-col border-t-[3px] border-t-[#C78A2B] overflow-hidden"
             >
               <PasapalliCornerInlays />
-              <span className="mt-1 self-start rounded border border-[#E2A03F]/30 bg-[#100E12] px-2.5 py-0.5 font-mono-tech text-[11px] font-medium text-[#E2A03F]">
+              <span className="mt-1 self-start glass-pill rounded-full px-3 py-0.5 font-mono-tech text-[11px] font-semibold text-[#A8241C]">
                 {item.year}
               </span>
-              <h3 className="mt-3.5 font-serif text-base sm:text-lg font-bold text-[#F4EFE6] leading-snug">
+              <h3 className="mt-3.5 font-serif text-base sm:text-lg font-bold text-[#171312] leading-snug">
                 {item.degree}
               </h3>
-              <p className="mt-1.5 text-xs sm:text-sm font-semibold text-[#B85D3B]">
+              <p className="mt-1.5 text-xs sm:text-sm font-semibold text-[#B57618]">
                 {item.institute}
               </p>
-              <p className="mt-2.5 flex-grow prose-justify text-xs sm:text-sm leading-6 text-[#C5BEB2]">
+              <p className="mt-2.5 flex-grow prose-justify text-xs sm:text-sm leading-6 text-[#3E3631]">
                 {item.summary}
               </p>
             </article>

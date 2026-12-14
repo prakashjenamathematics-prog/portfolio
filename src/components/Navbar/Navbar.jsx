@@ -54,16 +54,16 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E2A03F]/20 bg-[#100E12]/95">
+    <header className="sticky top-0 z-40 border-b border-white/85 bg-white/70 backdrop-blur-2xl saturate-180 shadow-[0_6px_24px_rgba(34,21,16,0.06)]">
       <div className="site-container">
         <div className="flex h-16 items-center justify-between gap-3">
           {/* Identity */}
           <a href="#home" className="flex items-center gap-2.5 group min-w-0">
             <BandhaBullet />
-            <span className="font-serif text-base sm:text-lg font-bold tracking-tight text-[#F4EFE6] group-hover:text-[#E2A03F] transition-colors truncate">
+            <span className="font-serif text-base sm:text-lg font-bold tracking-tight text-[#171312] group-hover:text-[#A8241C] transition-colors truncate">
               Prakash Jena
             </span>
-            <span className="hidden sm:inline md:hidden xl:inline font-odia text-sm font-medium text-[#E2A03F] shrink-0">
+            <span className="hidden sm:inline md:hidden xl:inline font-odia text-sm font-semibold text-[#A8241C] shrink-0">
               ପ୍ରକାଶ ଜେନା
             </span>
           </a>
@@ -81,8 +81,8 @@ export default function Navbar() {
                   href={item.href}
                   className={`py-1 font-medium whitespace-nowrap transition-colors border-b-2 ${
                     active
-                      ? "border-[#C83E2B] text-[#F4EFE6] font-semibold"
-                      : "border-transparent text-[#C5BEB2] hover:text-[#E2A03F]"
+                      ? "border-[#A8241C] text-[#171312] font-semibold"
+                      : "border-transparent text-[#4D443E] hover:text-[#A8241C]"
                   }`}
                 >
                   {item.name}
@@ -90,7 +90,7 @@ export default function Navbar() {
               );
             })}
 
-            {/* 3D Interactive / Lite Toggle */}
+            {/* iPhone Frosted 3D Interactive / Lite Toggle */}
             <button
               type="button"
               onClick={toggle3D}
@@ -101,10 +101,10 @@ export default function Navbar() {
                   ? "Toggle between 3D Interactive WebGL mode and Lite low-power mode"
                   : "WebGL unavailable on this device — Lite mode active"
               }
-              className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono-tech text-[11px] font-medium whitespace-nowrap transition-colors ${
+              className={`glass-pill inline-flex min-h-[34px] items-center gap-1.5 rounded-xl px-3 py-1 font-mono-tech text-[11px] font-semibold whitespace-nowrap transition-all ${
                 is3DEnabled
-                  ? "border-[#E2A03F]/50 bg-[#18151C] text-[#E2A03F] hover:border-[#E2A03F]"
-                  : "border-[#E2A03F]/20 bg-[#18151C] text-[#C5BEB2] hover:border-[#E2A03F]/45 hover:text-[#F4EFE6]"
+                  ? "text-[#A8241C]"
+                  : "text-[#5C534C] hover:text-[#171312]"
               } disabled:opacity-50`}
             >
               <FaCube className="text-[10px] shrink-0" />
@@ -115,13 +115,13 @@ export default function Navbar() {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-md bg-[#C83E2B] px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap text-[#F4EFE6] transition-colors hover:bg-[#B23322]"
+              className="rounded-xl bg-[#A8241C] px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap text-white shadow-xs transition-colors hover:bg-[#8E1D17]"
             >
               Resume
             </a>
           </nav>
 
-          {/* Mobile Controls: Quick 3D/Lite Toggle + Drawer Button */}
+          {/* Mobile Controls */}
           <div className="flex items-center gap-2 md:hidden shrink-0">
             <button
               type="button"
@@ -133,10 +133,8 @@ export default function Navbar() {
                   ? "Switch to Lite mode"
                   : "Switch to 3D Interactive mode"
               }
-              className={`inline-flex h-10 items-center gap-1.5 rounded-md border px-2.5 font-mono-tech text-[11px] font-medium ${
-                is3DEnabled
-                  ? "border-[#E2A03F]/50 bg-[#18151C] text-[#E2A03F]"
-                  : "border-[#E2A03F]/20 bg-[#18151C] text-[#C5BEB2]"
+              className={`glass-pill inline-flex h-10 items-center gap-1.5 rounded-xl px-2.5 font-mono-tech text-[11px] font-semibold ${
+                is3DEnabled ? "text-[#A8241C]" : "text-[#5C534C]"
               } disabled:opacity-50`}
             >
               <FaCube className="text-[10px]" />
@@ -148,7 +146,7 @@ export default function Navbar() {
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#E2A03F]/30 bg-[#18151C] text-2xl text-[#F4EFE6]"
+              className="glass-pill inline-flex h-11 w-11 items-center justify-center rounded-xl text-2xl text-[#171312]"
             >
               {menuOpen ? <HiX /> : <HiMenuAlt3 />}
             </button>
@@ -156,19 +154,19 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Frosted Glass Mobile Drawer */}
       {menuOpen && (
-        <div className="border-t border-[#E2A03F]/20 bg-[#141118] md:hidden shadow-xl">
+        <div className="border-t border-white/80 bg-white/88 backdrop-blur-2xl md:hidden shadow-xl">
           <nav className="site-container flex flex-col py-3">
             {navLinks.map((item) => (
               <a
                 key={item.id}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className={`flex min-h-[44px] items-center justify-between border-b border-[#E2A03F]/10 text-sm font-medium ${
+                className={`flex min-h-[44px] items-center justify-between border-b border-[#C78A2B]/15 text-sm font-medium ${
                   activeSection === item.id
-                    ? "text-[#E2A03F] font-semibold"
-                    : "text-[#F4EFE6]"
+                    ? "text-[#A8241C] font-semibold"
+                    : "text-[#171312]"
                 }`}
               >
                 <span>{item.name}</span>
@@ -180,7 +178,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="mt-3 mb-2 flex min-h-[44px] items-center justify-center rounded-md bg-[#C83E2B] px-4 text-sm font-semibold text-[#F4EFE6]"
+              className="mt-3 mb-2 flex min-h-[44px] items-center justify-center rounded-xl bg-[#A8241C] px-4 text-sm font-semibold text-white"
             >
               Download Resume (PDF)
             </a>

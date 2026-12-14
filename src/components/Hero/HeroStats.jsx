@@ -7,17 +7,17 @@ const highlights = [
 
 export default function HeroStats() {
   return (
-    <div className="bg-[#141118] border-t border-[#E2A03F]/30 px-5 py-4 sm:px-8 lg:px-10 sm:py-5">
-      <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-4 sm:gap-6">
+    <div className="border-t border-white/85 bg-white/55 backdrop-blur-xl px-5 py-4 sm:px-8 lg:px-10 sm:py-5">
+      <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {highlights.map((item) => (
           <div
             key={item.label}
-            className="min-w-0 border-l-2 border-[#C83E2B] pl-3"
+            className="glass-pill min-w-0 rounded-2xl border-l-4 border-l-[#A8241C] px-3.5 py-2.5"
           >
-            <p className="font-mono-tech text-[10px] sm:text-[10.5px] font-medium uppercase tracking-wider text-[#E2A03F]">
+            <p className="font-mono-tech text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-wider text-[#B57618]">
               {item.label}
             </p>
-            <p className="mt-1 text-xs sm:text-sm font-semibold text-[#F4EFE6] leading-snug">
+            <p className="mt-1 text-xs sm:text-sm font-semibold text-[#171312] leading-snug">
               {item.value}
             </p>
           </div>

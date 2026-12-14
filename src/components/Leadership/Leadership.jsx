@@ -34,11 +34,11 @@ export default function Leadership() {
         <div className="max-w-2xl">
           <div className="flex items-center gap-2.5">
             <BandhaBullet />
-            <h2 className="fluid-h2 font-bold text-[#F4EFE6]">
+            <h2 className="fluid-h2 font-bold text-[#171312]">
               Honors &amp; Recognition
             </h2>
           </div>
-          <p className="mt-2.5 prose-justify text-sm sm:text-[15px] leading-6 text-[#C5BEB2]">
+          <p className="mt-2.5 prose-justify text-sm sm:text-[15px] leading-6 text-[#3E3631]">
             Odisha state-level honors for leadership and academic merit
             alongside technical hackathon participation.
           </p>
@@ -48,19 +48,19 @@ export default function Leadership() {
           {honors.map((item) => (
             <article
               key={item.title}
-              className="loom-card p-5 sm:p-6 border-l-4 border-l-[#C83E2B] flex flex-col overflow-hidden"
+              className="glass-card p-5 sm:p-6 border-l-4 border-l-[#A8241C] flex flex-col overflow-hidden"
             >
               <PasapalliCornerInlays />
-              <span className="mt-1 font-mono-tech text-[11px] font-medium uppercase tracking-wider text-[#E2A03F]">
+              <span className="mt-1 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#B57618]">
                 {item.year}
               </span>
-              <h3 className="mt-2 font-serif text-base sm:text-lg font-bold text-[#F4EFE6] leading-snug">
+              <h3 className="mt-2 font-serif text-base sm:text-lg font-bold text-[#171312] leading-snug">
                 {item.title}
               </h3>
-              <p className="mt-1 text-xs font-semibold text-[#B85D3B]">
+              <p className="mt-1 text-xs font-semibold text-[#A8241C]">
                 {item.issuer}
               </p>
-              <p className="mt-2.5 flex-grow prose-justify text-xs sm:text-sm leading-6 text-[#C5BEB2]">
+              <p className="mt-2.5 flex-grow prose-justify text-xs sm:text-sm leading-6 text-[#3E3631]">
                 {item.detail}
               </p>
             </article>

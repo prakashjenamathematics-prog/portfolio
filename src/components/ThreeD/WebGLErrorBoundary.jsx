@@ -14,13 +14,14 @@ export default class WebGLErrorBoundary extends Component {
     if (this.state.hasError) {
       return (
         this.props.fallback || (
-          <div className="flex h-full min-h-[260px] w-full flex-col items-center justify-center rounded-lg border border-[#E2A03F]/25 bg-[#141118] p-6 text-center">
-            <p className="font-mono-tech text-xs uppercase tracking-wider text-[#E2A03F]">
-              3D WebGL Unavailable
+          <div className="glass-subpanel flex h-full min-h-[260px] w-full flex-col items-center justify-center rounded-2xl p-6 text-center">
+            <p className="font-serif text-base font-bold text-[#171312]">
+              3D WebGL View Unavailable
             </p>
-            <p className="mt-2 max-w-sm text-sm text-[#C5BEB2]">
-              Your browser or GPU paused WebGL rendering. Switch to Lite mode or
-              inspect the schematic view.
+            <p className="mt-1.5 max-w-xs text-xs leading-5 text-[#5C534C]">
+              Hardware acceleration is disabled or unsupported in this browser.
+              Switch to Lite Mode in the top bar for the clean frosted-glass
+              architectural view.
             </p>
           </div>
         )

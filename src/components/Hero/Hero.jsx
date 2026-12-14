@@ -21,7 +21,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: "easeOut" }}
-          className="loom-card overflow-hidden"
+          className="glass-card overflow-hidden rounded-[28px]"
         >
           <PasapalliCornerInlays />
 
