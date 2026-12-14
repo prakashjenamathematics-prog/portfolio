@@ -1,225 +1,152 @@
 @import "tailwindcss";
 
-@theme {
-  --font-serif: "Fraunces", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-odia: "Noto Sans Oriya", "Plus Jakarta Sans", sans-serif;
-  --breakpoint-xs: 26rem;
+/* ==========================
+   Global Styles
+========================== */
 
-  --color-loom-white: #FAF8F4;
-  --color-loom-ink: #171312;
-  --color-loom-body: #3E3631;
-  --color-loom-muted: #6C625B;
-  --color-kumkum: #A8241C;
-  --color-haldi: #C78A2B;
-  --color-terracotta: #B85D3B;
-  --color-sage: #4E6B52;
+html {
+  scroll-behavior: smooth;
 }
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
-    overflow-x: clip;
-    color-scheme: light;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-    padding: 0;
-    font-family: var(--font-sans);
-    color: #171312;
-    background-color: #FAF8F4;
-    overflow-x: clip;
-    -webkit-font-smoothing: antialiased;
-    text-size-adjust: 100%;
-  }
-
-  img,
-  svg,
-  canvas {
-    max-width: 100%;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-serif);
-    letter-spacing: -0.02em;
-    overflow-wrap: break-word;
-  }
+* {
+  box-sizing: border-box;
 }
 
-/* Luminous White Cotton Handloom Canvas Base */
-.sambalpuri-white-canvas {
-  background-color: #FAF8F4;
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+  color: #0f172a;
+  background: #f8fbff;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ==========================
+   Animated Aurora
+========================== */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+
+  background:
+    radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.18), transparent 30%),
+    radial-gradient(circle at 85% 15%, rgba(99, 102, 241, 0.16), transparent 30%),
+    radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.18), transparent 35%),
+    radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.15), transparent 35%);
+
+  filter: blur(50px);
+
+  animation: auroraMove 18s ease-in-out infinite alternate;
+}
+
+/* ==========================
+   Dot Grid Texture
+========================== */
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+
   background-image:
-    radial-gradient(circle at 12% 10%, rgba(199, 138, 43, 0.12) 0%, transparent 42%),
-    radial-gradient(circle at 88% 18%, rgba(168, 36, 28, 0.09) 0%, transparent 40%),
-    radial-gradient(circle at 50% 62%, rgba(255, 255, 255, 0.9) 0%, transparent 55%),
-    radial-gradient(circle at 85% 86%, rgba(199, 138, 43, 0.11) 0%, transparent 45%);
-  position: relative;
+    radial-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px);
+
+  background-size: 28px 28px;
+
+  opacity: .45;
+
+  pointer-events: none;
 }
 
-/* Fluid editorial container */
-.site-container {
-  width: 100%;
-  max-width: 80rem;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: clamp(1rem, 3.2vw, 2.5rem);
-  padding-right: clamp(1rem, 3.2vw, 2.5rem);
+/* ==========================
+   Aurora Animation
+========================== */
+
+@keyframes auroraMove {
+
+  0% {
+    transform: translate(0px,0px) scale(1);
+  }
+
+  25% {
+    transform: translate(-60px,30px) scale(1.08);
+  }
+
+  50% {
+    transform: translate(50px,-40px) scale(1.12);
+  }
+
+  75% {
+    transform: translate(-30px,60px) scale(1.05);
+  }
+
+  100% {
+    transform: translate(40px,-20px) scale(1.15);
+  }
+
 }
 
-.section-pad {
-  padding-top: clamp(3rem, 5.5vw, 5rem);
-  padding-bottom: clamp(3rem, 5.5vw, 5rem);
+/* ==========================
+   Glass Cards
+========================== */
+
+.glass {
+  background: rgba(255,255,255,.72);
+
+  backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255,255,255,.5);
+
+  box-shadow:
+      0 10px 35px rgba(37,99,235,.08);
 }
 
-.fluid-h1 {
-  font-size: clamp(2.05rem, 4.4vw, 3.35rem);
-  line-height: 1.08;
+/* ==========================
+   Selection
+========================== */
+
+::selection{
+  background:#2563eb;
+  color:white;
 }
 
-.fluid-h2 {
-  font-size: clamp(1.6rem, 3vw, 2.25rem);
-  line-height: 1.18;
+/* ==========================
+   Scrollbar
+========================== */
+
+::-webkit-scrollbar{
+  width:10px;
 }
 
-/* Authentic Apple iPhone Liquid Frosted-Glass Surface */
-.glass-card {
-  position: relative;
-  min-width: 0;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.78) 0%,
-    rgba(255, 255, 255, 0.56) 100%
+::-webkit-scrollbar-track{
+  background:#eef4ff;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#3b82f6;
+  border-radius:10px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+  background:#2563eb;
+}
+
+/* ==========================
+   Hexagon
+========================== */
+
+.clip-hexagon {
+  clip-path: polygon(
+    25% 6.7%,
+    75% 6.7%,
+    100% 50%,
+    75% 93.3%,
+    25% 93.3%,
+    0% 50%
   );
-  backdrop-filter: blur(22px) saturate(185%);
-  -webkit-backdrop-filter: blur(22px) saturate(185%);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 1.5rem;
-  box-shadow:
-    0 14px 36px rgba(34, 21, 16, 0.08),
-    0 2px 8px rgba(34, 21, 16, 0.04),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(168, 36, 28, 0.08);
-  transition:
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 240ms ease,
-    border-color 240ms ease;
-}
-
-.glass-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.98);
-  box-shadow:
-    0 20px 46px rgba(34, 21, 16, 0.11),
-    0 4px 14px rgba(168, 36, 28, 0.07),
-    inset 0 1.5px 0 rgba(255, 255, 255, 1),
-    inset 0 -1px 0 rgba(199, 138, 43, 0.24);
-}
-
-/* Secondary nested iPhone Glass surface (stats strip, modal panels, footer strips) */
-.glass-subpanel {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.66) 0%,
-    rgba(250, 246, 239, 0.52) 100%
-  );
-  backdrop-filter: blur(18px) saturate(175%);
-  -webkit-backdrop-filter: blur(18px) saturate(175%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow:
-    0 8px 24px rgba(34, 21, 16, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-}
-
-/* iPhone Control Center Frosted Pill / Tag */
-.glass-pill {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(14px) saturate(170%);
-  -webkit-backdrop-filter: blur(14px) saturate(170%);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow:
-    0 2px 6px rgba(34, 21, 16, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-}
-
-/* iPhone Glass Input Field */
-.glass-input {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(12px) saturate(160%);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  border: 1px solid rgba(199, 138, 43, 0.28);
-  box-shadow: inset 0 1px 2px rgba(34, 21, 16, 0.04);
-  transition:
-    border-color 180ms ease,
-    background-color 180ms ease,
-    box-shadow 180ms ease;
-}
-
-.glass-input:focus {
-  background: rgba(255, 255, 255, 0.95);
-  border-color: #A8241C;
-  box-shadow:
-    0 0 0 3px rgba(168, 36, 28, 0.12),
-    inset 0 1px 2px rgba(34, 21, 16, 0.03);
-  outline: none;
-}
-
-/* Subtle Frosted Section Band */
-.glass-band {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.42) 0%,
-    rgba(250, 245, 236, 0.32) 100%
-  );
-  border-top: 1px solid rgba(199, 138, 43, 0.18);
-  border-bottom: 1px solid rgba(199, 138, 43, 0.18);
-}
-
-.prose-justify {
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: auto;
-  -webkit-hyphens: auto;
-  overflow-wrap: break-word;
-}
-
-.font-odia {
-  font-family: var(--font-odia);
-}
-
-.font-mono-tech {
-  font-family: var(--font-mono);
-}
-
-::selection {
-  background-color: #A8241C;
-  color: #FFFFFF;
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #F4EFE6;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #C7B9A5;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #A8241C;
 }

@@ -1,14 +1,16 @@
-# Prakash Jena — Interactive 3D Sambalpuri Glass Portfolio
+# React + Vite
 
-Personal 3D web portfolio of **Prakash Jena** (`ପ୍ରକାଶ ଜେନା`), MCA student (2025–2027) at Presidency University, Bengaluru, and M.Sc. Mathematics graduate from Fakir Mohan University, Odisha—combining a **White Sambalpuri Bandha & Pasapalli Handloom Background**, **Apple iPhone Frosted-Glass cards**, a **half-Mathematics / half-Software split-dress portrait**, and interactive **Three.js / React Three Fiber** 3D experiences.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-Live site: [portfolio-oc9o.vercel.app](https://portfolio-oc9o.vercel.app/)
+Currently, two official plugins are available:
 
-## Interactive 3D Experiences
-- **Hero 3D Sculptural Map & Moving Split-Dress Portrait**: Extruded 3D terracotta relief map of Odisha (`30 districts`), brushed-brass GIS network & Odisha-to-Bengaluru arc, a **moving 3D glass-framed half-Mathematics / half-Software split portrait** hovering above the map, sculpted 3D Gaussian/stochastic wave, stepped AWS 2-tier blocks, and camera presets (`Overview`, `Prakash 3D`, `Odisha GIS`, `Math & Cloud`).
-- **3D Exploded Layer Architecture Blueprint Modal (All 9 Projects)**: Click **View 3D Architecture** on any project card to orbit, explode/stack tiers, toggle animated data-flow conduits, and inspect layer specs.
-- **3D Woven Skill Lattice**: Toggleable in Technical Skills between **Loom Matrix View** and **3D Woven Lattice View** across all 6 categories.
-- **Performance & Lite Mode**: Clamped `dpr={[1, 2]}`, GPU geometry/texture disposal on unmount, code-split async 3D chunks, and a persistent **3D Interactive / Lite Mode** navbar toggle.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Tech Stack
-- React 19, Vite, Tailwind CSS v4, Framer Motion, Three.js, `@react-three/fiber`, `@react-three/drei`, React Icons, EmailJS
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the Oxlint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
